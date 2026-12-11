@@ -32,8 +32,8 @@
       border-color: #D4D4D8;
     }
     .logo-strip-img {
-      filter: grayscale(100%) contrast(105%);
-      opacity: 0.65;
+      filter: grayscale(0%);
+      opacity: 1;
       transition: filter 0.2s ease, opacity 0.2s ease;
     }
     .logo-strip-img:hover {
@@ -41,8 +41,8 @@
       opacity: 1;
     }
     .company-logo {
-      filter: grayscale(100%) contrast(110%);
-      opacity: 0.85;
+      filter: grayscale(0%);
+      opacity: 1;
       transition: filter 0.2s ease, opacity 0.2s ease;
     }
     .company-logo:hover {
@@ -185,11 +185,11 @@
   <section aria-label="Companies" class="w-full border-y border-stone-300/90 bg-[#FAF9F6]">
     <div class="max-w-5xl mx-auto px-6 py-8">
       <div class="flex flex-wrap items-center justify-between gap-8 sm:gap-10">
-        <img src="https://intellectdesign.com/wp-content/uploads/2025/10/Intellect-logo.svg" alt="Intellect Design Arena" class="h-7 sm:h-8 w-auto object-contain logo-strip-img" />
-        <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Workday_logo.svg" alt="Workday" class="h-7 sm:h-8 w-auto object-contain logo-strip-img" />
-        <img src="https://commons.wikimedia.org/wiki/Special:FilePath/PayPal.svg" alt="PayPal" class="h-7 sm:h-8 w-auto object-contain logo-strip-img" />
-        <img src="https://www.telenor.com/binaries/media/gallery/logos/telenor_new_lockup_black-01.png" alt="Telenor" class="h-7 sm:h-8 w-auto object-contain logo-strip-img" />
-        <img src="https://commons.wikimedia.org/wiki/Special:FilePath/MCB_Bank_Limited_logo_(2026).svg" alt="MCB Bank" class="h-8 sm:h-9 w-auto object-contain logo-strip-img" />
+        <img src="https://intellectdesign.com/wp-content/uploads/2025/10/Intellect-logo.svg" alt="Intellect Design Arena" class="h-[32px] sm:h-[37px] w-auto object-contain logo-strip-img" />
+        <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Workday_logo.svg" alt="Workday" class="h-[32px] sm:h-[37px] w-auto object-contain logo-strip-img" />
+        <img src="https://commons.wikimedia.org/wiki/Special:FilePath/PayPal.svg" alt="PayPal" class="h-[32px] sm:h-[37px] w-auto object-contain logo-strip-img" />
+        <img src="https://www.telenor.com/binaries/media/gallery/logos/telenor_new_lockup_black-01.png" alt="Telenor" class="h-[32px] sm:h-[37px] w-auto object-contain logo-strip-img" />
+        <img src="https://commons.wikimedia.org/wiki/Special:FilePath/MCB_Bank_Limited_logo_(2026).svg" alt="MCB Bank" class="h-[37px] sm:h-[41px] w-auto object-contain logo-strip-img" />
       </div>
     </div>
   </section>
@@ -240,7 +240,7 @@
       <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10">
         <div>
           <h2 class="font-editorial text-3xl sm:text-4xl text-stone-900">What Colleagues &amp; Leaders Say</h2>
-          <a href="https://www.linkedin.com/in/zaayer/details/recommendations/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 text-sm font-medium text-stone-600 hover:text-emerald-700 transition mt-2">
+          <a href="https://www.linkedin.com/in/zaayer/details/recommendations/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-white text-stone-900 border border-stone-300 text-sm font-semibold hover:bg-stone-100 transition whitespace-nowrap mt-3">
             View all recommendations on LinkedIn ↗
           </a>
         </div>
@@ -349,11 +349,11 @@
 
     <!-- Featured Work Preview Strip -->
     <section class="py-16 border-t border-stone-200">
-      <div class="flex flex-col sm:flex-row sm:items-end justify-between mb-10">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-10">
         <div>
           <h2 class="font-editorial text-3xl sm:text-4xl text-stone-900">Featured Work</h2>
         </div>
-        <a href="work.html" class="text-sm font-semibold text-stone-900 hover:text-emerald-700 transition mt-2 sm:mt-0">
+        <a href="work.html" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-white text-stone-900 border border-stone-300 text-sm font-semibold hover:bg-stone-100 transition whitespace-nowrap shrink-0 self-start sm:self-auto">
           View All Case Studies →
         </a>
       </div>
@@ -381,12 +381,12 @@
 
     <!-- Lightweight Scannable Experience Timeline -->
     <section id="experience" class="py-16 sm:py-20 border-t border-stone-200">
-      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-12">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-12">
         <div class="flex items-center gap-3">
           <h2 class="font-editorial text-3xl sm:text-4xl text-stone-900">Experience</h2>
           <span class="px-3 py-1 rounded-full bg-stone-200/90 border border-stone-300/80 text-stone-900 text-xs sm:text-sm font-semibold">14 Years</span>
         </div>
-        <a href="work.html#experience" class="text-sm font-semibold text-stone-900 hover:text-emerald-700 transition">
+        <a href="work.html#experience" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-white text-stone-900 border border-stone-300 text-sm font-semibold hover:bg-stone-100 transition whitespace-nowrap shrink-0 self-start sm:self-auto">
           View Detailed Initiatives &amp; Impact →
         </a>
       </div>
@@ -429,8 +429,9 @@
         <div class="border-l-2 border-stone-900 pl-6 py-0.5 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
           <div>
             <h3 class="text-lg sm:text-xl font-bold text-stone-900">Product Manager, Payouts</h3>
-            <div class="mt-2 flex items-center gap-3">
+            <div class="mt-2 flex items-center gap-4">
               <img src="https://commons.wikimedia.org/wiki/Special:FilePath/PayPal.svg" alt="PayPal" class="h-6 w-auto object-contain company-logo" />
+              <img src="https://bd.visa.com/dam/VCOM/global/run-your-business/images/hyperwallet-logo-2-800x450.png" alt="Hyperwallet" class="h-11 w-auto object-contain company-logo" />
             </div>
           </div>
           <span class="text-base text-stone-400 font-normal shrink-0">2018 — 2021</span>
@@ -522,11 +523,10 @@
   <footer class="border-t border-stone-200 mt-12 bg-white">
     <div class="max-w-5xl mx-auto px-6 py-16 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-8">
       <div>
-        <h2 class="font-editorial text-3xl text-stone-900">Let's build clear, resilient financial products.</h2>
-        <p class="mt-2 text-sm text-stone-600">Surrey / Greater Vancouver, BC · Fintech, Payments &amp; B2B SaaS</p>
+        <h2 class="font-editorial text-2xl lg:text-[1.75rem] text-stone-900 md:whitespace-nowrap">Let's build thoughtful products that delight customers!</h2>
       </div>
-      <div class="flex flex-wrap items-center gap-3">
-        <a href="https://www.linkedin.com/in/zaayer/" target="_blank" rel="noopener noreferrer" class="px-6 py-3.5 rounded-full bg-stone-900 text-white text-sm font-medium hover:bg-stone-800 transition">
+      <div class="flex flex-wrap items-center gap-3 shrink-0">
+        <a href="https://www.linkedin.com/in/zaayer/" target="_blank" rel="noopener noreferrer" class="px-6 py-3.5 rounded-full bg-stone-900 text-white text-sm font-medium hover:bg-stone-800 transition whitespace-nowrap inline-flex items-center gap-1.5">
           Get in Touch on LinkedIn ↗
         </a>
       </div>

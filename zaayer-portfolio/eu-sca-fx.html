@@ -24,8 +24,8 @@
       letter-spacing: -0.03em;
     }
     .company-logo {
-      filter: grayscale(100%) contrast(110%);
-      opacity: 0.85;
+      filter: grayscale(0%);
+      opacity: 1;
       transition: filter 0.2s ease, opacity 0.2s ease;
     }
     .company-logo:hover {
@@ -76,8 +76,9 @@
     </a>
 
     <div class="flex flex-wrap items-center justify-between gap-4 mb-4">
-      <div class="flex items-center gap-3">
+      <div class="flex flex-wrap items-center gap-3 shrink-0">
         <img src="https://commons.wikimedia.org/wiki/Special:FilePath/PayPal.svg" alt="PayPal" class="h-6 w-auto object-contain company-logo" />
+        <img src="https://bd.visa.com/dam/VCOM/global/run-your-business/images/hyperwallet-logo-2-800x450.png" alt="Hyperwallet" class="h-11 w-auto object-contain company-logo" />
         <span class="text-sm text-stone-500">Product Manager, Payouts · 2018 — 2021</span>
       </div>
       <span class="px-3 py-1 rounded-full bg-emerald-100/90 text-emerald-900 text-xs sm:text-sm font-semibold">EU FX Disclosure On Time</span>
@@ -248,11 +249,10 @@
   <footer class="border-t border-stone-200 mt-16 bg-white">
     <div class="max-w-5xl mx-auto px-6 py-14 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-8">
       <div>
-        <h2 class="font-editorial text-3xl text-stone-900">Let's build clear, resilient financial products.</h2>
-        <p class="mt-2 text-sm text-stone-600">Surrey / Greater Vancouver, BC · Fintech, Payments &amp; B2B SaaS</p>
+        <h2 class="font-editorial text-2xl lg:text-[1.75rem] text-stone-900 md:whitespace-nowrap">Let's build thoughtful products that delight customers!</h2>
       </div>
-      <div class="flex flex-wrap items-center gap-3">
-        <a href="https://www.linkedin.com/in/zaayer/" target="_blank" rel="noopener noreferrer" class="px-6 py-3.5 rounded-full bg-stone-900 text-white text-sm font-medium hover:bg-stone-800 transition">
+      <div class="flex flex-wrap items-center gap-3 shrink-0">
+        <a href="https://www.linkedin.com/in/zaayer/" target="_blank" rel="noopener noreferrer" class="px-6 py-3.5 rounded-full bg-stone-900 text-white text-sm font-medium hover:bg-stone-800 transition whitespace-nowrap inline-flex items-center gap-1.5">
           Get in Touch on LinkedIn ↗
         </a>
       </div>

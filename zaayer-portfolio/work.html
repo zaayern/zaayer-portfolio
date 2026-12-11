@@ -32,8 +32,8 @@
       border-color: #D4D4D8;
     }
     .company-logo {
-      filter: grayscale(100%) contrast(110%);
-      opacity: 0.85;
+      filter: grayscale(0%);
+      opacity: 1;
       transition: filter 0.2s ease, opacity 0.2s ease;
     }
     .company-logo:hover {
@@ -81,14 +81,11 @@
 
     <!-- Selected Case Studies (Prominent Top Section, Visual-First Cards) -->
     <section>
-      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-8">
         <div>
           <h1 class="font-editorial text-4xl sm:text-5xl text-stone-900">Selected Case Studies</h1>
-          <p class="mt-2 text-base text-stone-600">
-            Four flagship initiatives across enterprise onboarding, card compliance, AR automation, and mobile payments.
-          </p>
         </div>
-        <a href="#experience" class="text-sm font-semibold text-stone-900 hover:text-emerald-700 transition shrink-0">
+        <a href="#experience" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-white text-stone-900 border border-stone-300 text-sm font-semibold hover:bg-stone-100 transition whitespace-nowrap shrink-0 self-start sm:self-auto">
           Jump to Detailed Experience ↓
         </a>
       </div>
@@ -242,10 +239,10 @@
         <!-- TL;DR vs Full Resume Toggle -->
         <div class="inline-flex items-center p-1.5 rounded-full bg-stone-200/80 border border-stone-300/60 self-start">
           <button id="btnTldr" onclick="setResumeMode('tldr')" class="px-5 py-2 rounded-full text-sm font-semibold bg-stone-900 text-white transition">
-            TL;DR Highlights
+            TL;DR
           </button>
           <button id="btnFull" onclick="setResumeMode('full')" class="px-5 py-2 rounded-full text-sm font-semibold text-stone-700 hover:text-stone-950 transition">
-            Full Detailed Resume
+            Detailed
           </button>
         </div>
       </div>
@@ -270,62 +267,54 @@
           </p>
 
           <p class="mt-3 text-base text-stone-600 leading-relaxed">
-            End-to-end product strategy, roadmap ownership, and Agile delivery for the enterprise Digital Engagement Platform (DEP) across retail and commercial/SME banking, delivering 40+ core user journey modules with cross-functional engineering, architecture, UI/UX, and QA teams.
+            Spearheading product strategy for the enterprise Digital Engagement Platform across retail and SME banking segments, partnering with cross-functional engineering, architecture, and UI/UX teams.
           </p>
 
           <ul class="resume-tldr mt-5 space-y-3 text-base text-stone-700 leading-relaxed">
-            <li>• Owned product strategy, discovery, and Agile delivery across <strong>40+ retail and commercial/SME banking user journey modules</strong>—spanning SMB user/workflow management, SaaS member onboarding, wire transfers, Interac error remapping, and enterprise fraud controls.</li>
-            <li>• Accelerated engineering handoffs and enterprise sales cycles by building <strong>Claude AI interactive prototypes</strong> and leading AI initiatives (Purple Fabric AI Customer Support Agent &amp; DEP Internal Intelligence Hub).</li>
+            <li>• Owned product strategy, discovery, and delivery across <strong>40+ retail and SME banking user journey modules</strong>—spanning SMB management, SaaS member onboarding, wire transfers, Interac, and enterprise fraud controls.</li>
+            <li>• Accelerated engineering handoffs and enterprise sales cycles by building <strong>Claude AI interactive prototypes</strong> and leading AI initiatives including <strong>Purple Fabric AI Customer Support Agent</strong> and <strong>Internal Intelligence Hub</strong>.</li>
           </ul>
 
           <div class="resume-full hidden mt-7 space-y-5">
             <div class="bg-white p-6 rounded-2xl border border-stone-200 space-y-2.5">
-              <h4 class="font-bold text-stone-900 text-base">1. Commercial &amp; SMB Banking Journeys</h4>
-              <p class="text-base text-stone-600 leading-relaxed"><strong class="text-stone-900">Description:</strong> Owned end-to-end discovery, solutioning, and roadmap execution for SMB user management, group management, workflow management, and transaction management customer journeys. Mapped user roles and workflows to service codes and completed engineering gap analysis to finalize development scope.</p>
-              <p class="text-base text-emerald-800 leading-relaxed"><strong>Impact:</strong> Established core commercial banking self-service capabilities and locked in clear technical scope for engineering delivery.</p>
+              <h4 class="font-bold text-stone-900 text-base">1. Retail &amp; SMB Banking Journeys</h4>
+              <p class="text-base text-stone-600 leading-relaxed"><strong class="text-stone-900">Description:</strong> Owned end-to-end discovery, solutioning, and delivery execution across core retail and SME banking journeys—including SMB user, group, workflow, and transaction management, wire transfers, time zone configurations, and fraud management.</p>
+              <p class="text-base text-emerald-800 leading-relaxed"><strong>Impact:</strong> Established self-service banking capabilities and locked in clear technical scope for engineering delivery.</p>
               <p class="pt-3 border-t border-stone-100 text-sm text-stone-500"><strong>Stakeholders:</strong> Core Banking Engineering · Platform Engineering · Solution Architects · UI/UX · QA · Client Financial Institutions</p>
             </div>
 
             <div class="bg-white p-6 rounded-2xl border border-stone-200 space-y-2.5">
-              <h4 class="font-bold text-stone-900 text-base">2. SaaS Member Onboarding</h4>
-              <p class="text-base text-stone-600 leading-relaxed"><strong class="text-stone-900">Description:</strong> Conducted product discovery research across multiple financial institutions, designed iterative end-to-end digital onboarding process flows and interactive prototypes, and aligned UI/UX, Engineering, and Product on requirements.</p>
-              <p class="text-base text-emerald-800 leading-relaxed"><strong>Impact:</strong> Standardized retail/member onboarding flows across financial institutions and accelerated design-to-engineering handoffs.</p>
+              <h4 class="font-bold text-stone-900 text-base">2. Member Onboarding</h4>
+              <p class="text-base text-stone-600 leading-relaxed"><strong class="text-stone-900">Description:</strong> Conducted product discovery research across multiple financial institutions, designed iterative end-to-end digital onboarding flows and interactive prototypes, and aligned UI/UX, Engineering, and Product on requirements.</p>
+              <p class="text-base text-emerald-800 leading-relaxed"><strong>Impact:</strong> Standardized retail and member onboarding flows across financial institutions and accelerated design-to-engineering handoffs.</p>
               <p class="pt-3 border-t border-stone-100 text-sm text-stone-500"><strong>Stakeholders:</strong> Core Banking Engineering · Engineering · UI/UX · Client Financial Institutions</p>
             </div>
 
             <div class="bg-white p-6 rounded-2xl border border-stone-200 space-y-2.5">
               <h4 class="font-bold text-stone-900 text-base">3. Customer Support Portal (Purple Fabric AI)</h4>
               <p class="text-base text-stone-600 leading-relaxed"><strong class="text-stone-900">Description:</strong> Led the development of the AI customer support agent, managing Knowledge Garden setup, AI configuration, requirements documentation, and end-to-end AI stress testing.</p>
-              <p class="text-base text-emerald-800 leading-relaxed"><strong>Impact:</strong> Built a structured, stress-tested AI customer support portal backed by governed product knowledge.</p>
-              <p class="pt-3 border-t border-stone-100 text-sm text-stone-500"><strong>Stakeholders:</strong> Purple Fabric AI SMEs · Customer Support · Engineering</p>
+              <p class="text-base text-emerald-800 leading-relaxed"><strong>Impact:</strong> Built a structured, stress-tested AI customer support agent backed by governed product knowledge.</p>
+              <p class="pt-3 border-t border-stone-100 text-sm text-stone-500"><strong>Stakeholders:</strong> Purple Fabric AI SMEs · Engineering</p>
             </div>
 
             <div class="bg-white p-6 rounded-2xl border border-stone-200 space-y-2.5">
-              <h4 class="font-bold text-stone-900 text-base">4. DEP Commercial Market Readiness &amp; Sales Enablement</h4>
-              <p class="text-base text-stone-600 leading-relaxed"><strong class="text-stone-900">Description:</strong> Developed a consolidated feature and roadmap list across DEP, Forge, and CBX, and partnered with the core product team to identify and triage 75+ bugs across the platform. Built the Front Office Demo Guide and collaborated with Enterprise Sales on client presentation decks and customized solution demos.</p>
-              <p class="text-base text-emerald-800 leading-relaxed"><strong>Impact:</strong> Brought DEP Commercial to market readiness and strengthened enterprise sales cycles with customized demos and presales collateral.</p>
-              <p class="pt-3 border-t border-stone-100 text-sm text-stone-500"><strong>Stakeholders:</strong> Enterprise Sales · Presales · Product Leadership · QA</p>
+              <h4 class="font-bold text-stone-900 text-base">4. Commercial Market Readiness &amp; Sales Enablement</h4>
+              <div class="text-base text-stone-600 leading-relaxed">
+                <p><strong class="text-stone-900">Description:</strong></p>
+                <ul class="mt-1 space-y-1 list-disc pl-5">
+                  <li>Built a consolidated feature and roadmap inventory for DEP and partnered with the core product team to identify and triage 75+ platform bugs.</li>
+                  <li>Created comprehensive product demo guides and collaborated with Enterprise Sales on client presentation decks and customized solution demos.</li>
+                </ul>
+              </div>
+              <p class="text-base text-emerald-800 leading-relaxed"><strong>Impact:</strong> Brought the commercial platform to sales readiness and strengthened enterprise sales cycles with customized demos and presales collateral.</p>
+              <p class="pt-3 border-t border-stone-100 text-sm text-stone-500"><strong>Stakeholders:</strong> Enterprise Sales · Presales · Product Leadership</p>
             </div>
 
             <div class="bg-white p-6 rounded-2xl border border-stone-200 space-y-2.5">
-              <h4 class="font-bold text-stone-900 text-base">5. DEP Internal Intelligence Hub</h4>
-              <p class="text-base text-stone-600 leading-relaxed"><strong class="text-stone-900">Description:</strong> Conducted multi-stakeholder discovery across DevOps and Support, documented operational pain points and phased development plans, and built a working AI prototype app to validate the concept with stakeholders.</p>
-              <p class="text-base text-emerald-800 leading-relaxed"><strong>Impact:</strong> Unified internal knowledge discovery across support and engineering teams and validated roadmap priorities prior to build.</p>
-              <p class="pt-3 border-t border-stone-100 text-sm text-stone-500"><strong>Stakeholders:</strong> DevOps · Customer Support · Product Leadership · Engineering</p>
-            </div>
-
-            <div class="bg-white p-6 rounded-2xl border border-stone-200 space-y-2.5">
-              <h4 class="font-bold text-stone-900 text-base">6. Core Platform, Fraud &amp; Money Movement Modules</h4>
-              <p class="text-base text-stone-600 leading-relaxed"><strong class="text-stone-900">Description:</strong> Owned global Time Zone configuration user journeys (Front Office &amp; Back Office), Wires user journeys, Interac error-code remapping (~300 codes), Enterprise Fraud Management data mapping with Outseer, vendor evaluations, and product/technical responses for the 300-question Desjardins RFP.</p>
-              <p class="text-base text-emerald-800 leading-relaxed"><strong>Impact:</strong> Closed critical North American banking gaps across money movement, fraud data integration, and enterprise RFP evaluations.</p>
-              <p class="pt-3 border-t border-stone-100 text-sm text-stone-500"><strong>Stakeholders:</strong> Core Banking Engineering · Fraud &amp; Risk SMEs (Outseer) · Presales · QA</p>
-            </div>
-
-            <div class="bg-white p-6 rounded-2xl border border-stone-200 space-y-2.5">
-              <h4 class="font-bold text-stone-900 text-base">7. Team Efficiency &amp; Ways of Working</h4>
+              <h4 class="font-bold text-stone-900 text-base">5. Team Efficiency &amp; Ways of Working</h4>
               <p class="text-base text-stone-600 leading-relaxed"><strong class="text-stone-900">Description:</strong> Led team-wide adoption of Goodday for centralized initiative tracking, instituted structured weekly team touchpoints, and established standardized product documentation and walkthrough guidelines.</p>
-              <p class="text-base text-emerald-800 leading-relaxed"><strong>Impact:</strong> Improved cross-squad execution visibility and standardized requirements, solutioning, and QA handoff artifacts.</p>
-              <p class="pt-3 border-t border-stone-100 text-sm text-stone-500"><strong>Stakeholders:</strong> Product Management · Engineering · QA · Operations</p>
+              <p class="text-base text-emerald-800 leading-relaxed"><strong>Impact:</strong> Improved cross-team execution visibility and standardized requirements, solutioning, and handoff artifacts.</p>
+              <p class="pt-3 border-t border-stone-100 text-sm text-stone-500"><strong>Stakeholders:</strong> Product</p>
             </div>
           </div>
         </div>
@@ -358,20 +347,30 @@
 
           <div class="resume-full hidden mt-7 space-y-5">
             <div class="bg-white p-6 rounded-2xl border border-stone-200 space-y-2.5">
-              <div class="flex items-center justify-between gap-2">
-                <h4 class="font-bold text-stone-900 text-base">1. Bulk Customer Invoice Maintenance Web Services</h4>
-                <a href="workday-invoicing.html" class="text-sm font-semibold text-emerald-700 hover:underline shrink-0">View Case Study →</a>
+              <h4 class="font-bold text-stone-900 text-base">1. Expand Customer Invoicing Countries</h4>
+              <p class="text-base text-stone-600 leading-relaxed"><strong class="text-stone-900">Description:</strong> Designed and launched a country-specific invoicing framework for Brazil within Workday Finance.</p>
+              <div class="text-base text-emerald-800 leading-relaxed">
+                <p><strong>Impact:</strong></p>
+                <ul class="mt-1 space-y-1 list-disc pl-5">
+                  <li>Enabled regulatory-compliant enterprise invoicing and expanded market reach in Brazil.</li>
+                  <li>Architected an extensible framework to accelerate future expansion into additional countries.</li>
+                  <li>Unlocked customer self-reporting for federal and state-level business labels using the same framework.</li>
+                </ul>
               </div>
-              <p class="text-base text-stone-600 leading-relaxed"><strong class="text-stone-900">Description:</strong> Owned the product roadmap and Agile Scrum delivery of new enterprise web services for bulk customer invoice maintenance and preset tax amount inputs.</p>
-              <p class="text-base text-emerald-800 leading-relaxed"><strong>Impact:</strong> Reduced manual processing time for Accounts Receivable specialists by 75%.</p>
-              <p class="pt-3 border-t border-stone-100 text-sm text-stone-500"><strong>Stakeholders:</strong> AR Engineering · Tax Product · Tax Engineering · Architects · Enterprise Customers · QA</p>
+              <p class="pt-3 border-t border-stone-100 text-sm text-stone-500"><strong>Stakeholders:</strong> Global Product · Tax Product · Tax Engineering · Supplier Invoices Product · Supplier Invoices Engineering · AR Engineering · Architects · Compliance</p>
             </div>
 
             <div class="bg-white p-6 rounded-2xl border border-stone-200 space-y-2.5">
-              <h4 class="font-bold text-stone-900 text-base">2. Expand Customer Invoicing Countries</h4>
-              <p class="text-base text-stone-600 leading-relaxed"><strong class="text-stone-900">Description:</strong> Designed and launched a country-specific invoice taxation framework for Brazil within Workday Finance.</p>
-              <p class="text-base text-emerald-800 leading-relaxed"><strong>Impact:</strong> Enabled regulatory-compliant enterprise invoicing and expanded market reach in Brazil.</p>
-              <p class="pt-3 border-t border-stone-100 text-sm text-stone-500"><strong>Stakeholders:</strong> Global Product Team · Tax Product Team · Tax Engineering Team · AR Engineering · Architects · Compliance</p>
+              <h4 class="font-bold text-stone-900 text-base">2. Customer Audit Trail Enhancements</h4>
+              <div class="text-base text-stone-600 leading-relaxed">
+                <p><strong class="text-stone-900">Description:</strong></p>
+                <ul class="mt-1 space-y-1 list-disc pl-5">
+                  <li>Enhanced historical change tracking and audit trail visibility across customer profile and invoicing records.</li>
+                  <li>Conducted extensive customer discovery through end-user interviews to define and prioritize requirements.</li>
+                </ul>
+              </div>
+              <p class="text-base text-emerald-800 leading-relaxed"><strong>Impact:</strong> Strengthened financial governance and audit traceability across customer invoicing workflows.</p>
+              <p class="pt-3 border-t border-stone-100 text-sm text-stone-500"><strong>Stakeholders:</strong> Compliance · AR Engineering · Architects · Supplier Invoices Product · Supplier Invoices Engineering · Customers</p>
             </div>
 
             <div class="bg-white p-6 rounded-2xl border border-stone-200 space-y-2.5">
@@ -382,10 +381,13 @@
             </div>
 
             <div class="bg-white p-6 rounded-2xl border border-stone-200 space-y-2.5">
-              <h4 class="font-bold text-stone-900 text-base">4. Customer Audit Trail Enhancements</h4>
-              <p class="text-base text-stone-600 leading-relaxed"><strong class="text-stone-900">Description:</strong> Enhanced historical change tracking and audit trail visibility across customer profile and invoicing records.</p>
-              <p class="text-base text-emerald-800 leading-relaxed"><strong>Impact:</strong> Strengthened financial governance and audit traceability across customer and supplier invoicing workflows.</p>
-              <p class="pt-3 border-t border-stone-100 text-sm text-stone-500"><strong>Stakeholders:</strong> Compliance · AR Engineering · Architects · Supplier Invoices Product · Supplier Invoices Engineering</p>
+              <div class="flex items-center justify-between gap-2">
+                <h4 class="font-bold text-stone-900 text-base">4. Bulk Customer Invoice Maintenance Web Services</h4>
+                <a href="workday-invoicing.html" class="text-sm font-semibold text-emerald-700 hover:underline shrink-0">View Case Study →</a>
+              </div>
+              <p class="text-base text-stone-600 leading-relaxed"><strong class="text-stone-900">Description:</strong> Designed and launched new enterprise web services for bulk customer invoice maintenance—capabilities previously available only within the Workday web application.</p>
+              <p class="text-base text-emerald-800 leading-relaxed"><strong>Impact:</strong> Reduced manual processing time for Accounts Receivable specialists by 75%.</p>
+              <p class="pt-3 border-t border-stone-100 text-sm text-stone-500"><strong>Stakeholders:</strong> AR Engineering · Tax Product · Tax Engineering · Architects · Customers</p>
             </div>
           </div>
         </div>
@@ -434,8 +436,9 @@
           <div class="flex flex-col sm:flex-row sm:items-start justify-between gap-2">
             <div>
               <h3 class="text-xl sm:text-2xl font-bold text-stone-900">Product Manager, Payouts</h3>
-              <div class="mt-2.5 flex flex-wrap items-center gap-3">
+              <div class="mt-2.5 flex flex-wrap items-center gap-4">
                 <img src="https://commons.wikimedia.org/wiki/Special:FilePath/PayPal.svg" alt="PayPal" class="h-7 w-auto object-contain company-logo" />
+                <img src="https://bd.visa.com/dam/VCOM/global/run-your-business/images/hyperwallet-logo-2-800x450.png" alt="Hyperwallet" class="h-12 w-auto object-contain company-logo" />
                 <span class="text-sm text-stone-500">· Vancouver, Canada</span>
               </div>
             </div>
@@ -447,35 +450,54 @@
           </p>
 
           <p class="mt-3 text-base text-stone-600 leading-relaxed">
-            Owned product strategy, domain roadmaps, and Agile cross-functional delivery across card authentication security, regional banking partner APIs, FX transparency, and multi-jurisdictional regulatory compliance.
+            Owned domain roadmaps and Agile cross-functional delivery for Prepaid Cards and compliance initiatives across all offered Payout methods.
           </p>
 
           <ul class="resume-tldr mt-5 space-y-3 text-base text-stone-700 leading-relaxed">
-            <li>• Delivered <strong>real-time MasterCard FX rate APIs</strong> on the web ahead of strict European regulatory deadlines.</li>
-            <li>• Expanded <strong>Middle East real-time bank transfer coverage</strong> via Standard Chartered Bank API integrations and enabled <strong>zero-to-one US escheatment compliance</strong>.</li>
+            <li>• Delivered mandatory EU regulatory initiatives across prepaid and FX—shipping <strong>MasterCard 3DS MFA security</strong> upgrades and <strong>real-time MasterCard FX rate APIs</strong> on schedule to prevent merchant program blocks.</li>
+            <li>• Expanded <strong>Middle East real-time fund transfer rails</strong> via <strong>Standard Chartered Bank</strong> API/webhook integrations and built <strong>zero-to-one US escheatment compliance</strong> plus automated <strong>payout expiry reset</strong> workflows.</li>
           </ul>
 
           <div class="resume-full hidden mt-7 space-y-5">
             <div class="bg-white p-6 rounded-2xl border border-stone-200 space-y-2.5">
               <div class="flex items-center justify-between gap-2">
-                <h4 class="font-bold text-stone-900 text-base">1. EU Prepaid Card 3DS</h4>
+                <h4 class="font-bold text-stone-900 text-base">1. EU Prepaid Card MFA Security</h4>
                 <a href="eu-sca-fx.html" class="text-sm font-semibold text-emerald-700 hover:underline shrink-0">View Case Study →</a>
               </div>
-              <p class="text-base text-stone-600 leading-relaxed"><strong class="text-stone-900">Description:</strong> Managed and delivered the initial MasterCard 3DS implementation and multi-phase 3DS upgrades across the EU prepaid card portfolio.</p>
-              <p class="text-base text-emerald-800 leading-relaxed"><strong>Impact:</strong> Delivered mandatory EU authentication security and regulatory compliance while managing post-production operations with third-party partners.</p>
-              <p class="pt-3 border-t border-stone-100 text-sm text-stone-500"><strong>Stakeholders:</strong> Mastercard · 3rd-Party Vendor · Risk · Compliance · Engineering · Customer Support</p>
+              <p class="text-base text-stone-600 leading-relaxed"><strong class="text-stone-900">Description:</strong> Owned end-to-end delivery of the initial MasterCard 3DS implementation and multi-phase 3DS upgrades across the EU prepaid card portfolio.</p>
+              <div class="text-base text-emerald-800 leading-relaxed">
+                <p><strong>Impact:</strong></p>
+                <ul class="mt-1 space-y-1 list-disc pl-5">
+                  <li>Delivered mandatory EU authentication security and regulatory compliance while managing post-production operations with third-party partners.</li>
+                  <li>Strengthened fraud prevention and user authentication across cardholders.</li>
+                </ul>
+              </div>
+              <p class="pt-3 border-t border-stone-100 text-sm text-stone-500"><strong>Stakeholders:</strong> Mastercard · 3rd-Party Vendor · Risk · Compliance · Engineering · Card Operations · Customer Support</p>
             </div>
 
             <div class="bg-white p-6 rounded-2xl border border-stone-200 space-y-2.5">
-              <h4 class="font-bold text-stone-900 text-base">2. Middle East Real-Time Bank Transfer API Integrations</h4>
-              <p class="text-base text-stone-600 leading-relaxed"><strong class="text-stone-900">Description:</strong> Led direct API and webhook integrations with Standard Chartered Bank to process real-time funds transfers in the UAE and Middle East.</p>
-              <p class="text-base text-emerald-800 leading-relaxed"><strong>Impact:</strong> Expanded regional payment coverage and enabled automated real-time disbursements.</p>
-              <p class="pt-3 border-t border-stone-100 text-sm text-stone-500"><strong>Stakeholders:</strong> Engineering · Standard Chartered Bank · Treasury</p>
+              <h4 class="font-bold text-stone-900 text-base">2. Middle East Real-Time Fund Transfer Payment Rails</h4>
+              <p class="text-base text-stone-600 leading-relaxed"><strong class="text-stone-900">Description:</strong> Led direct API and webhook integrations with Standard Chartered Bank to enable real-time funds transfers across the UAE and Middle East.</p>
+              <p class="text-base text-emerald-800 leading-relaxed"><strong>Impact:</strong> Expanded regional payment rail coverage and unlocked automated real-time disbursements.</p>
+              <p class="pt-3 border-t border-stone-100 text-sm text-stone-500"><strong>Stakeholders:</strong> Engineering · Standard Chartered Bank · Treasury · Operations · Customer Support</p>
+            </div>
+
+            <div class="bg-white p-6 rounded-2xl border border-stone-200 space-y-2.5">
+              <h4 class="font-bold text-stone-900 text-base">3. US Escheatment Compliance Enablement</h4>
+              <div class="text-base text-stone-600 leading-relaxed">
+                <p><strong class="text-stone-900">Description:</strong></p>
+                <ul class="mt-1 space-y-1 list-disc pl-5">
+                  <li>Built automated US escheatment capabilities from the ground up for abandoned funds in customer wallets, codifying complex rules across business, customer, and wallet types.</li>
+                  <li>Established end-to-end workflows across Operations, Treasury, and Customer Support to ensure seamless execution.</li>
+                </ul>
+              </div>
+              <p class="text-base text-emerald-800 leading-relaxed"><strong>Impact:</strong> Enabled statutory US escheatment compliance across customer wallet balances.</p>
+              <p class="pt-3 border-t border-stone-100 text-sm text-stone-500"><strong>Stakeholders:</strong> Compliance · Legal · Treasury · Operations · Customer Support</p>
             </div>
 
             <div class="bg-white p-6 rounded-2xl border border-stone-200 space-y-2.5">
               <div class="flex items-center justify-between gap-2">
-                <h4 class="font-bold text-stone-900 text-base">3. Real-Time MasterCard FX Rate API Integration</h4>
+                <h4 class="font-bold text-stone-900 text-base">4. Real-Time MasterCard FX Rate API Integration</h4>
                 <a href="eu-sca-fx.html" class="text-sm font-semibold text-emerald-700 hover:underline shrink-0">View Case Study →</a>
               </div>
               <p class="text-base text-stone-600 leading-relaxed"><strong class="text-stone-900">Description:</strong> Integrated MasterCard's FX API to disclose live exchange rates directly on the website ahead of EU regulatory deadlines.</p>
@@ -484,17 +506,10 @@
             </div>
 
             <div class="bg-white p-6 rounded-2xl border border-stone-200 space-y-2.5">
-              <h4 class="font-bold text-stone-900 text-base">4. US Escheatment Compliance Enablement</h4>
-              <p class="text-base text-stone-600 leading-relaxed"><strong class="text-stone-900">Description:</strong> Built and enabled automated US escheatment tracking, state address validation, and statutory workflows from scratch where no capability existed previously.</p>
-              <p class="text-base text-emerald-800 leading-relaxed"><strong>Impact:</strong> Enabled statutory US escheatment compliance across customer wallet balances.</p>
-              <p class="pt-3 border-t border-stone-100 text-sm text-stone-500"><strong>Stakeholders:</strong> Compliance · Legal · Treasury · Operations · Customer Support</p>
-            </div>
-
-            <div class="bg-white p-6 rounded-2xl border border-stone-200 space-y-2.5">
               <h4 class="font-bold text-stone-900 text-base">5. Payouts Lifecycle &amp; Payment Expiry Reset Enhancements</h4>
               <p class="text-base text-stone-600 leading-relaxed"><strong class="text-stone-900">Description:</strong> Designed and delivered automated payment expiry recalculation upon recall or return and improved payee status notifications.</p>
-              <p class="text-base text-emerald-800 leading-relaxed"><strong>Impact:</strong> Minimized client impact from short payment expiry windows and improved payee communication clarity.</p>
-              <p class="pt-3 border-t border-stone-100 text-sm text-stone-500"><strong>Stakeholders:</strong> Customer Support · Engineering</p>
+              <p class="text-base text-emerald-800 leading-relaxed"><strong>Impact:</strong> Minimized client disruption from short payment expiry windows and improved payee communication clarity.</p>
+              <p class="pt-3 border-t border-stone-100 text-sm text-stone-500"><strong>Stakeholders:</strong> Customer Support · Engineering · Operations</p>
             </div>
           </div>
         </div>
@@ -518,12 +533,12 @@
           </p>
 
           <p class="mt-3 text-base text-stone-600 leading-relaxed">
-            Owned end-to-end product strategy, roadmap, and P&amp;L for Retail Payments across 130M+ mobile subscribers.
+            Owned end-to-end product strategy, roadmap, P&amp;L, and go-to-market execution—spanning development, card issuance, merchant acquiring, analytics, and support—for Retail Payments across 130M+ mobile subscribers.
           </p>
 
           <ul class="resume-tldr mt-5 space-y-3 text-base text-stone-700 leading-relaxed">
-            <li>• Owned end-to-end product strategy and P&amp;L for Retail Payments, launching Pakistan’s first <strong>contactless NFC mobile payment service</strong> and exceeding first-year adoption forecasts by <strong>100%</strong>.</li>
-            <li>• Built a multi-rail merchant acceptance ecosystem (<strong>NFC, QR Code, Till Number, and Visa/MasterCard/UPI debit cards</strong>), negotiating commercial acquirer deals to process <strong>$0.3M+ within 3 months</strong>.</li>
+            <li>• Launched Pakistan’s first <strong>contactless NFC mobile payment service</strong> across <strong>130M+ subscribers</strong>, partnering with banks to unlock <strong>1,000+ retail locations</strong>, process <strong>$0.3M+ in 3 months</strong>, and exceed first-year adoption forecasts by <strong>100%</strong> (<strong>Q1 &amp; Q3 2015 awards</strong>).</li>
+            <li>• Expanded retail acceptance across <strong>130,000+ Telenor and Easypaisa agents</strong> via <strong>Till Number</strong> payments, launched linked <strong>Visa/MasterCard/UPI debit cards</strong>, and managed <strong>Online Payments</strong> operations.</li>
           </ul>
 
           <div class="resume-full hidden mt-7 space-y-5">
@@ -532,37 +547,43 @@
                 <h4 class="font-bold text-stone-900 text-base">1. Contactless NFC Mobile Payments Service</h4>
                 <a href="telenor-nfc.html" class="text-sm font-semibold text-emerald-700 hover:underline shrink-0">View Case Study →</a>
               </div>
-              <p class="text-base text-stone-600 leading-relaxed"><strong class="text-stone-900">Description:</strong> Designed and launched Pakistan's first contactless mobile payment service leveraging NFC technology for 130M+ mobile subscribers.</p>
-              <p class="text-base text-emerald-800 leading-relaxed"><strong>Impact:</strong> Exceeded first-year mobile payment adoption forecasts by 100% and earned the Easypaisa Quarterly Champion Award (Q1 2015) and Telenor Honor Award (Q3 2015).</p>
-              <p class="pt-3 border-t border-stone-100 text-sm text-stone-500"><strong>Stakeholders:</strong> Core Wallet Engineering · 3rd-Party Acquirers &amp; Partner Banks · Operations</p>
+              <div class="text-base text-stone-600 leading-relaxed">
+                <p><strong class="text-stone-900">Description:</strong></p>
+                <ul class="mt-1 space-y-1 list-disc pl-5">
+                  <li>Designed and launched Pakistan’s first contactless NFC mobile payment service for 130M+ mobile subscribers.</li>
+                  <li>Managed strategic banking relationships to establish industry-first acquirer network-sharing partnerships.</li>
+                  <li>Directed retail brand activation campaigns across malls and city-wide hotspots, backed by two-sided customer and merchant incentive programs.</li>
+                </ul>
+              </div>
+              <div class="text-base text-emerald-800 leading-relaxed">
+                <p><strong>Impact:</strong></p>
+                <ul class="mt-1 space-y-1 list-disc pl-5">
+                  <li>Scaled acceptance to 1,000+ retail locations and processed $0.3M+ within the first 3 months.</li>
+                  <li>Exceeded first-year mobile payment adoption forecasts by 100%, earning a Quarterly Champion Award (Q1 2015) and Honor Award (Q3 2015).</li>
+                </ul>
+              </div>
+              <p class="pt-3 border-t border-stone-100 text-sm text-stone-500"><strong>Stakeholders:</strong> Engineering · Product Development · Pricing · Mobile Wallet Operations &amp; Contact Center · 3rd-Party Acquirers · Banks · Merchants · Marketing · Brand Activation Partners</p>
             </div>
 
             <div class="bg-white p-6 rounded-2xl border border-stone-200 space-y-2.5">
-              <h4 class="font-bold text-stone-900 text-base">2. Multi-Rail Merchant Acceptance (QR Code &amp; Till Number)</h4>
-              <p class="text-base text-stone-600 leading-relaxed"><strong class="text-stone-900">Description:</strong> Designed and launched QR Code and Till Number payment channels alongside end-to-end merchant and operational processes, negotiating commercial agreements with third-party acquirers and banks.</p>
-              <p class="text-base text-emerald-800 leading-relaxed"><strong>Impact:</strong> Established industry-first acquirer partnerships and processed $0.3M+ within the first 3 months.</p>
-              <p class="pt-3 border-t border-stone-100 text-sm text-stone-500"><strong>Stakeholders:</strong> Payment Acquirers · Engineering · Merchant Sales · Risk &amp; Compliance</p>
+              <h4 class="font-bold text-stone-900 text-base">2. Multi-Rail Merchant Acceptance (Till Number)</h4>
+              <p class="text-base text-stone-600 leading-relaxed"><strong class="text-stone-900">Description:</strong> Designed and launched Till Number retail payment acceptance, owning end-to-end merchant enablement and operational workflows.</p>
+              <p class="text-base text-emerald-800 leading-relaxed"><strong>Impact:</strong> Enabled mobile wallet retail payments across 130,000+ existing Telenor and Easypaisa agents already providing bill payments and fund transfers.</p>
+              <p class="pt-3 border-t border-stone-100 text-sm text-stone-500"><strong>Stakeholders:</strong> Engineering · Easypaisa Sales · Telenor Sales · Marketing · Brand Activation Partners</p>
             </div>
 
             <div class="bg-white p-6 rounded-2xl border border-stone-200 space-y-2.5">
               <h4 class="font-bold text-stone-900 text-base">3. Mobile Wallet Debit Card Program</h4>
               <p class="text-base text-stone-600 leading-relaxed"><strong class="text-stone-900">Description:</strong> Managed strategic partnerships with Visa, MasterCard, and UPI to launch linked debit cards for mobile wallet customers.</p>
               <p class="text-base text-emerald-800 leading-relaxed"><strong>Impact:</strong> Expanded mobile wallet acceptance across nationwide ATM and card networks.</p>
-              <p class="pt-3 border-t border-stone-100 text-sm text-stone-500"><strong>Stakeholders:</strong> Visa · MasterCard · UPI · Card Issuing Operations · Legal &amp; Commercials</p>
+              <p class="pt-3 border-t border-stone-100 text-sm text-stone-500"><strong>Stakeholders:</strong> Visa · MasterCard · UPI · Card Issuing Operations</p>
             </div>
 
             <div class="bg-white p-6 rounded-2xl border border-stone-200 space-y-2.5">
-              <h4 class="font-bold text-stone-900 text-base">4. Retail Payments Go-To-Market</h4>
-              <p class="text-base text-stone-600 leading-relaxed"><strong class="text-stone-900">Description:</strong> Led retail brand activation campaigns across malls and city-wide hotspots, alternate sales channels, and two-sided customer/merchant incentive programs.</p>
-              <p class="text-base text-emerald-800 leading-relaxed"><strong>Impact:</strong> Rolled out employee launch achieving Rs. 6M+ in spend within 1 month and drove retail adoption.</p>
-              <p class="pt-3 border-t border-stone-100 text-sm text-stone-500"><strong>Stakeholders:</strong> Brand Marketing &amp; Communications · Alternate Sales Channels · Finance (P&amp;L)</p>
-            </div>
-
-            <div class="bg-white p-6 rounded-2xl border border-stone-200 space-y-2.5">
-              <h4 class="font-bold text-stone-900 text-base">5. Online Payments</h4>
-              <p class="text-base text-stone-600 leading-relaxed"><strong class="text-stone-900">Description:</strong> Managed the Online Payments product end-to-end, including merchant onboarding, checkout processes, and operational workflows.</p>
-              <p class="text-base text-emerald-800 leading-relaxed"><strong>Impact:</strong> Maintained end-to-end product operations for digital/online payment acceptance.</p>
-              <p class="pt-3 border-t border-stone-100 text-sm text-stone-500"><strong>Stakeholders:</strong> Online Merchants · Payment Gateway Engineering · Customer Support · Operations</p>
+              <h4 class="font-bold text-stone-900 text-base">4. Online Payments</h4>
+              <p class="text-base text-stone-600 leading-relaxed"><strong class="text-stone-900">Description:</strong> Led interim product management for Online Payments, overseeing merchant onboarding, checkout flows, and operational workflows.</p>
+              <p class="text-base text-emerald-800 leading-relaxed"><strong>Impact:</strong> Maintained end-to-end product operations for online payment acceptance.</p>
+              <p class="pt-3 border-t border-stone-100 text-sm text-stone-500"><strong>Stakeholders:</strong> Engineering · Payment Gateway · Online Merchants · Customer Support · Operations</p>
             </div>
           </div>
         </div>
@@ -585,19 +606,21 @@
           </p>
 
           <p class="mt-3 text-base text-stone-600 leading-relaxed">
-            Created the first cashless C2B payments ecosystem and led nationwide branchless banking agent network expansion to grow digital wallet penetration in unbanked segments.
+            Created the first cashless C2B payments ecosystem and led nationwide branchless banking agent network roadmap to grow digital wallet penetration in unbanked segments.
           </p>
 
           <ul class="resume-tldr mt-5 space-y-3 text-base text-stone-700 leading-relaxed">
-            <li>• Increased digital wallet adoption by <strong>5,000+ active users/month</strong> by developing phone banking access channels for under-served segments.</li>
-            <li>• Cut <strong>customer acquisition and activation costs by 30%</strong> by designing a countrywide banking agent network, pricing/commissioning models, and State Bank compliance framework.</li>
+            <li>• Grew digital wallet adoption by <strong>5,000+ active users/month</strong> by developing phone banking access channels for under-served segments.</li>
+            <li>• Launched Pakistan’s first <strong>cashless C2B ecosystem</strong> with <strong>500+ early adopters</strong>.</li>
+            <li>• Built the countrywide <strong>branchless agent network model</strong> (pricing, commissioning, BRDs, and <strong>State Bank approval</strong>), cutting <strong>customer acquisition and activation costs by 30%</strong>.</li>
           </ul>
 
           <div class="resume-full hidden mt-5 space-y-3 text-base text-stone-700 leading-relaxed">
             <p>• Increased digital wallet adoption by <strong>5,000+ active users/month</strong> by developing phone banking access channels for under-served segments.</p>
             <p>• Designed the countrywide banking agent network—solely building its <strong>pricing and commissioning models</strong>, operational SOPs, and legal agent agreements—cutting <strong>customer acquisition and activation costs by 30%</strong>.</p>
             <p>• Authored detailed Business Requirements Documents (BRDs) and partnered directly with core technology partner <strong>Fundamo (a Visa company)</strong> for end-to-end system deployment.</p>
-            <p>• Led university brand activation campaigns (converting 500+ students) and received a 2013 Milestone Spot Award for securing State Bank regulatory approval for the agent network launch.</p>
+            <p>• Led university brand activation campaigns, creating the first <strong>cashless ecosystem for C2B payments</strong> in Pakistan, adding <strong>500+ students</strong> into early adopters.</p>
+            <p>• Received honor awards in <strong>April 2013 and December 2013</strong> for securing <strong>State Bank regulatory approval</strong> for the agent network launch.</p>
           </div>
         </div>
 
@@ -615,18 +638,20 @@
           </div>
 
           <p class="mt-3 text-base text-stone-600 leading-relaxed">
-            Launched Pakistan’s first mobile wallet (MCB Lite), leading soft-launch user onboarding, pre-launch digital campaigns, and agent Android tablet UI/UX design.
+            Owned go-to-market, digital acquisition, and nationwide staff rollout for MCB’s mobile wallet.
           </p>
 
           <ul class="resume-tldr mt-5 space-y-3 text-base text-stone-700 leading-relaxed">
-            <li>• Onboarded <strong>8,000+ internal users within a 5-week soft launch period</strong> across Pakistan to validate wallet operations prior to full public rollout.</li>
-            <li>• Designed UI/UX and functional specifications for an <strong>MCB Lite Agent Android tablet application</strong> and spearheaded pre-launch digital acquisition campaigns.</li>
+            <li>• Launched Pakistan’s first mobile wallet, <strong>MCB Lite</strong>, achieving the onboarding of <strong>8,000+ internal users within a 5-week soft launch period</strong>.</li>
+            <li>• Drove pre-launch acquisition and digital growth—onboarding <strong>200 early influential adopters</strong>, <strong>doubling social followers in 3 months</strong>, and managing web/blog lead capture and end-to-end onboarding.</li>
           </ul>
 
           <div class="resume-full hidden mt-5 space-y-3 text-base text-stone-700 leading-relaxed">
-            <p>• Launched Pakistan’s first mobile wallet (<strong>MCB Lite</strong>), achieving the onboarding of <strong>8,000+ internal users within a 5-week soft launch period</strong>.</p>
-            <p>• Designed UI/UX and authored functional BRDs for an <strong>MCB Lite Agent Android tablet application</strong>, enhancing usability and agent onboarding speed.</p>
-            <p>• Spearheaded pre-launch digital marketing campaigns and merchant activation events—doubling social engagement within 4 months and earning an April 2013 Spot Award.</p>
+            <p>• Launched Pakistan’s first mobile wallet, <strong>MCB Lite</strong>, an innovative branchless banking solution.</p>
+            <p>• Led the nationwide staff launch, achieving <strong>80% registrations within 5 weeks</strong> and adding <strong>8,000+ customers</strong> by coordinating across every department and branch.</p>
+            <p>• Conducted pre-launch customer marketing campaigns and activation events, onboarding <strong>200 early influential adopters</strong> who generated positive social media buzz.</p>
+            <p>• <strong>Doubled social media followers in 3 months</strong> by actively managing social channels with targeted content to drive engagement and product uptake.</p>
+            <p>• Managed the <strong>MCB Mobile Payments website and blogs</strong>, driving traffic to MCB Lite, capturing leads across the web and MCB Mobile, and owning the end-to-end onboarding experience.</p>
           </div>
         </div>
 
@@ -636,11 +661,10 @@
   <footer class="border-t border-stone-200 mt-16 bg-white">
     <div class="max-w-5xl mx-auto px-6 py-14 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-8">
       <div>
-        <h2 class="font-editorial text-3xl text-stone-900">Let's build clear, resilient financial products.</h2>
-        <p class="mt-2 text-sm text-stone-600">Surrey / Greater Vancouver, BC · Fintech, Payments &amp; B2B SaaS</p>
+        <h2 class="font-editorial text-2xl lg:text-[1.75rem] text-stone-900 md:whitespace-nowrap">Let's build thoughtful products that delight customers!</h2>
       </div>
-      <div class="flex flex-wrap items-center gap-3">
-        <a href="https://www.linkedin.com/in/zaayer/" target="_blank" rel="noopener noreferrer" class="px-6 py-3.5 rounded-full bg-stone-900 text-white text-sm font-medium hover:bg-stone-800 transition">
+      <div class="flex flex-wrap items-center gap-3 shrink-0">
+        <a href="https://www.linkedin.com/in/zaayer/" target="_blank" rel="noopener noreferrer" class="px-6 py-3.5 rounded-full bg-stone-900 text-white text-sm font-medium hover:bg-stone-800 transition whitespace-nowrap inline-flex items-center gap-1.5">
           Get in Touch on LinkedIn ↗
         </a>
       </div>
