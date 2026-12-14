@@ -784,13 +784,12 @@
       <button class="tab-btn active" data-tab="r1">Release 1</button>
       <button class="tab-btn" data-tab="r2">Release 2</button>
       <button class="tab-btn" data-tab="r21">Release 2.1</button>
-      <button class="tab-btn" data-tab="dev">Product Development</button>
     </nav>
   </header>
   <div class="header-guide">
     <div class="header-guide-inner">
       <span class="guide-label">How to explore</span>
-      <span>Compare <strong>Release 1</strong> (MVP) → <strong>Release 2</strong> (AI framing, Blur-Pad &amp; quality) → <strong>Release 2.1</strong> (BUG-001 crop + Blur-Pad fix), or open <strong>Product Development</strong> for the Story Map &amp; Bug Triage.</span>
+      <span>Compare <strong>Release 1</strong> (MVP) → <strong>Release 2</strong> (AI framing, Blur-Pad &amp; quality) → <strong>Release 2.1</strong> (BUG-001 crop + Blur-Pad fix).</span>
     </div>
   </div>
 
@@ -1104,276 +1103,14 @@
       </div>
     </section>
 
-    <!-- TAB 3: PRODUCT DEVELOPMENT & MULTI-RELEASE STORY MAP -->
-    <section id="tab-dev" class="tab-panel">
-      <div class="pm-summary">
-        <div class="pm-header">
-          <div>
-            <h2>Product Development &amp; Release Roadmap</h2>
-            <p class="pm-subtitle">Single story map tracking our shipped MVP alongside candidate ideas for future iterations.</p>
-          </div>
-          <span class="pm-pill">3 Releases Mapped</span>
-        </div>
-
-        <div class="pm-release-grid">
-          <div class="pm-release-card r1">
-            <div class="pm-release-title">
-              <span>Release 1: Deterministic Crop</span>
-              <span class="status-tag status-shipped">Shipped</span>
-            </div>
-            <p>Browser-only core loop: upload or load a sample, pick a target aspect ratio, drag to frame, preview output dimensions, and export PNG/JPG.</p>
-          </div>
-
-          <div class="pm-release-card r2">
-            <div class="pm-release-title">
-              <span>Release 2 &amp; 2.1: Framing &amp; Controls</span>
-              <span class="status-tag status-shipped">Shipped (v2.1)</span>
-            </div>
-            <p>Client-side focal-point detection + Smart Crop, Blur-Pad Fit (with crop &amp; resize in v2.1), and JPG/WebP quality controls.</p>
-          </div>
-
-          <div class="pm-release-card r3">
-            <div class="pm-release-title">
-              <span>Release 3: AI Outpainting</span>
-              <span class="status-tag status-future">Exploratory</span>
-            </div>
-            <p>Generative canvas extension for aspect-ratio gaps with 30% edge guardrails, generated-pixel boundaries, and 1-click blur-pad fallback.</p>
-          </div>
-        </div>
-
-        <div class="pm-note">
-          <strong>Release 1 Scope Guardrail:</strong> Blur-pad fill, compression quality selector, and AI framing features are intentionally excluded from Release 1 to keep the MVP focused. New iterations are captured in <strong>Release 2</strong> and <strong>Release 2.1</strong>.
-        </div>
-      </div>
-
-      <div class="story-board-wrap">
-        <div class="story-legend">
-          <span class="legend-item"><span class="swatch" style="background:var(--act-bg)"></span> 1. Activities</span>
-          <span class="legend-item"><span class="swatch" style="background:var(--step-bg)"></span> 2. Steps</span>
-          <span class="legend-item"><span class="swatch" style="background:var(--detail-bg)"></span> 3. Release 1 (Shipped MVP)</span>
-          <span class="legend-item"><span class="swatch" style="background:var(--r2-bg); border-color:var(--r2-border)"></span> Release 2 / 2.1 (Shipped)</span>
-          <span class="legend-item"><span class="swatch" style="background:var(--r3-bg); border-color:var(--r3-border)"></span> Release 3 (Exploratory)</span>
-        </div>
-
-        <div class="story-grid">
-          <!-- Tier 1: Activities -->
-          <div class="tier-label">1. Activities (High-Level User Goals)</div>
-          <div class="s-card s-activity" style="grid-column: span 2;">Bring in an image</div>
-          <div class="s-card s-activity" style="grid-column: span 2;">Reframe to target aspect ratio</div>
-          <div class="s-card s-activity" style="grid-column: span 2;">Export final image</div>
-
-          <!-- Tier 2: Steps -->
-          <div class="tier-label">2. Steps (Sequential Subtasks)</div>
-          <div class="s-card s-step">1.1 Provide source image</div>
-          <div class="s-card s-step">1.2 Inspect native specs</div>
-          <div class="s-card s-step">2.1 Choose target ratio</div>
-          <div class="s-card s-step">2.2 Adjust crop area</div>
-          <div class="s-card s-step">3.1 Preview output</div>
-          <div class="s-card s-step">3.2 Download file</div>
-
-          <!-- Tier 3: Release 1 Details -->
-          <div class="tier-label">3. Details — Release 1 (Shipped MVP)</div>
-
-          <div class="col-stack">
-            <div class="s-card s-detail">Upload local JPG / PNG / WebP</div>
-            <div class="s-card s-detail">Load sample preset (3 options)</div>
-          </div>
-
-          <div class="col-stack">
-            <div class="s-card s-detail">Display native width &amp; height</div>
-            <div class="s-card s-detail">Display native aspect ratio</div>
-          </div>
-
-          <div class="col-stack">
-            <div class="s-card s-detail">Select ratio preset (1:1, 4:5, 16:9, 9:16)</div>
-            <div class="s-card s-detail">Enter custom W:H ratio</div>
-          </div>
-
-          <div class="col-stack">
-            <div class="s-card s-detail">Drag crop box on canvas</div>
-            <div class="s-card s-detail">Center crop box button</div>
-          </div>
-
-          <div class="col-stack">
-            <div class="s-card s-detail">Live cropped preview canvas</div>
-            <div class="s-card s-detail">Show output pixel dimensions</div>
-          </div>
-
-          <div class="col-stack">
-            <div class="s-card s-detail">Choose PNG or JPG format</div>
-            <div class="s-card s-detail">Download cropped image</div>
-          </div>
-
-          <!-- Release 1 Cutoff -->
-          <div class="release-divider">
-            <span>▲ RELEASE 1 (MVP) CUTOFF LINE — Shipped &amp; Frozen</span>
-            <span style="color:var(--muted); font-weight:600;">Release 2 &amp; 2.1 below are also shipped</span>
-          </div>
-
-          <!-- Release 2 & 2.1 Swimlane (Shipped) -->
-          <div class="lane-wrap lane-r2">
-            <div class="lane-header" style="color:var(--r2-text);">
-              <span>Release 2 &amp; 2.1 — Smart Framing, Blur-Pad &amp; Quality Controls</span>
-              <span class="status-tag status-shipped">Shipped (v2.1)</span>
-            </div>
-            <div class="lane-grid">
-              <div class="col-stack">
-                <div class="s-r2">
-                  <span class="card-tag tag-ux">Shipped R2</span><br />
-                  Auto-detect primary focal point (Face API + Saliency)
-                </div>
-              </div>
-
-              <div class="col-stack">
-                <div class="s-r2">
-                  <span class="card-tag tag-ux">Shipped R2</span><br />
-                  Display focal-point coordinates &amp; detection method
-                </div>
-              </div>
-
-              <div class="col-stack">
-                <div class="s-r2">
-                  <span class="card-tag tag-ux">Shipped R2</span><br />
-                  Blur-Pad Fit mode (non-destructive fit)
-                </div>
-                <div class="s-r2">
-                  <span class="card-tag tag-ux">Shipped R2</span><br />
-                  Auto-center crop box on detected focal point
-                </div>
-              </div>
-
-              <div class="col-stack">
-                <div class="s-r2">
-                  <span class="card-tag tag-ux">Shipped R2</span><br />
-                  Snap to Focal button
-                </div>
-                <div class="s-r2">
-                  <span class="card-tag tag-candidate">Shipped R2.1</span><br />
-                  Resize &amp; crop inside Blur-Pad Fit (BUG-001 fix)
-                </div>
-              </div>
-
-              <div class="col-stack">
-                <div class="s-r2">
-                  <span class="card-tag tag-ux">Shipped R2</span><br />
-                  Live Blur-Pad preview &amp; estimated file size
-                </div>
-              </div>
-
-              <div class="col-stack">
-                <div class="s-r2">
-                  <span class="card-tag tag-ux">Shipped R2</span><br />
-                  WebP format &amp; compression quality slider
-                </div>
-              </div>
-            </div>
-          </div>
-
-          <!-- Release 2.1 Cutoff -->
-          <div class="release-divider r2-div">
-            <span>▲ RELEASE 2.1 CUTOFF LINE — Shipped</span>
-            <span style="color:var(--muted); font-weight:600;">Items below are future / exploratory concepts</span>
-          </div>
-
-          <!-- Release 3 Swimlane -->
-          <div class="lane-wrap lane-r3">
-            <div class="lane-header" style="color:var(--r3-text);">
-              <span>Release 3 — Multi-Subject Guard &amp; AI Outpainting (Exploratory)</span>
-              <span>Future Concept</span>
-            </div>
-            <div class="lane-grid">
-              <div class="col-stack">
-                <div class="s-r3">
-                  <span class="card-tag tag-explore">Exploratory</span><br />
-                  Aspect-gap mask preview (highlights empty canvas area)
-                </div>
-              </div>
-
-              <div class="col-stack">
-                <div class="s-r3">
-                  <span class="card-tag tag-explore">Deferred from R2</span><br />
-                  Multi-subject collision guard (warns if 2+ faces exceed width)
-                </div>
-              </div>
-
-              <div class="col-stack">
-                <div class="s-r3">
-                  <span class="card-tag tag-explore">Deferred from R2</span><br />
-                  Recommended mode badge based on image geometry
-                </div>
-                <div class="s-r3">
-                  <span class="card-tag tag-explore">Exploratory</span><br />
-                  AI Background Extend mode
-                </div>
-              </div>
-
-              <div class="col-stack">
-                <div class="s-r3">
-                  <span class="card-tag tag-explore">Exploratory</span><br />
-                  30% max expansion guardrail per edge
-                </div>
-                <div class="s-r3">
-                  <span class="card-tag tag-explore">Exploratory</span><br />
-                  Dashed boundary showing AI-generated pixels
-                </div>
-                <div class="s-r3">
-                  <span class="card-tag tag-explore">Exploratory</span><br />
-                  1-click fallback to Blur-Pad
-                </div>
-              </div>
-
-              <div class="col-stack">
-                <div class="empty-slot">No new step items</div>
-              </div>
-
-              <div class="col-stack">
-                <div class="s-r3">
-                  <span class="card-tag tag-explore">Exploratory</span><br />
-                  Session rate-limit counter (e.g., 3 AI runs)
-                </div>
-                <div class="s-r3">
-                  <span class="card-tag tag-explore">Exploratory</span><br />
-                  Latency / timeout fallback handling
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <div class="bug-card">
-        <div class="bug-header">
-          <div>
-            <h3>Bug &amp; Issue Triage</h3>
-            <p>Defects and UX gaps logged during iterative testing across releases.</p>
-          </div>
-          <span class="pm-pill">1 Logged • 1 Fixed</span>
-        </div>
-        <table class="bug-table">
-          <thead>
-            <tr>
-              <th>ID</th>
-              <th>Found In</th>
-              <th>Description</th>
-              <th>Severity</th>
-              <th>Target Fix</th>
-              <th>Status</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr>
-              <td><strong>BUG-001</strong></td>
-              <td>Release 2</td>
-              <td>Cannot crop or adjust the source region when <strong>Blur-Pad Fit</strong> mode is active; forces 100% of the original image.</td>
-              <td><span class="sev-pill sev-med">Medium</span></td>
-              <td>Release 2.1</td>
-              <td><span class="fix-pill fix-done">Fixed</span></td>
-            </tr>
-          </tbody>
-        </table>
-      </div>
-    </section>
   </main>
+
+  <footer style="border-top: 1px solid var(--border); background: var(--surface); padding: 14px 24px;">
+    <div style="max-width: 1200px; margin: 0 auto; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; font-size: 0.8rem; color: var(--muted);">
+      <span>Aspect Ratio Cropper · Browser-Only Framing Tool</span>
+      <a href="../../aspect-ratio-cropper-pm.html" target="_blank" rel="noopener noreferrer" style="color: var(--text); font-weight: 600; text-decoration: none;">Product Docs ↗</a>
+    </div>
+  </footer>
 
   <script>
     const headerBadge = document.getElementById("headerBadge");
@@ -1400,9 +1137,6 @@
           headerBadge.textContent = "Release 2.1 • Crop + Blur-Pad Fix";
           headerBadge.className = "badge r2";
           controllers.r21.updateCropUI();
-        } else {
-          headerBadge.textContent = "Product Development • Story Map";
-          headerBadge.className = "badge dev";
         }
       });
     });

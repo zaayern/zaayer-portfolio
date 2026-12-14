@@ -1,18 +1,13 @@
 import { parseExifFromBuffer, analyzeFilename } from './exif/parser.js';
 import { decodeUprightCanvas, RedactionEditor } from './canvas/editor.js';
 import { getExportFormat, sanitizeBaseFilename, formatBytes, scrubAndExport } from './export/scrub.js';
-import { ProductManagementView } from './pm/docs.js';
 
 const SUPPORTED_TYPES = new Set(['image/jpeg', 'image/png', 'image/webp']);
 const SUPPORTED_EXT_RE = /\.(jpe?g|png|webp)$/i;
 const LARGE_FILE_BYTES = 25 * 1024 * 1024;
 
 // DOM Elements
-const tabAppBtn = document.getElementById('tab-app');
-const tabPmBtn = document.getElementById('tab-pm');
 const brandHome = document.getElementById('brand-home');
-const viewApp = document.getElementById('view-app');
-const viewPm = document.getElementById('view-pm');
 
 const emptyState = document.getElementById('empty-state');
 const workspace = document.getElementById('workspace');
@@ -51,8 +46,7 @@ const exportBtn = document.getElementById('export-btn');
 const privacyReceipt = document.getElementById('privacy-receipt');
 const receiptList = document.getElementById('receipt-list');
 
-const pmContent = document.getElementById('pm-content');
-const pmSubtabButtons = Array.from(document.querySelectorAll('.pm-subtab'));
+
 
 // App State
 let currentFile = null;
@@ -72,19 +66,6 @@ const editor = new RedactionEditor(canvasEl, () => {
   }
 });
 
-// Top-Level Tab Switching
-function switchTopTab(tab) {
-  const isApp = tab === 'app';
-  tabAppBtn.classList.toggle('is-active', isApp);
-  tabAppBtn.setAttribute('aria-selected', String(isApp));
-  tabPmBtn.classList.toggle('is-active', !isApp);
-  tabPmBtn.setAttribute('aria-selected', String(!isApp));
-  viewApp.classList.toggle('hidden', !isApp);
-  viewPm.classList.toggle('hidden', isApp);
-}
-
-tabAppBtn.addEventListener('click', () => switchTopTab('app'));
-tabPmBtn.addEventListener('click', () => switchTopTab('pm'));
 function resetToEmptyState() {
   clearAlerts();
   currentFile = null;
@@ -107,15 +88,12 @@ function resetToEmptyState() {
 
 brandHome.addEventListener('click', (e) => {
   e.preventDefault();
-  switchTopTab('app');
   resetToEmptyState();
 });
 
 startOverBtn.addEventListener('click', () => {
   resetToEmptyState();
 });
-
-new ProductManagementView(pmContent, pmSubtabButtons, () => switchTopTab('app'));
 
 // Alerts
 function showAlert(message) {

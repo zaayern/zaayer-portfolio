@@ -248,12 +248,11 @@ function renderOverview(onSwitchToApp) {
       <h2>Helpful Links</h2>
       <ul>
         <li>CBC Marketplace Investigation (Nov. 2026): <a href="https://www.cbc.ca/news/canada/app-data-privacy-9.7417814" target="_blank" rel="noopener noreferrer">cbc.ca/news/canada/app-data-privacy-9.7417814</a></li>
-        <li><button id="pm-go-app" class="pm-inline-link" type="button">Live PixelPure App</button> (switches to Tab 1)</li>
+        <li><a id="pm-go-app" class="pm-inline-link" href="https://pixelpure.zaayer.me/" target="_blank" rel="noopener noreferrer">Live PixelPure App ↗</a></li>
       </ul>
     </section>
   `;
 
-  wrap.querySelector('#pm-go-app').addEventListener('click', onSwitchToApp);
   return wrap;
 }
 
