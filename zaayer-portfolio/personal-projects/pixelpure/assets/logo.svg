@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+  <!-- Shield outline -->
+  <path d="M32 5.5C39.5 10.5 47.5 12.2 54.5 12.8V30.5C54.5 44.2 44.8 54.5 32 59C19.2 54.5 9.5 44.2 9.5 30.5V12.8C16.5 12.2 24.5 10.5 32 5.5Z" stroke="#1c1917" stroke-width="3.6" stroke-linejoin="round"/>
+  <!-- Outer aperture ring -->
+  <circle cx="32" cy="31" r="18" stroke="#1c1917" stroke-width="3.2"/>
+  <!-- 6-blade camera aperture -->
+  <path d="M32 13L38.2 23.8" stroke="#1c1917" stroke-width="2.6" stroke-linecap="round"/>
+  <path d="M47.6 22L35.1 25.6" stroke="#1c1917" stroke-width="2.6" stroke-linecap="round"/>
+  <path d="M47.6 40L38.2 29.2" stroke="#1c1917" stroke-width="2.6" stroke-linecap="round"/>
+  <path d="M32 49L25.8 38.2" stroke="#1c1917" stroke-width="2.6" stroke-linecap="round"/>
+  <path d="M16.4 40L28.9 36.4" stroke="#1c1917" stroke-width="2.6" stroke-linecap="round"/>
+  <path d="M16.4 22L25.8 32.8" stroke="#1c1917" stroke-width="2.6" stroke-linecap="round"/>
+</svg>

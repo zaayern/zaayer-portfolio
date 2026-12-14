@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PixelPure — Local-Only Photo Privacy &amp; EXIF Scrubber</title>
+  <link rel="icon" type="image/svg+xml" href="./assets/logo.svg" />
+  <link rel="stylesheet" href="./styles/main.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <div class="brand-group">
+        <a href="#app" id="brand-home" class="brand" aria-label="PixelPure Home">
+          <img src="./assets/logo.svg" alt="" class="brand-logo" width="32" height="32" />
+          <div class="brand-text">
+            <span class="brand-name">PixelPure</span>
+            <span class="brand-sub">PRIVACY STUDIO</span>
+          </div>
+        </a>
+        <span class="trust-badge" title="All parsing, redaction, and export run 100% locally in your browser">
+          <span class="trust-dot" aria-hidden="true"></span>
+          Local-Only · 0 KB Uploaded
+        </span>
+      </div>
+
+      <nav class="top-tabs" role="tablist" aria-label="Primary Views">
+        <button
+          id="tab-app"
+          class="top-tab is-active"
+          role="tab"
+          aria-selected="true"
+          aria-controls="view-app"
+          data-tab="app"
+          type="button"
+        >
+          PixelPure App
+        </button>
+        <button
+          id="tab-pm"
+          class="top-tab"
+          role="tab"
+          aria-selected="false"
+          aria-controls="view-pm"
+          data-tab="pm"
+          type="button"
+        >
+          Product Management
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="main-shell">
+    <!-- TAB 1: LIVE APP -->
+    <section id="view-app" class="view-panel" role="tabpanel" aria-labelledby="tab-app">
+      <!-- Empty State (Editorial 2-Column Hero) -->
+      <div id="empty-state" class="empty-state">
+        <div id="upload-alert" class="inline-alert hidden" role="alert"></div>
+
+        <div class="editorial-hero">
+          <!-- Left Column: Editorial Copy & Capabilities -->
+          <div class="hero-left">
+            <span class="hero-eyebrow">Browser-Only Photo Privacy</span>
+            <h1>Your media carries more than pixels</h1>
+            <p class="hero-sub">
+              Inspect hidden metadata, blur sensitive details, and export a verified clean copy—100% locally in your browser.
+            </p>
+
+            <hr class="hero-divider" />
+
+            <div class="hero-features">
+              <div class="hero-feature">
+                <span class="feature-icon" aria-hidden="true">
+                  <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M2.5 10s2.8-5 7.5-5 7.5 5 7.5 5-2.8 5-7.5 5-7.5-5-7.5-5z" />
+                    <circle cx="10" cy="10" r="2.2" />
+                  </svg>
+                </span>
+                <div>
+                  <h3>Metadata X-Ray</h3>
+                  <p>Reveal hidden camera models, GPS coordinates, and timestamps.</p>
+                </div>
+              </div>
+              <div class="hero-feature">
+                <span class="feature-icon" aria-hidden="true">
+                  <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7">
+                    <rect x="3" y="3" width="6" height="6" rx="1.2" />
+                    <rect x="11" y="3" width="6" height="6" rx="1.2" opacity="0.45" />
+                    <rect x="3" y="11" width="6" height="6" rx="1.2" opacity="0.45" />
+                    <rect x="11" y="11" width="6" height="6" rx="1.2" />
+                  </svg>
+                </span>
+                <div>
+                  <h3>Permanent Blur &amp; Redaction</h3>
+                  <p>Mask sensitive faces, license plates, and private details directly in the browser.</p>
+                </div>
+              </div>
+              <div class="hero-feature">
+                <span class="feature-icon" aria-hidden="true">
+                  <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M10 2.5l5.5 2.2v4.6c0 3.7-2.4 6.8-5.5 8.2-3.1-1.4-5.5-4.5-5.5-8.2V4.7L10 2.5z" />
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M7.5 10.2l1.8 1.8 3.4-3.6" />
+                  </svg>
+                </span>
+                <div>
+                  <h3>Safe Rename &amp; Clean Export</h3>
+                  <p>Strip tracking data, anonymize filenames, and export a verified clean image.</p>
+                </div>
+              </div>
+            </div>
+
+            <div class="hero-client-pill">
+              <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+                <rect x="3.5" y="7" width="9" height="6.5" rx="1.5" />
+                <path d="M5.5 7V5a2.5 2.5 0 015 0v2" stroke-linecap="round" />
+              </svg>
+              <span>100% Client-Side · Files never leave your device</span>
+            </div>
+          </div>
+
+          <!-- Right Column: Drop Zone + Interactive Before/After Preview -->
+          <div class="hero-right">
+            <div id="drop-zone" class="drop-zone" tabindex="0" role="button" aria-label="Upload a JPEG, PNG, or WebP photo">
+              <input id="file-input" type="file" accept=".jpg,.jpeg,.png,.webp,image/jpeg,image/png,image/webp" hidden />
+              <div class="drop-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M3 16.5v2.25A2.25 2.25 0 005.25 21h13.5A2.25 2.25 0 0021 18.75V16.5m-13.5-9L12 3m0 0l4.5 4.5M12 3v13.5" />
+                </svg>
+              </div>
+              <p class="drop-title">Drag &amp; drop a photo here to inspect</p>
+              <p class="drop-sub">or browse your device · Supports JPEG, PNG, WebP</p>
+
+              <!-- Visual Before/After Preview Frame -->
+              <div id="hero-compare" class="hero-compare" aria-hidden="true">
+                <div id="compare-after" class="compare-after">
+                  <img src="./assets/sample-photo.jpg" alt="" class="compare-img compare-clean" />
+                  <span class="compare-clean-badge">Cleaned · No Metadata</span>
+                </div>
+                <div id="compare-before" class="compare-before">
+                  <img src="./assets/sample-photo.jpg" alt="" class="compare-img" />
+                  <div class="compare-tags">
+                    <span class="compare-tag">GPS 49.2827° N, 123.1207° W</span>
+                    <span class="compare-tag">iPhone 16 Pro · 24mm f/1.78</span>
+                    <span class="compare-tag">2026-12-13 · 14:22:08</span>
+                    <span class="compare-tag">EXIF · Location · Device</span>
+                  </div>
+                </div>
+                <div id="compare-divider" class="compare-divider">
+                  <span class="compare-handle">&lsaquo;&rsaquo;</span>
+                </div>
+              </div>
+
+              <div class="drop-actions">
+                <button id="browse-btn" class="btn btn-primary btn-with-icon" type="button">
+                  <svg class="btn-icon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M3 13.5v2A1.5 1.5 0 004.5 17h11a1.5 1.5 0 001.5-1.5v-2M10 12.5V3m0 0L6.5 6.5M10 3l3.5 3.5" />
+                  </svg>
+                  <span>Choose Photo</span>
+                </button>
+                <button id="sample-btn" class="btn btn-secondary" type="button">Try Sample Photo</button>
+              </div>
+              <p class="drop-footnote">Processed locally in your browser · 100% private</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Workspace (Split View) -->
+      <div id="workspace" class="workspace hidden">
+        <div id="workspace-alert" class="inline-alert hidden" role="alert"></div>
+        <div id="large-file-warning" class="inline-warning hidden" role="status">
+          Large image detected (&gt; 25 MB). Local processing may take a moment—your photo stays on this device.
+        </div>
+
+        <div class="workspace-grid">
+          <!-- Left Panel: Interactive Redaction Canvas -->
+          <div class="panel canvas-panel">
+            <div class="canvas-toolbar">
+              <div class="toolbar-group segmented" role="group" aria-label="Redaction Mode">
+                <button id="mode-blur" class="tool-btn btn-with-icon is-active" type="button" data-mode="blur">
+                  <svg class="tool-icon" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 2.2C8 2.2 3.5 7.2 3.5 10a4.5 4.5 0 009 0c0-2.8-4.5-7.8-4.5-7.8z"/></svg>
+                  <span>Blur</span>
+                </button>
+                <button id="mode-pixelate" class="tool-btn btn-with-icon" type="button" data-mode="pixelate">
+                  <svg class="tool-icon" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><rect x="2.5" y="2.5" width="3" height="3" rx="0.5"/><rect x="6.5" y="2.5" width="3" height="3" rx="0.5" opacity="0.5"/><rect x="10.5" y="2.5" width="3" height="3" rx="0.5"/><rect x="2.5" y="6.5" width="3" height="3" rx="0.5" opacity="0.5"/><rect x="6.5" y="6.5" width="3" height="3" rx="0.5"/><rect x="10.5" y="6.5" width="3" height="3" rx="0.5" opacity="0.5"/><rect x="2.5" y="10.5" width="3" height="3" rx="0.5"/><rect x="6.5" y="10.5" width="3" height="3" rx="0.5" opacity="0.5"/><rect x="10.5" y="10.5" width="3" height="3" rx="0.5"/></svg>
+                  <span>Pixelate</span>
+                </button>
+              </div>
+              <div class="toolbar-group">
+                <button id="undo-btn" class="tool-btn" type="button" disabled>Undo</button>
+                <button id="clear-btn" class="tool-btn" type="button" disabled>Clear All</button>
+              </div>
+              <div class="toolbar-spacer"></div>
+              <div class="toolbar-group">
+                <button id="start-over-btn" class="tool-btn tool-btn-subtle" type="button">← Start Over</button>
+                <button id="replace-btn" class="tool-btn tool-btn-subtle" type="button">Replace Photo</button>
+              </div>
+              <input id="replace-input" type="file" accept=".jpg,.jpeg,.png,.webp,image/jpeg,image/png,image/webp" hidden />
+            </div>
+
+            <div class="canvas-stage" id="canvas-stage">
+              <canvas id="redaction-canvas"></canvas>
+            </div>
+            <div class="canvas-footer">
+              <span class="canvas-hint">Click or touch and drag on the photo to obscure faces, license plates, or addresses.</span>
+              <div class="footer-pills">
+                <span id="image-dims" class="mono-pill"></span>
+                <span id="image-format" class="mono-pill">JPEG</span>
+                <span id="box-count" class="mono-pill">0 redactions</span>
+                <span id="export-status" class="mono-pill status-pill-pending">Status: Ready to Scrub</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right Panel: Metadata X-Ray & Export Controls -->
+          <aside class="panel inspector-panel">
+            <div class="card">
+              <div class="card-header">
+                <div>
+                  <h2>Metadata X-Ray</h2>
+                  <p class="card-subtitle">What apps can see in this file</p>
+                </div>
+                <span id="exif-summary-badge" class="status-badge">Scanning…</span>
+              </div>
+
+              <div id="xray-rows" class="xray-list"></div>
+
+              <details id="raw-exif-drawer" class="raw-drawer">
+                <summary>View Raw EXIF Tags</summary>
+                <div id="raw-exif-content" class="raw-exif-table-wrap"></div>
+              </details>
+            </div>
+
+            <div class="card">
+              <div class="card-header">
+                <div>
+                  <h2>Safe Rename</h2>
+                  <p class="card-subtitle">Strip dates, locations, and clues from filename</p>
+                </div>
+              </div>
+              <div class="rename-toggle-row">
+                <label class="switch-label" for="keep-filename-toggle">
+                  <input id="keep-filename-toggle" type="checkbox" class="switch-input" />
+                  <span class="switch-track" aria-hidden="true"></span>
+                  <span>Keep original filename</span>
+                </label>
+              </div>
+              <div class="rename-field">
+                <label for="safe-filename-input" class="sr-only">Clean output filename</label>
+                <div class="input-with-ext">
+                  <input id="safe-filename-input" type="text" autocomplete="off" spellcheck="false" />
+                  <span id="safe-filename-ext" class="ext-chip">.jpg</span>
+                </div>
+                <p class="field-hint">Invalid characters are sanitized automatically; extension is preserved.</p>
+              </div>
+
+              <button id="export-btn" class="btn btn-primary btn-full btn-with-icon" type="button">
+                <svg class="btn-icon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M3 13.5v2A1.5 1.5 0 004.5 17h11a1.5 1.5 0 001.5-1.5v-2M10 3v9.5m0 0l-3.5-3.5M10 12.5l3.5-3.5" />
+                </svg>
+                <span>Scrub &amp; Download Clean Photo</span>
+              </button>
+            </div>
+
+            <!-- Privacy Receipt (Shown after export) -->
+            <div id="privacy-receipt" class="card receipt-card hidden" aria-live="polite">
+              <div class="card-header">
+                <div>
+                  <h2>Privacy Receipt</h2>
+                  <p class="card-subtitle">Before vs. After Verification</p>
+                </div>
+                <span class="status-badge status-clean">Verified Clean ✓</span>
+              </div>
+              <dl id="receipt-list" class="receipt-list"></dl>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 2: PRODUCT MANAGEMENT SHOWCASE -->
+    <section id="view-pm" class="view-panel hidden" role="tabpanel" aria-labelledby="tab-pm">
+      <div class="pm-header-bar">
+        <div class="pm-title-group">
+          <h1>PixelPure — Product Documentation</h1>
+          <span class="pm-badge-official">Official</span>
+        </div>
+        <div class="pm-callout">
+          Target Release: <strong>Release 1 · Dec 2026</strong>
+        </div>
+      </div>
+
+      <div class="pm-subtabs" role="tablist" aria-label="Product Documentation Sections">
+        <button class="pm-subtab is-active" role="tab" aria-selected="true" data-pm-tab="overview" type="button">Overview</button>
+        <button class="pm-subtab" role="tab" aria-selected="false" data-pm-tab="story-map" type="button">Story Map</button>
+        <button class="pm-subtab" role="tab" aria-selected="false" data-pm-tab="requirements" type="button">Requirements</button>
+        <button class="pm-subtab" role="tab" aria-selected="false" data-pm-tab="faqs" type="button">FAQs</button>
+      </div>
+
+      <div id="pm-content" class="pm-content"></div>
+    </section>
+  </main>
+
+  <script type="module" src="./src/app.js"></script>
+</body>
+</html>
