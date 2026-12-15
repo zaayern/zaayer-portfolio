@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>VanFX — Live Metro Vancouver Cash Exchange Rates</title>
+  <meta
+    name="description"
+    content="Compare live walk-in USD and CAD physical cash exchange rates across Metro Vancouver bureaus within your chosen radius."
+  />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,600;9..40,700&family=Inter:wght@400;500;600&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <button
+        type="button"
+        id="brand-home-btn"
+        class="wordmark-btn"
+        aria-label="VanFX Home — return to search"
+      >
+        <span class="wordmark-van">van</span><span class="wordmark-fx">fx.</span>
+      </button>
+
+      <nav class="top-nav" aria-label="Primary views" role="tablist">
+        <button
+          type="button"
+          id="nav-tab-rates"
+          class="top-nav-tab is-active"
+          role="tab"
+          aria-selected="true"
+          data-view="rates"
+        >
+          Rates
+        </button>
+        <button
+          type="button"
+          id="nav-tab-release2"
+          class="top-nav-tab"
+          role="tab"
+          aria-selected="false"
+          data-view="release2"
+        >
+          Release 2
+        </button>
+        <button
+          type="button"
+          id="nav-tab-spec"
+          class="top-nav-tab"
+          role="tab"
+          aria-selected="false"
+          data-view="spec"
+        >
+          Product Spec
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <main id="app-main" class="app-main">
+    <!-- Tab 1: Live App Experience -->
+    <section id="view-rates" class="rates-view is-landing" aria-label="Live exchange rate finder">
+      <div class="rates-container">
+        <div id="landing-hero" class="landing-hero">
+          <h1 class="hero-title">Best cash exchange near you</h1>
+          <p class="hero-subtitle">Compare live walk-in rates across Metro Vancouver</p>
+        </div>
+
+        <div id="search-form-mount"></div>
+        <div id="results-mount" class="results-mount" hidden></div>
+      </div>
+    </section>
+
+    <!-- Tab 2: Release 2 (Multi-Currency + Interactive Map View) -->
+    <section id="view-release2" class="rates-view is-landing" aria-label="Release 2 multi-currency and map finder" hidden>
+      <div class="rates-container">
+        <div class="landing-hero">
+          <h1 class="hero-title">Every dollar counts when you swap cash</h1>
+          <p class="hero-subtitle">Compare live walk-in rates across Metro Vancouver</p>
+        </div>
+
+        <div id="r2-form-mount"></div>
+        <div id="r2-results-mount" class="results-mount" hidden></div>
+      </div>
+    </section>
+
+    <!-- Tab 3: Product Management Documentation Suite -->
+    <section id="view-spec" class="spec-view" aria-label="Product Management Documentation" hidden>
+      <div id="spec-mount" class="spec-container"></div>
+    </section>
+  </main>
+
+  <script type="module" src="/js/app.js"></script>
+</body>
+</html>
