@@ -41,35 +41,41 @@
       object-position: 50% 18%;
     }
 
-    /* Scoped PixelPure Product Documentation Styles */
+    /* Scoped VanFX Product Documentation Styles */
     .pm-shell {
-      --bg: #f4f1ea;
-      --surface: #faf9f5;
-      --surface-card: #ffffff;
-      --surface-muted: #eeeae1;
-      --border: #e3ded3;
-      --border-strong: #cfc8ba;
-      --text: #1c1917;
-      --text-muted: #57534e;
-      --text-subtle: #78716c;
-      --primary: #1c1917;
-      --primary-fg: #faf9f5;
-      --accent: #1d4ed8;
-      --accent-soft: #eff6ff;
-      --warning: #b45309;
-      --warning-border: #fde68a;
-      --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
-      --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-      --radius: 14px;
-      --shadow-sm: 0 1px 2px rgba(28, 25, 23, 0.05);
-    }
-
-    .pm-shell code {
-      font-family: var(--font-mono);
-      font-size: 0.88em;
-      background: var(--surface-muted);
-      padding: 0.12em 0.35em;
-      border-radius: 4px;
+      --bg-canvas: #FAF9F6;
+      --surface-card: #FFFFFF;
+      --surface-input: #F5F4F0;
+      --surface-input-hover: #EEECE6;
+      --surface-subtle: #F7F6F2;
+      --border: #E5E2DA;
+      --border-subtle: #E5E2DA;
+      --divider: #ECE9E2;
+      --text-primary: #1C1917;
+      --text-secondary: #57534E;
+      --text-muted: #78716C;
+      --accent: #059669;
+      --accent-emerald: #059669;
+      --accent-emerald-hover: #047857;
+      --accent-hover: #047857;
+      --accent-text: #047857;
+      --accent-soft: #ECFDF5;
+      --accent-tint: #ECFDF5;
+      --accent-border: #A7F3D0;
+      --surface-tile: #F7F6F2;
+      --tile-border: #E5E2DA;
+      --pill-track: #ECE9E2;
+      --radius-well: 14px;
+      --shadow-pill: 0 1px 3px rgba(28, 25, 23, 0.08), 0 1px 1px rgba(28, 25, 23, 0.04);
+      --amber-bg: #FFFBEB;
+      --amber-border: #FDE68A;
+      --amber-text: #B45309;
+      --radius-card: 18px;
+      --radius-input: 12px;
+      --radius-pill: 9999px;
+      --shadow-card: 0 1px 2px rgba(28, 25, 23, 0.05);
+      --font-display: 'Space Grotesk', sans-serif;
+      --font-body: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
     }
 
     .pm-shell .pm-header-bar {
@@ -95,16 +101,16 @@
       font-weight: 600;
       text-transform: uppercase;
       letter-spacing: 0.04em;
-      background: var(--accent-soft);
-      color: var(--accent);
-      border: 1px solid #bfdbfe;
+      background: var(--accent-tint);
+      color: var(--accent-text);
+      border: 1px solid var(--accent-border);
       padding: 2px 8px;
       border-radius: 6px;
     }
 
     .pm-shell .pm-callout {
       font-size: 12.5px;
-      color: var(--text-muted);
+      color: var(--text-secondary);
       background: var(--surface-card);
       border: 1px solid var(--border);
       padding: 6px 12px;
@@ -121,305 +127,592 @@
 
     .pm-shell .pm-subtab {
       appearance: none;
+      background: none;
       border: none;
-      background: transparent;
-      font-family: var(--font-sans);
+      border-bottom: 2px solid transparent;
+      padding: 10px 14px;
+      font-family: inherit;
       font-size: 14px;
       font-weight: 600;
       color: var(--text-muted);
-      padding: 10px 14px;
-      border-bottom: 2px solid transparent;
       cursor: pointer;
       white-space: nowrap;
-      transition: color 0.15s, border-color 0.15s;
+      transition: color 0.15s ease, border-color 0.15s ease;
     }
 
     .pm-shell .pm-subtab:hover {
-      color: var(--text);
+      color: var(--text-primary);
     }
 
     .pm-shell .pm-subtab.is-active {
-      color: var(--text);
-      border-bottom-color: var(--primary);
+      color: var(--accent-text);
+      border-bottom-color: var(--accent-text);
     }
 
-    .pm-shell .pm-doc-card {
-      background: var(--surface-card);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 24px;
-      box-shadow: var(--shadow-sm);
+    .pm-shell code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.88em;
+      background: var(--surface-input);
+      padding: 0.12em 0.35em;
+      border-radius: 4px;
     }
 
-    .pm-shell .pm-toc {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      padding: 12px 14px;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      margin-bottom: 22px;
-    }
+/* ==========================================================================
+   Tab 2: Product Spec (Enterprise PM Documentation Suite)
+   ========================================================================== */
 
-    .pm-shell .pm-toc a {
-      font-size: 12.5px;
-      font-weight: 600;
-      color: var(--accent);
-      text-decoration: none;
-      padding: 3px 8px;
-      border-radius: 5px;
-    }
+.spec-view {
+  padding: 28px 16px 72px;
+}
 
-    .pm-shell .pm-toc a:hover {
-      background: var(--accent-soft);
-    }
+.spec-container {
+  max-width: 1040px;
+  margin: 0 auto;
+}
 
-    .pm-shell .pm-section {
-      margin-bottom: 24px;
-    }
+.spec-header-card {
+  background: var(--surface-card);
+  border-radius: var(--radius-card);
+  box-shadow: var(--shadow-card);
+  padding: 24px;
+  margin-bottom: 20px;
+}
 
-    .pm-shell .pm-section:last-child {
-      margin-bottom: 0;
-    }
+.spec-header-top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 16px;
+}
 
-    .pm-shell .pm-section h2 {
-      font-size: 16px;
-      font-weight: 600;
-      color: var(--text);
-      margin-bottom: 10px;
-      padding-bottom: 6px;
-      border-bottom: 1px solid var(--border);
-    }
+.spec-title-group {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
 
-    .pm-shell .pm-section p,
-    .pm-shell .pm-section li {
-      color: var(--text-muted);
-      font-size: 14px;
-      line-height: 1.65;
-    }
+.spec-title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: clamp(22px, 3.5vw, 28px);
+  letter-spacing: -0.02em;
+}
 
-    .pm-shell .pm-section ul,
-    .pm-shell .pm-section ol,
-    .pm-shell .pm-table ol {
-      margin: 8px 0 0;
+.official-badge {
+  background: var(--accent-soft);
+  color: var(--accent-text);
+  font-size: 12px;
+  font-weight: 600;
+  padding: 4px 10px;
+  border-radius: var(--radius-pill);
+}
+
+.release-callout {
+  background: var(--surface-tile);
+  border: 1px solid var(--tile-border);
+  border-radius: 12px;
+  padding: 8px 14px;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--text-secondary);
+}
+
+.spec-subtabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  border-top: 1px solid var(--divider);
+  padding-top: 16px;
+}
+
+.spec-subtab {
+  border: none;
+  background: var(--surface-input);
+  color: var(--text-secondary);
+  font-size: 13.5px;
+  font-weight: 500;
+  padding: 8px 16px;
+  border-radius: var(--radius-pill);
+  cursor: pointer;
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.spec-subtab:hover {
+  color: var(--text-primary);
+}
+
+.spec-subtab.is-active {
+  background: var(--text-primary);
+  color: #FFFFFF;
+  font-weight: 600;
+}
+
+.spec-panel {
+  background: var(--surface-card);
+  border-radius: var(--radius-card);
+  box-shadow: var(--shadow-card);
+  padding: 24px;
+}
+
+@media (min-width: 768px) {
+  .spec-panel {
+    padding: 32px;
+  }
+}
+
+.toc-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding-bottom: 20px;
+  margin-bottom: 24px;
+  border-bottom: 1px solid var(--divider);
+}
+
+.toc-link {
+  font-size: 12.5px;
+  font-weight: 500;
+  color: var(--accent-text);
+  background: var(--accent-soft);
+  padding: 5px 12px;
+  border-radius: var(--radius-pill);
+  text-decoration: none;
+}
+
+.toc-link:hover {
+  background: #D1FAE5;
+}
+
+.spec-section {
+  margin-bottom: 28px;
+}
+
+.spec-section:last-child {
+  margin-bottom: 0;
+}
+
+.spec-section h3 {
+  margin: 0 0 10px;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 18px;
+  letter-spacing: -0.015em;
+  color: var(--text-primary);
+}
+
+.spec-section ul,
+.spec-section ol {
+  margin: 0;
+  padding-left: 20px;
+  color: var(--text-secondary);
+}
+
+.spec-section li {
+  margin-bottom: 8px;
+}
+
+.spec-section li strong {
+  color: var(--text-primary);
+}
+
+.spec-table-wrap {
+  overflow-x: auto;
+  border: 1px solid var(--tile-border);
+  border-radius: var(--radius-well);
+}
+
+.spec-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14px;
+}
+
+.spec-table th,
+.spec-table td {
+  text-align: left;
+  padding: 12px 14px;
+  border-bottom: 1px solid var(--tile-border);
+  vertical-align: top;
+}
+
+.spec-table th {
+  background: var(--surface-tile);
+  font-weight: 600;
+  color: var(--text-primary);
+  font-size: 13px;
+}
+
+.spec-table tr:last-child td {
+  border-bottom: none;
+}
+
+.spec-link {
+  color: var(--accent-text);
+  font-weight: 500;
+  text-decoration: none;
+}
+
+.spec-link:hover {
+  text-decoration: underline;
+}
+
+/* Interactive 4-Column Story Map */
+.story-map-hint {
+  margin: 0 0 18px;
+  font-size: 13.5px;
+  color: var(--text-secondary);
+}
+
+.story-map-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 14px;
+}
+
+@media (min-width: 900px) {
+  .story-map-grid {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
+
+.story-col {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.story-activity {
+  background: var(--text-primary);
+  color: #FFFFFF;
+  border-radius: 14px;
+  padding: 12px 14px;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 14.5px;
+  letter-spacing: -0.01em;
+}
+
+.story-step {
+  background: var(--surface-input);
+  color: var(--text-secondary);
+  border-radius: 12px;
+  padding: 10px 12px;
+  font-size: 13px;
+  font-weight: 500;
+}
+
+.story-card-btn {
+  width: 100%;
+  text-align: left;
+  background: var(--accent-soft);
+  border: 1.5px solid #A7F3D0;
+  border-radius: 14px;
+  padding: 12px 14px;
+  cursor: pointer;
+  transition: transform 0.14s ease, box-shadow 0.14s ease, border-color 0.14s ease;
+}
+
+.story-card-btn:hover {
+  transform: translateY(-2px);
+  border-color: var(--accent-emerald);
+  box-shadow: var(--shadow-pill);
+}
+
+.story-card-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 6px;
+}
+
+.story-ticket {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 12.5px;
+  color: var(--accent-text);
+}
+
+.story-uc-pill {
+  font-size: 11px;
+  font-weight: 600;
+  background: #FFFFFF;
+  color: var(--accent-text);
+  padding: 2px 8px;
+  border-radius: var(--radius-pill);
+}
+
+.story-card-body {
+  font-size: 13px;
+  color: var(--text-primary);
+  line-height: 1.45;
+}
+
+.cut-line-divider {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 22px 0 18px;
+  color: var(--accent-text);
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 13px;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+.cut-line-divider::before,
+.cut-line-divider::after {
+  content: '';
+  flex: 1;
+  height: 2px;
+  background: repeating-linear-gradient(
+    90deg,
+    var(--accent-emerald) 0,
+    var(--accent-emerald) 8px,
+    transparent 8px,
+    transparent 14px
+  );
+}
+
+.cut-line-divider.is-r3 {
+  color: var(--text-muted);
+}
+
+.cut-line-divider.is-r3::before,
+.cut-line-divider.is-r3::after {
+  background: repeating-linear-gradient(
+    90deg,
+    #CBD5E1 0,
+    #CBD5E1 8px,
+    transparent 8px,
+    transparent 14px
+  );
+}
+
+.story-card-r2,
+.story-card-r2-btn,
+.story-card-r3 {
+  width: 100%;
+  text-align: left;
+  background: var(--surface-tile);
+  border: 1.5px dashed #CBD5E1;
+  border-radius: 14px;
+  padding: 12px 14px;
+  font-size: 13px;
+  color: var(--text-secondary);
+  line-height: 1.45;
+}
+
+.story-card-r2-btn {
+  cursor: pointer;
+  transition: transform 0.14s ease, box-shadow 0.14s ease, border-color 0.14s ease, background-color 0.14s ease;
+}
+
+.story-card-r2-btn:hover {
+  transform: translateY(-2px);
+  border-color: var(--accent-emerald);
+  background: #FFFFFF;
+  box-shadow: var(--shadow-pill);
+}
+
+.story-card-r3 {
+  color: var(--text-muted);
+}
+
+.release-pill {
+  display: inline-block;
+  font-size: 11px;
+  font-weight: 600;
+  padding: 2px 8px;
+  border-radius: var(--radius-pill);
+}
+
+.release-pill.is-r1 {
+  background: var(--accent-soft);
+  color: var(--accent-text);
+}
+
+.release-pill.is-r2 {
+  background: var(--surface-input);
+  color: var(--text-secondary);
+}
+
+.story-r2-label,
+.story-r3-label {
+  display: inline-block;
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--accent-text);
+  background: var(--accent-soft);
+  padding: 2px 8px;
+  border-radius: var(--radius-pill);
+  margin-bottom: 6px;
+}
+
+.story-r3-label {
+  color: var(--text-muted);
+  background: var(--pill-track);
+}
+
+.story-card-empty {
+  display: none;
+}
+
+@media (min-width: 900px) {
+  .story-card-empty {
+    display: block;
+  }
+}
+
+/* Requirements Sub-Tabs */
+.uc-tabs-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 20px;
+}
+
+.uc-tab-btn {
+  border: none;
+  background: var(--surface-input);
+  color: var(--text-secondary);
+  font-size: 13px;
+  font-weight: 500;
+  padding: 7px 14px;
+  border-radius: var(--radius-pill);
+  cursor: pointer;
+  transition: background-color 0.14s ease, color 0.14s ease;
+}
+
+.uc-tab-btn:hover {
+  color: var(--text-primary);
+}
+
+.uc-tab-btn.is-active {
+  background: var(--accent-emerald);
+  color: #FFFFFF;
+  font-weight: 600;
+}
+
+.uc-summary-row-btn {
+  background: none;
+  border: none;
+  padding: 0;
+  color: var(--accent-text);
+  font-weight: 600;
+  cursor: pointer;
+  text-align: left;
+  font-size: 14px;
+}
+
+.uc-summary-row-btn:hover {
+  text-decoration: underline;
+}
+
+.uc-card-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+/* FAQs Accordions */
+.faq-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.faq-item {
+  background: var(--surface-tile);
+  border: 1px solid var(--tile-border);
+  border-radius: var(--radius-well);
+  overflow: hidden;
+}
+
+.faq-trigger {
+  width: 100%;
+  border: none;
+  background: transparent;
+  padding: 16px 18px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  text-align: left;
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 15.5px;
+  color: var(--text-primary);
+  cursor: pointer;
+}
+
+.faq-answer {
+  padding: 0 18px 16px;
+  font-size: 14.5px;
+  color: var(--text-secondary);
+  line-height: 1.6;
+}
+
+.faq-chevron {
+  flex-shrink: 0;
+  color: var(--text-muted);
+  transition: transform 0.2s ease;
+}
+
+.faq-item.is-open .faq-chevron {
+  transform: rotate(180deg);
+}
+
+
+    /* Restore list styles stripped by Tailwind Preflight & align Use Case table rows equally */
+    .pm-shell .spec-section ul {
+      list-style-type: disc;
       padding-left: 20px;
     }
-
-    .pm-shell .pm-section ul {
+    .pm-shell .spec-section ol {
+      list-style-type: decimal;
+      padding-left: 20px;
+    }
+    .pm-shell .spec-table ul,
+    .pm-shell .spec-table ol {
+      margin: 0 !important;
+      padding: 0 !important;
+      list-style-position: inside;
+    }
+    .pm-shell .spec-table li {
+      padding-left: 0;
+      margin-left: 0;
+    }
+    .pm-shell .spec-table ul {
       list-style-type: disc;
     }
-
-    .pm-shell .pm-section ol,
-    .pm-shell .pm-table ol {
+    .pm-shell .spec-table ol {
       list-style-type: decimal;
     }
-
-    .pm-shell .pm-section li + li,
-    .pm-shell .pm-table li + li {
-      margin-top: 6px;
-    }
-
-    .pm-shell .pm-table-wrap {
-      overflow-x: auto;
-      margin-top: 10px;
-    }
-
-    .pm-shell .pm-table {
-      width: 100%;
-      border-collapse: collapse;
-      font-size: 13.5px;
-    }
-
-    .pm-shell .pm-table th,
-    .pm-shell .pm-table td {
-      border: 1px solid var(--border);
-      padding: 10px 12px;
-      text-align: left;
-      vertical-align: top;
-      color: var(--text-muted);
-    }
-
-    .pm-shell .pm-table th {
-      background: var(--surface-muted);
-      font-weight: 600;
-      color: var(--text);
-      width: 24%;
-    }
-
-    .pm-shell .pm-inline-link {
-      appearance: none;
-      border: none;
-      background: none;
-      padding: 0;
-      font: inherit;
-      color: var(--accent);
-      font-weight: 600;
-      cursor: pointer;
-      text-decoration: underline;
-    }
-
-    .pm-shell .pm-section a:not(.pm-inline-link) {
-      color: var(--accent);
-      text-decoration: underline;
-    }
-
-    /* Story Map */
-    .pm-shell .story-map-wrap {
-      overflow-x: auto;
-    }
-
-    .pm-shell .story-map-grid {
-      display: grid;
-      grid-template-columns: repeat(4, minmax(210px, 1fr));
-      gap: 12px;
-      min-width: 840px;
-    }
-
-    .pm-shell .sm-col-header {
-      background: var(--primary);
-      color: var(--primary-fg);
-      padding: 10px 12px;
-      border-radius: 8px;
-      font-weight: 600;
-      font-size: 13px;
-    }
-
-    .pm-shell .sm-step {
-      background: var(--surface-muted);
-      border: 1px solid var(--border);
-      padding: 10px 12px;
-      border-radius: 8px;
-      font-size: 12.5px;
-      font-weight: 600;
-      color: var(--text-muted);
-    }
-
-    .pm-shell .sm-cards {
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-    }
-
-    .pm-shell .sm-card {
-      text-align: left;
-      width: 100%;
-      background: var(--surface-card);
-      border: 1px solid var(--border-strong);
-      border-left: 3px solid var(--accent);
-      border-radius: 8px;
-      padding: 10px 12px;
-      cursor: pointer;
-      font-family: var(--font-sans);
-      font-size: 12.5px;
-      color: var(--text);
-      transition: transform 0.1s, box-shadow 0.15s, border-color 0.15s;
-    }
-
-    .pm-shell .sm-card:hover {
-      border-color: var(--accent);
-      box-shadow: 0 3px 10px rgba(29, 78, 216, 0.12);
-      transform: translateY(-1px);
-    }
-
-    .pm-shell .sm-card-id {
-      display: inline-block;
-      font-family: var(--font-mono);
-      font-size: 11.5px;
-      font-weight: 600;
-      color: var(--accent);
+    .pm-shell .spec-table li {
       margin-bottom: 4px;
     }
-
-    .pm-shell .sm-cut-line {
-      grid-column: 1 / -1;
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      margin: 6px 0;
-      font-size: 12px;
-      font-weight: 600;
-      color: var(--warning);
-      text-transform: uppercase;
-      letter-spacing: 0.05em;
+    .pm-shell .spec-table li:last-child {
+      margin-bottom: 0;
     }
-
-    .pm-shell .sm-cut-line::before,
-    .pm-shell .sm-cut-line::after {
-      content: '';
-      flex: 1;
-      border-top: 2px dashed var(--warning-border);
+    .pm-shell .spec-table tbody th,
+    .pm-shell .spec-table.is-kv tbody td:first-child {
+      background: #F3F1EB;
+      border-right: 1px solid var(--border);
+      color: var(--text-primary);
     }
-
-    .pm-shell .sm-card-r2 {
-      background: var(--surface);
-      border: 1px dashed var(--border-strong);
-      border-radius: 8px;
-      padding: 10px 12px;
-      font-size: 12.5px;
-      color: var(--text-subtle);
-    }
-
-    /* Requirements UC Sub-tabs */
-    .pm-shell .uc-tabs {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 6px;
-      margin-bottom: 18px;
-    }
-
-    .pm-shell .uc-tab {
-      appearance: none;
-      border: 1px solid var(--border);
-      background: var(--surface);
-      color: var(--text-muted);
-      font-family: var(--font-sans);
-      font-size: 12.5px;
-      font-weight: 600;
-      padding: 6px 12px;
-      border-radius: 6px;
-      cursor: pointer;
-    }
-
-    .pm-shell .uc-tab.is-active {
-      background: var(--primary);
-      color: var(--primary-fg);
-      border-color: var(--primary);
-    }
-
-    .pm-shell .uc-block-title {
-      font-size: 15px;
-      font-weight: 600;
-      color: var(--text);
-      margin: 18px 0 8px;
-    }
-
-    /* FAQs */
-    .pm-shell .faq-list {
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-    }
-
-    .pm-shell .faq-item {
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      background: var(--surface);
+    .pm-shell .story-card-r2 {
+      background: var(--surface-tile);
+      border: 1px dashed var(--tile-border);
+      border-radius: 14px;
       padding: 12px 14px;
-    }
-
-    .pm-shell .faq-item summary {
-      font-weight: 600;
-      font-size: 14px;
-      cursor: pointer;
-      color: var(--text);
-    }
-
-    .pm-shell .faq-item p {
-      margin-top: 8px;
-      font-size: 13.5px;
-      color: var(--text-muted);
-      line-height: 1.65;
+      font-size: 13px;
+      color: var(--text-secondary);
+      line-height: 1.45;
     }
   </style>
 </head>
@@ -492,7 +785,7 @@
   </footer>
 
   <script>
-    (function () {
+    (() => {
       const USE_CASES = [
         {
           id: 'uc1',
@@ -635,327 +928,390 @@
         },
       ];
 
-      function escapeHtml(str) {
-        return String(str)
-          .replace(/&/g, '&amp;')
-          .replace(/</g, '&lt;')
-          .replace(/>/g, '&gt;')
-          .replace(/"/g, '&quot;');
-      }
+      const FAQS = [
+        {
+          q: '1. How can I verify that my photo never leaves my device?',
+          a: "Open your browser's Developer Tools (Network tab)—or even disconnect from Wi-Fi after the page loads—and run a photo through PixelPure. You will see 0 KB of outgoing network traffic during inspection, blurring, and export.",
+        },
+        {
+          q: '2. Why not just take a screenshot of my photo instead?',
+          a: 'Screenshots reduce image resolution, alter aspect ratios, still require a separate app to blur faces or license plates, and often leave identifying screenshot timestamps in the filename.',
+        },
+        {
+          q: '3. Does blurring actually destroy the underlying pixels?',
+          a: 'Yes. When you export, PixelPure flattens your blur or pixelate boxes directly onto a brand-new image canvas. The original pixels underneath are permanently overwritten, not stored as removable layers.',
+        },
+        {
+          q: "4. Why aren't iPhone .heic photos supported yet?",
+          a: 'Supporting <code>.heic</code> 100% locally in the browser requires bundling a heavy multi-megabyte WebAssembly decoder. To keep Release 1 fast and lightweight, <code>.heic</code> decoding is scoped for Release 2 on the Story Map.',
+        },
+      ];
+
+      const CHEVRON_SVG = `<svg class="faq-chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>`;
 
       function renderOverview() {
-        const wrap = document.createElement('div');
-        wrap.className = 'pm-doc-card';
-        wrap.innerHTML = `
-          <nav class="pm-toc" aria-label="Overview Sections">
-            <a href="#pm-background">Background &amp; Pain Points</a>
-            <a href="#pm-objectives">Objectives</a>
-            <a href="#pm-out-of-scope">Out of Scope</a>
-            <a href="#pm-prioritization">Prioritization / Impact</a>
-            <a href="#pm-solution">Solution &amp; Technical Risks</a>
-            <a href="#pm-decisions">Questions / Decisions</a>
-            <a href="#pm-links">Helpful Links</a>
-          </nav>
+        return `
+          <div class="toc-bar" aria-label="Overview sections">
+            <a class="toc-link" href="#spec-background">Background &amp; Pain Points</a>
+            <a class="toc-link" href="#spec-objectives">Objectives</a>
+            <a class="toc-link" href="#spec-oos">Out of Scope</a>
+            <a class="toc-link" href="#spec-impact">Prioritization / Impact</a>
+            <a class="toc-link" href="#spec-solution">Solution &amp; Risks</a>
+            <a class="toc-link" href="#spec-decisions">Decisions</a>
+            <a class="toc-link" href="#spec-links">Helpful Links</a>
+          </div>
 
-          <section id="pm-background" class="pm-section">
-            <h2>Background &amp; Pain Points</h2>
+          <div class="spec-section" id="spec-background">
+            <h3>Background &amp; Pain Points</h3>
             <ul>
               <li>A November 2026 CBC Marketplace investigation testing six popular Canadian apps found that granting photo access exposed far more than visible pixels: Facebook collected exact GPS latitude and longitude on posted images alongside metadata (filenames, timestamps, and camera settings) from photos on the device, while other everyday apps gathered camera lens and device details capable of digital fingerprinting.</li>
               <li>As former Ontario Privacy Commissioner Ann Cavoukian summarized in the report: <em>"You lack total control."</em></li>
               <li><strong>The Trust Paradox:</strong> Everyday users who want to strip EXIF data or blur a license plate before posting to social media or online marketplaces are forced to choose between complex desktop tools or free "online EXIF remover" websites—which require uploading private photos to unknown third-party servers.</li>
             </ul>
-          </section>
+          </div>
 
-          <section id="pm-objectives" class="pm-section">
-            <h2>Objectives</h2>
+          <div class="spec-section" id="spec-objectives">
+            <h3>Objectives</h3>
             <ol>
               <li>Give users instant visibility into the hidden metadata inside their photos in plain English.</li>
               <li>Combine metadata scrubbing, visual redaction (blur/pixelate), and filename anonymization into a single 30-second flow.</li>
               <li>Eliminate server-side trust risk by executing 100% of parsing, editing, and exporting locally in the browser.</li>
             </ol>
-          </section>
+          </div>
 
-          <section id="pm-out-of-scope" class="pm-section">
-            <h2>Out of Scope (Release 1)</h2>
+          <div class="spec-section" id="spec-oos">
+            <h3>Out of Scope (Release 1)</h3>
             <ol>
               <li>Batch multi-photo processing and ZIP downloads (deferred to Release 2).</li>
               <li>Native <code>.heic</code> / <code>.heif</code> decoding (deferred to Release 2).</li>
               <li>Aspect-ratio cropping, resizing presets, and automated AI face/license-plate detection (deferred to Release 2).</li>
               <li>User accounts, cloud storage, or third-party analytics tracking pixels.</li>
             </ol>
-          </section>
+          </div>
 
-          <section id="pm-prioritization" class="pm-section">
-            <h2>Prioritization / Impact</h2>
-            <div class="pm-table-wrap">
-              <table class="pm-table">
+          <div class="spec-section" id="spec-impact">
+            <h3>Prioritization / Impact</h3>
+            <div class="spec-table-wrap">
+              <table class="spec-table is-kv">
+                <thead>
+                  <tr>
+                    <th style="width: 28%;">Key Question</th>
+                    <th>Answer</th>
+                  </tr>
+                </thead>
                 <tbody>
                   <tr>
-                    <th>Primary Driver</th>
+                    <td><strong>Primary Driver</strong></td>
                     <td>User Privacy &amp; Competitive Differentiation (Zero-Upload Client-Side Architecture)</td>
                   </tr>
                   <tr>
-                    <th>Target Audience &amp; Impact</th>
+                    <td><strong>Target Audience &amp; Impact</strong></td>
                     <td>Everyday social media users, online marketplace sellers, parents sharing family photos, and privacy-conscious consumers who lack a trustworthy, frictionless prep tool.</td>
                   </tr>
                   <tr>
-                    <th>Manual Workaround (Acceptable?)</th>
+                    <td><strong>Manual Workaround (Acceptable?)</strong></td>
                     <td>Users can take screenshots of photos (degrades resolution and still requires a separate blur tool) or use CLI tools like <code>exiftool</code> (too technical for everyday users). Not acceptable for mainstream use.</td>
                   </tr>
                   <tr>
-                    <th>Competition</th>
+                    <td><strong>Competition</strong></td>
                     <td>Online EXIF removers (require server uploads, ad-heavy) and native OS sharing toggles (inconsistent across platforms, no visual blur or filename scrubbing in one workflow).</td>
                   </tr>
                   <tr>
-                    <th>Feature Summary</th>
+                    <td><strong>Feature Summary</strong></td>
                     <td>A zero-login, browser-only web app that surfaces hidden EXIF risks, lets users blur sensitive visual areas, anonymizes filenames, and exports a verified clean image locally.</td>
                   </tr>
                 </tbody>
               </table>
             </div>
-          </section>
+          </div>
 
-          <section id="pm-solution" class="pm-section">
-            <h2>Solution &amp; Dependencies / Technical Risks</h2>
+          <div class="spec-section" id="spec-solution">
+            <h3>Solution &amp; Dependencies / Technical Risks</h3>
             <p><strong>Solution:</strong> Static single-page web application hosted on Cloudflare Pages that runs local binary EXIF parsing and HTML5 Canvas re-encoding entirely on the user's device.</p>
             <ol>
               <li><strong>Coordinate Accuracy on Responsive Canvases:</strong> Blur boxes drawn on a scaled-down viewport must map accurately to native image pixel dimensions on export.</li>
               <li><strong>EXIF Orientation Tags:</strong> Portrait phone photos rely on EXIF orientation flags; Canvas re-encoding must render upright pixels before stripping the tag so exported photos are not rotated sideways.</li>
               <li><strong>Sample Photo Authenticity:</strong> The 1-click sample photo must contain real embedded EXIF bytes (synthetic GPS/camera data) parsed by the exact same code path as user uploads—never hardcoded UI text.</li>
             </ol>
-          </section>
+          </div>
 
-          <section id="pm-decisions" class="pm-section">
-            <h2>Outstanding Questions / Decisions</h2>
+          <div class="spec-section" id="spec-decisions">
+            <h3>Outstanding Questions / Decisions</h3>
             <ol>
               <li><em>Default Export Format:</em> Export JPEGs as <code>image/jpeg</code> (0.92 quality) and PNGs as <code>image/png</code> to avoid unnecessary file size bloat. <strong>(Decided)</strong></li>
               <li><em>Zero-Network Purity:</em> Bundle any EXIF parsing script locally rather than loading from a third-party CDN so DevTools stays completely quiet during use. <strong>(Decided)</strong></li>
             </ol>
-          </section>
+          </div>
 
-          <section id="pm-links" class="pm-section">
-            <h2>Helpful Links</h2>
+          <div class="spec-section" id="spec-links">
+            <h3>Helpful Links</h3>
             <ul>
-              <li>CBC Marketplace Investigation (Nov. 2026): <a href="https://www.cbc.ca/news/canada/app-data-privacy-9.7417814" target="_blank" rel="noopener noreferrer">cbc.ca/news/canada/app-data-privacy-9.7417814</a></li>
-              <li><a id="pm-go-app" class="pm-inline-link" href="https://pixelpure.zaayer.me/" target="_blank" rel="noopener noreferrer">Live PixelPure App ↗</a></li>
+              <li>CBC Marketplace Investigation (Nov. 2026): <a class="spec-link" href="https://www.cbc.ca/news/canada/app-data-privacy-9.7417814" target="_blank" rel="noopener noreferrer">cbc.ca/news/canada/app-data-privacy-9.7417814</a></li>
+              <li><a class="spec-link" href="https://pixelpure.zaayer.me/" target="_blank" rel="noopener noreferrer">Live PixelPure App ↗</a></li>
             </ul>
-          </section>
+          </div>
         `;
-        return wrap;
       }
 
-      function renderStoryMap(onSelectUc) {
-        const wrap = document.createElement('div');
-        wrap.className = 'pm-doc-card';
-        wrap.innerHTML = `
-          <p style="font-size:13px;color:var(--text-muted);margin-bottom:14px;">
-            Click any Release 1 card (<code>PP-1</code> through <code>PP-6</code>) to jump directly to its matching Use Case specification in <strong>Requirements</strong>.
+      function renderStoryMap() {
+        return `
+          <p class="story-map-hint">
+            Click any Release 1 card (<strong>PP-1</strong> through <strong>PP-6</strong>) to jump directly to its corresponding Use Case inside <strong>Requirements</strong>.
           </p>
-          <div class="story-map-wrap">
-            <div class="story-map-grid">
-              <div class="sm-col-header">1. Load Photo</div>
-              <div class="sm-col-header">2. Inspect Hidden Data</div>
-              <div class="sm-col-header">3. Redact &amp; Prep</div>
-              <div class="sm-col-header">4. Scrub &amp; Export</div>
 
-              <div class="sm-step">Select a local photo or try a sample</div>
-              <div class="sm-step">Understand what apps can harvest</div>
-              <div class="sm-step">Hide visual details &amp; scrub filename</div>
-              <div class="sm-step">Strip metadata locally &amp; verify</div>
+          <div class="story-map-grid">
+            <div class="story-col">
+              <div class="story-activity">1. Load Photo</div>
+              <div class="story-step">Select a local photo or try a sample</div>
+              <button type="button" class="story-card-btn" data-action="jump-uc" data-uc="uc1">
+                <div class="story-card-meta">
+                  <span class="story-ticket">PP-1</span>
+                  <span class="story-uc-pill">UC 1 ↗</span>
+                </div>
+                <div class="story-card-body">Upload local JPEG, PNG, or WebP</div>
+              </button>
+              <button type="button" class="story-card-btn" data-action="jump-uc" data-uc="uc2">
+                <div class="story-card-meta">
+                  <span class="story-ticket">PP-2</span>
+                  <span class="story-uc-pill">UC 2 ↗</span>
+                </div>
+                <div class="story-card-body">Load 1-click sample photo with realistic EXIF</div>
+              </button>
+            </div>
 
-              <div class="sm-cards">
-                <button class="sm-card" type="button" data-uc="uc1">
-                  <span class="sm-card-id">PP-1 (UC 1)</span>
-                  <div>Upload local JPEG, PNG, or WebP</div>
-                </button>
-                <button class="sm-card" type="button" data-uc="uc2">
-                  <span class="sm-card-id">PP-2 (UC 2)</span>
-                  <div>Load 1-click sample photo with realistic EXIF</div>
-                </button>
-              </div>
+            <div class="story-col">
+              <div class="story-activity">2. Inspect Hidden Data</div>
+              <div class="story-step">Understand what apps can harvest</div>
+              <button type="button" class="story-card-btn" data-action="jump-uc" data-uc="uc3">
+                <div class="story-card-meta">
+                  <span class="story-ticket">PP-3</span>
+                  <span class="story-uc-pill">UC 3 ↗</span>
+                </div>
+                <div class="story-card-body">View Metadata X-Ray &amp; toggle Remove/Keep per EXIF category</div>
+              </button>
+            </div>
 
-              <div class="sm-cards">
-                <button class="sm-card" type="button" data-uc="uc3">
-                  <span class="sm-card-id">PP-3 (UC 3)</span>
-                  <div>View Metadata X-Ray &amp; toggle Remove/Keep per EXIF category</div>
-                </button>
-              </div>
+            <div class="story-col">
+              <div class="story-activity">3. Redact &amp; Prep</div>
+              <div class="story-step">Hide visual details &amp; scrub filename</div>
+              <button type="button" class="story-card-btn" data-action="jump-uc" data-uc="uc4">
+                <div class="story-card-meta">
+                  <span class="story-ticket">PP-4</span>
+                  <span class="story-uc-pill">UC 4 ↗</span>
+                </div>
+                <div class="story-card-body">Draw blur/pixelate boxes with Undo &amp; Clear</div>
+              </button>
+              <button type="button" class="story-card-btn" data-action="jump-uc" data-uc="uc5">
+                <div class="story-card-meta">
+                  <span class="story-ticket">PP-5</span>
+                  <span class="story-uc-pill">UC 5 ↗</span>
+                </div>
+                <div class="story-card-body">Auto-anonymize filename or toggle Keep Original</div>
+              </button>
+            </div>
 
-              <div class="sm-cards">
-                <button class="sm-card" type="button" data-uc="uc4">
-                  <span class="sm-card-id">PP-4 (UC 4)</span>
-                  <div>Draw blur/pixelate boxes with Undo &amp; Clear</div>
-                </button>
-                <button class="sm-card" type="button" data-uc="uc5">
-                  <span class="sm-card-id">PP-5 (UC 5)</span>
-                  <div>Auto-anonymize filename or toggle Keep Original</div>
-                </button>
-              </div>
+            <div class="story-col">
+              <div class="story-activity">4. Scrub &amp; Export</div>
+              <div class="story-step">Strip metadata locally &amp; verify</div>
+              <button type="button" class="story-card-btn" data-action="jump-uc" data-uc="uc6">
+                <div class="story-card-meta">
+                  <span class="story-ticket">PP-6</span>
+                  <span class="story-uc-pill">UC 6 ↗</span>
+                </div>
+                <div class="story-card-body">Local Canvas scrub, clean download &amp; Privacy Receipt</div>
+              </button>
+            </div>
+          </div>
 
-              <div class="sm-cards">
-                <button class="sm-card" type="button" data-uc="uc6">
-                  <span class="sm-card-id">PP-6 (UC 6)</span>
-                  <div>Local Canvas scrub, clean download &amp; Privacy Receipt</div>
-                </button>
-              </div>
+          <div class="cut-line-divider" role="separator">Release 1 MVP Cut Line</div>
 
-              <div class="sm-cut-line">Release 1 MVP Cut Line</div>
-
-              <div class="sm-card-r2"><strong>Release 2+:</strong> Batch upload &amp; HEIC native decoding</div>
-              <div class="sm-card-r2"><strong>Release 2+:</strong> Interactive map pin showing GPS exposure</div>
-              <div class="sm-card-r2"><strong>Release 2+:</strong> Aspect-ratio crop/resize &amp; auto face/plate blur</div>
-              <div class="sm-card-r2"><strong>Release 2+:</strong> Batch ZIP export &amp; downloadable audit log</div>
+          <div class="story-map-grid">
+            <div class="story-card-r2">
+              <span class="story-r2-label">Release 2+</span>
+              <div>Batch upload &amp; HEIC native decoding</div>
+            </div>
+            <div class="story-card-r2">
+              <span class="story-r2-label">Release 2+</span>
+              <div>Interactive map pin showing GPS exposure</div>
+            </div>
+            <div class="story-card-r2">
+              <span class="story-r2-label">Release 2+</span>
+              <div>Aspect-ratio crop/resize &amp; auto face/plate blur</div>
+            </div>
+            <div class="story-card-r2">
+              <span class="story-r2-label">Release 2+</span>
+              <div>Batch ZIP export &amp; downloadable audit log</div>
             </div>
           </div>
         `;
-
-        wrap.querySelectorAll('.sm-card[data-uc]').forEach((btn) => {
-          btn.addEventListener('click', () => onSelectUc(btn.dataset.uc));
-        });
-
-        return wrap;
       }
 
-      function renderRequirements(activeUcId, onSelectUc) {
-        const wrap = document.createElement('div');
-        wrap.className = 'pm-doc-card';
-
-        const tabsHtml = [
-          `<button class="uc-tab ${activeUcId === 'summary' ? 'is-active' : ''}" type="button" data-uc="summary">Summary</button>`,
-          ...USE_CASES.map(
-            (uc) =>
-              `<button class="uc-tab ${activeUcId === uc.id ? 'is-active' : ''}" type="button" data-uc="${uc.id}">${uc.ucLabel}</button>`
-          ),
-        ].join('');
+      function renderRequirements(activeUc) {
+        const tabs = [
+          { id: 'summary', label: 'Summary' },
+          ...USE_CASES.map((u) => ({ id: u.id, label: u.ucLabel })),
+        ];
 
         let bodyHtml = '';
-        if (activeUcId === 'summary') {
-          const rows = USE_CASES.map(
-            (uc) => `
-            <tr>
-              <td><button class="pm-inline-link" type="button" data-uc="${uc.id}">${uc.ucLabel}</button></td>
-              <td><code>${uc.ticket}</code></td>
-              <td>${escapeHtml(uc.shortDesc)}</td>
-            </tr>`
-          ).join('');
-
+        if (activeUc === 'summary') {
           bodyHtml = `
-            <h2 class="uc-block-title" style="margin-top:0;">Release 1 Use Case Summary</h2>
-            <div class="pm-table-wrap">
-              <table class="pm-table">
+            <div class="spec-table-wrap">
+              <table class="spec-table">
                 <thead>
                   <tr>
-                    <th>Use Case #</th>
-                    <th>Ticket ID</th>
+                    <th style="width: 14%;">Use Case #</th>
+                    <th style="width: 14%;">Ticket ID</th>
+                    <th style="width: 15%;">Release</th>
                     <th>Use Case Description</th>
                   </tr>
                 </thead>
-                <tbody>${rows}</tbody>
+                <tbody>
+                  ${USE_CASES.map(
+                    (u) => `
+                    <tr>
+                      <td>
+                        <button type="button" class="uc-summary-row-btn" data-action="select-uc" data-uc="${u.id}">
+                          ${u.ucLabel}
+                        </button>
+                      </td>
+                      <td><strong>${u.ticket}</strong></td>
+                      <td><span class="release-pill is-r1">Release 1</span></td>
+                      <td>${u.shortDesc}</td>
+                    </tr>
+                  `
+                  ).join('')}
+                </tbody>
               </table>
             </div>
           `;
         } else {
-          const uc = USE_CASES.find((item) => item.id === activeUcId) || USE_CASES[0];
+          const uc = USE_CASES.find((u) => u.id === activeUc) || USE_CASES[0];
           bodyHtml = `
-            <h2 class="uc-block-title" style="margin-top:0;">${uc.ucLabel} (<code>${uc.ticket}</code>) — ${escapeHtml(uc.title)}</h2>
-            <div class="pm-table-wrap">
-              <table class="pm-table">
-                <tbody>
-                  <tr>
-                    <th>Ticket ID</th>
-                    <td><code>${uc.ticket}</code></td>
-                  </tr>
-                  <tr>
-                    <th>User Story</th>
-                    <td>${escapeHtml(uc.userStory)}</td>
-                  </tr>
-                </tbody>
-              </table>
-            </div>
+            <div class="uc-card-stack">
+              <div class="spec-table-wrap">
+                <table class="spec-table is-kv">
+                  <thead>
+                    <tr>
+                      <th style="width: 24%;">Ticket ID</th>
+                      <th>User Story</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td>
+                        <strong>${uc.ticket}</strong> (${uc.ucLabel})<br />
+                        <span class="release-pill is-r1" style="margin-top:6px;">Release 1</span>
+                      </td>
+                      <td>${uc.userStory}</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
 
-            <h3 class="uc-block-title">Specification</h3>
-            <div class="pm-table-wrap">
-              <table class="pm-table">
-                <tbody>
-                  <tr>
-                    <th>Identification</th>
-                    <td><strong>Title:</strong> ${escapeHtml(uc.title)} &nbsp;|&nbsp; <strong>Goal:</strong> ${escapeHtml(uc.goal)} &nbsp;|&nbsp; <strong>Actor:</strong> ${escapeHtml(uc.actor)}</td>
-                  </tr>
-                  <tr>
-                    <th>Pre-conditions</th>
-                    <td>${escapeHtml(uc.pre)}</td>
-                  </tr>
-                  <tr>
-                    <th>Post-conditions</th>
-                    <td>${escapeHtml(uc.post)}</td>
-                  </tr>
-                  <tr>
-                    <th>Scenario Description</th>
-                    <td>
-                      <ol style="margin:0;padding-left:18px;">
-                        ${uc.scenario.map((s) => `<li>${escapeHtml(s)}</li>`).join('')}
-                      </ol>
-                    </td>
-                  </tr>
-                  <tr>
-                    <th>Acceptance Criteria</th>
-                    <td>
-                      <ol style="margin:0;padding-left:18px;">
-                        ${uc.acceptance.map((a) => `<li>${escapeHtml(a)}</li>`).join('')}
-                      </ol>
-                    </td>
-                  </tr>
-                </tbody>
-              </table>
+              <div class="spec-table-wrap">
+                <table class="spec-table is-kv">
+                  <thead>
+                    <tr>
+                      <th style="width: 24%;">Specification</th>
+                      <th>Details</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td><strong>Identification</strong></td>
+                      <td>
+                        <strong>Title:</strong> ${uc.title}<br />
+                        <strong>Goal:</strong> ${uc.goal}<br />
+                        <strong>Actor:</strong> ${uc.actor}
+                      </td>
+                    </tr>
+                    <tr>
+                      <td><strong>Pre-conditions</strong></td>
+                      <td>${uc.pre}</td>
+                    </tr>
+                    <tr>
+                      <td><strong>Post-conditions</strong></td>
+                      <td>${uc.post}</td>
+                    </tr>
+                    <tr>
+                      <td><strong>Scenario Description</strong></td>
+                      <td>
+                        <ol>
+                          ${uc.scenario.map((step) => `<li>${step}</li>`).join('')}
+                        </ol>
+                      </td>
+                    </tr>
+                    <tr>
+                      <td><strong>Acceptance Criteria</strong></td>
+                      <td>
+                        <ol>
+                          ${uc.acceptance.map((ac) => `<li>${ac}</li>`).join('')}
+                        </ol>
+                      </td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
             </div>
           `;
         }
 
-        wrap.innerHTML = `
-          <div class="uc-tabs" role="tablist" aria-label="Requirements Use Cases">${tabsHtml}</div>
+        return `
+          <div class="uc-tabs-bar" role="tablist" aria-label="Requirements Use Cases">
+            ${tabs
+              .map(
+                (t) => `
+              <button
+                type="button"
+                role="tab"
+                aria-selected="${activeUc === t.id ? 'true' : 'false'}"
+                class="uc-tab-btn ${activeUc === t.id ? 'is-active' : ''}"
+                data-action="select-uc"
+                data-uc="${t.id}"
+              >
+                ${t.label}
+              </button>
+            `
+              )
+              .join('')}
+          </div>
           ${bodyHtml}
         `;
-
-        wrap.querySelectorAll('[data-uc]').forEach((el) => {
-          el.addEventListener('click', () => onSelectUc(el.dataset.uc));
-        });
-
-        return wrap;
       }
 
-      function renderFaqs() {
-        const wrap = document.createElement('div');
-        wrap.className = 'pm-doc-card';
-        wrap.innerHTML = `
+      function renderFaqs(openFaqIndices) {
+        return `
           <div class="faq-list">
-            <details class="faq-item" open>
-              <summary>1. How can I verify that my photo never leaves my device?</summary>
-              <p>Open your browser's Developer Tools (Network tab)—or even disconnect from Wi-Fi after the page loads—and run a photo through PixelPure. You will see 0 KB of outgoing network traffic during inspection, blurring, and export.</p>
-            </details>
-            <details class="faq-item">
-              <summary>2. Why not just take a screenshot of my photo instead?</summary>
-              <p>Screenshots reduce image resolution, alter aspect ratios, still require a separate app to blur faces or license plates, and often leave identifying screenshot timestamps in the filename.</p>
-            </details>
-            <details class="faq-item">
-              <summary>3. Does blurring actually destroy the underlying pixels?</summary>
-              <p>Yes. When you export, PixelPure flattens your blur or pixelate boxes directly onto a brand-new image canvas. The original pixels underneath are permanently overwritten, not stored as removable layers.</p>
-            </details>
-            <details class="faq-item">
-              <summary>4. Why aren't iPhone <code>.heic</code> photos supported yet?</summary>
-              <p>Supporting <code>.heic</code> 100% locally in the browser requires bundling a heavy multi-megabyte WebAssembly decoder. To keep Release 1 fast and lightweight, <code>.heic</code> decoding is scoped for Release 2 on the Story Map.</p>
-            </details>
+            ${FAQS.map((item, idx) => {
+              const isOpen = openFaqIndices.has(idx);
+              return `
+                <div class="faq-item ${isOpen ? 'is-open' : ''}">
+                  <button
+                    type="button"
+                    class="faq-trigger"
+                    data-action="toggle-faq"
+                    data-faq-index="${idx}"
+                    aria-expanded="${isOpen ? 'true' : 'false'}"
+                  >
+                    <span>${item.q}</span>
+                    ${CHEVRON_SVG}
+                  </button>
+                  ${isOpen ? `<div class="faq-answer">${item.a}</div>` : ''}
+                </div>
+              `;
+            }).join('')}
           </div>
         `;
-        return wrap;
       }
 
       const pmContent = document.getElementById('pm-content');
       const pmSubtabButtons = Array.from(document.querySelectorAll('.pm-subtab'));
-      let activeSubtab = 'overview';
-      let activeUcId = 'summary';
+      let activeSubTab = 'overview';
+      let activeUc = 'summary';
+      const openFaqs = new Set([0]);
 
-      function setSubtab(tab) {
-        activeSubtab = tab;
+      function setSubTab(tab) {
+        activeSubTab = tab;
         pmSubtabButtons.forEach((btn) => {
           const isMatch = btn.dataset.pmTab === tab;
           btn.classList.toggle('is-active', isMatch);
@@ -964,37 +1320,38 @@
         render();
       }
 
-      function navigateToUseCase(ucId) {
-        activeUcId = ucId;
-        setSubtab('requirements');
-      }
-
       function render() {
-        pmContent.innerHTML = '';
-        let node;
-        switch (activeSubtab) {
-          case 'story-map':
-            node = renderStoryMap(navigateToUseCase);
-            break;
-          case 'requirements':
-            node = renderRequirements(activeUcId, (ucId) => {
-              activeUcId = ucId;
-              render();
-            });
-            break;
-          case 'faqs':
-            node = renderFaqs();
-            break;
-          case 'overview':
-          default:
-            node = renderOverview();
-            break;
-        }
-        pmContent.appendChild(node);
+        let panelContent = '';
+        if (activeSubTab === 'overview') panelContent = renderOverview();
+        else if (activeSubTab === 'story-map') panelContent = renderStoryMap();
+        else if (activeSubTab === 'requirements') panelContent = renderRequirements(activeUc);
+        else if (activeSubTab === 'faqs') panelContent = renderFaqs(openFaqs);
+
+        pmContent.innerHTML = `<div class="spec-panel">${panelContent}</div>`;
       }
 
       pmSubtabButtons.forEach((btn) => {
-        btn.addEventListener('click', () => setSubtab(btn.dataset.pmTab));
+        btn.addEventListener('click', () => setSubTab(btn.dataset.pmTab));
+      });
+
+      pmContent.addEventListener('click', (e) => {
+        const btn = e.target.closest('[data-action]');
+        if (!btn) return;
+        const action = btn.dataset.action;
+
+        if (action === 'jump-uc') {
+          activeUc = btn.dataset.uc;
+          setSubTab('requirements');
+          pmContent.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        } else if (action === 'select-uc') {
+          activeUc = btn.dataset.uc;
+          render();
+        } else if (action === 'toggle-faq') {
+          const idx = Number(btn.dataset.faqIndex);
+          if (openFaqs.has(idx)) openFaqs.delete(idx);
+          else openFaqs.add(idx);
+          render();
+        }
       });
 
       render();
