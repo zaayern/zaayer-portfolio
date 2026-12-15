@@ -239,6 +239,30 @@ const USE_CASES = [
       'Zero-coverage state clearly distinguishes "no nearby bureaus quote [Currency]" from "no branches in radius."',
     ],
   },
+  {
+    id: 'uc11',
+    label: 'UC 11',
+    ticket: 'VFX-11',
+    release: 'Release 2',
+    title: 'Address & Postal Code Autocomplete',
+    userStory:
+      'As a user typing a Metro Vancouver street address, neighborhood, or postal code, I want live autocomplete suggestions to appear as I type so that I can pick my exact starting location quickly without typos or failed lookups.',
+    goal: 'Provide fast, keyboard-accessible Metro Vancouver typeahead suggestions backed by /api/geocode?suggest=1',
+    actor: 'End User',
+    preConditions: 'User is typing in the starting location input on either tab.',
+    postConditions:
+      'Selecting a suggestion populates the input and immediately stores the resolved lat/lng coordinates for instant distance filtering on submit.',
+    scenario: [
+      'User types 3+ characters (e.g., 800 W Pender, Metrotown, or V4N 6T8).',
+      'App debounces input (220ms) and queries /api/geocode?q=...&suggest=1, combining BC Government\'s official Address Geocoder, Photon, and Canadian postal code FSA fallback.',
+      'User clicks or presses Enter on a suggestion to populate coordinates immediately.',
+    ],
+    acceptanceCriteria: [
+      'Suggestions are scoped strictly to Metro Vancouver / Fraser Valley (lat 49.00–49.45, lng -123.35 to -122.15).',
+      'Newer Canadian postal codes (e.g., V4N 6T8) resolve reliably via FSA fallback when omitted from OpenStreetMap.',
+      'Dropdown supports mouse click, ArrowUp/ArrowDown, Enter, and Escape without stealing input focus.',
+    ],
+  },
 ];
 
 const FAQS = [
@@ -387,7 +411,7 @@ function renderOverview() {
 function renderStoryMap() {
   return `
     <p class="story-map-hint">
-      Click any Release 1 or Release 2 card (<strong>VFX-1</strong> through <strong>VFX-10</strong>) to jump directly to its corresponding Use Case inside <strong>Requirements</strong>.
+      Click any Release 1 or Release 2 card (<strong>VFX-1</strong> through <strong>VFX-11</strong>) to jump directly to its corresponding Use Case inside <strong>Requirements</strong>.
     </p>
 
     <div class="story-map-grid">
@@ -476,13 +500,22 @@ function renderStoryMap() {
         </div>
         <div class="story-card-body">Multi-currency support (EUR, GBP, JPY, MXN, CNY, AUD, INR, etc.) in "I have / I want" selectors</div>
       </button>
-      <button type="button" class="story-card-r2-btn" data-action="jump-uc" data-uc="uc8">
-        <div class="story-card-meta">
-          <span class="story-r2-label" style="margin:0;">Release 2 · VFX-8</span>
-          <span class="story-uc-pill">UC 8 ↗</span>
-        </div>
-        <div class="story-card-body">Interactive map view with branch pins &amp; radius circle</div>
-      </button>
+      <div class="story-col">
+        <button type="button" class="story-card-r2-btn" data-action="jump-uc" data-uc="uc8">
+          <div class="story-card-meta">
+            <span class="story-r2-label" style="margin:0;">Release 2 · VFX-8</span>
+            <span class="story-uc-pill">UC 8 ↗</span>
+          </div>
+          <div class="story-card-body">Interactive map view with branch pins &amp; radius circle</div>
+        </button>
+        <button type="button" class="story-card-r2-btn" data-action="jump-uc" data-uc="uc11">
+          <div class="story-card-meta">
+            <span class="story-r2-label" style="margin:0;">Release 2 · VFX-11</span>
+            <span class="story-uc-pill">UC 11 ↗</span>
+          </div>
+          <div class="story-card-body">Live Metro Vancouver address &amp; postal code autocomplete dropdown</div>
+        </button>
+      </div>
       <button type="button" class="story-card-r2-btn" data-action="jump-uc" data-uc="uc9">
         <div class="story-card-meta">
           <span class="story-r2-label" style="margin:0;">Release 2 · VFX-9</span>

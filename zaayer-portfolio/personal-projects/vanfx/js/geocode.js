@@ -22,6 +22,16 @@ export async function geocodeAddress(query) {
   };
 }
 
+export async function fetchAddressSuggestions(query, signal) {
+  const trimmed = String(query || '').trim();
+  if (trimmed.length < 3) return [];
+
+  const res = await fetch(`/api/geocode?q=${encodeURIComponent(trimmed)}&suggest=1`, { signal });
+  if (!res.ok) return [];
+  const data = await res.json().catch(() => ({}));
+  return Array.isArray(data.suggestions) ? data.suggestions : [];
+}
+
 export function requestBrowserGps() {
   return new Promise((resolve, reject) => {
     if (!navigator.geolocation) {

@@ -164,6 +164,21 @@ export function createRelease2View({ sectionEl, formMountEl, resultsMountEl, loa
         state.gpsNotice = null;
       },
 
+      onSelectLocationSuggestion(item) {
+        state.locationInput = item.label;
+        state.origin = {
+          lat: item.lat,
+          lng: item.lng,
+          label: item.label,
+          source: 'geocode',
+        };
+        state.lastGeocodedQuery = item.label.trim().toLowerCase();
+        state.formError = null;
+        state.invalidField = null;
+        state.gpsNotice = null;
+        render();
+      },
+
       onSelectCurrency(side, code) {
         // Keep every pair anchored to CAD (all Metro Vancouver bureaus quote Foreign <-> CAD)
         if (side === 'from') {

@@ -206,6 +206,21 @@ const searchForm = createSearchForm(searchFormMount, {
     state.gpsNotice = null;
   },
 
+  onSelectLocationSuggestion(item) {
+    state.locationInput = item.label;
+    state.origin = {
+      lat: item.lat,
+      lng: item.lng,
+      label: item.label,
+      source: 'geocode',
+    };
+    state.lastGeocodedQuery = item.label.trim().toLowerCase();
+    state.formError = null;
+    state.invalidField = null;
+    state.gpsNotice = null;
+    renderAll();
+  },
+
   onSelectCurrency(side, code) {
     if (side === 'from') {
       if (code === state.toCurrency) {

@@ -1,4 +1,5 @@
 import { CURRENCIES, RADIUS_OPTIONS, getCurrencyByCode } from '../config/currencies.js';
+import { fetchAddressSuggestions } from '../geocode.js';
 
 const ICONS = {
   swap: `<svg class="swap-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 7H4m0 0 4-4M4 7l4 4"/><path d="M8 17h12m0 0-4-4m4 4-4 4"/></svg>`,
@@ -106,6 +107,75 @@ export function createSearchForm(mountEl, handlers, options = {}) {
   const idPrefix = options.idPrefix || 'r1';
   let openMenu = null;
   let swapRotated = false;
+  let suggestions = [];
+  let activeSuggestionIdx = -1;
+  let suggestTimer = null;
+  let suggestAbort = null;
+
+  function renderSuggestionsDropdown() {
+    const host = mountEl.querySelector('[data-role="location-suggestions"]');
+    if (!host) return;
+    if (suggestions.length === 0) {
+      host.innerHTML = '';
+      return;
+    }
+    host.innerHTML = `
+      <div class="location-suggestions-menu" role="listbox" aria-label="Address suggestions">
+        ${suggestions
+          .map(
+            (s, idx) => `
+          <button
+            type="button"
+            role="option"
+            aria-selected="${idx === activeSuggestionIdx ? 'true' : 'false'}"
+            class="location-suggestion-item ${idx === activeSuggestionIdx ? 'is-highlighted' : ''}"
+            data-action="pick-suggestion"
+            data-suggestion-index="${idx}"
+          >
+            ${ICONS.pin}
+            <span class="location-suggestion-text">
+              <strong>${escapeHtml(s.label)}</strong>
+              ${s.sublabel ? `<span>${escapeHtml(s.sublabel)}</span>` : ''}
+            </span>
+          </button>
+        `
+          )
+          .join('')}
+      </div>
+    `;
+  }
+
+  function clearSuggestions() {
+    if (suggestTimer) clearTimeout(suggestTimer);
+    if (suggestAbort) suggestAbort.abort();
+    suggestions = [];
+    activeSuggestionIdx = -1;
+    renderSuggestionsDropdown();
+  }
+
+  function scheduleSuggestions(query) {
+    if (suggestTimer) clearTimeout(suggestTimer);
+    if (suggestAbort) suggestAbort.abort();
+    const trimmed = String(query || '').trim();
+    if (trimmed.length < 3) {
+      suggestions = [];
+      activeSuggestionIdx = -1;
+      renderSuggestionsDropdown();
+      return;
+    }
+
+    suggestTimer = setTimeout(async () => {
+      suggestAbort = new AbortController();
+      try {
+        const list = await fetchAddressSuggestions(trimmed, suggestAbort.signal);
+        suggestions = list;
+        activeSuggestionIdx = -1;
+        renderSuggestionsDropdown();
+      } catch {
+        // Ignore aborted requests
+      }
+    }, 220);
+  }
 
   function render(state) {
     const ctaLabel = state.isLoading
@@ -158,43 +228,47 @@ export function createSearchForm(mountEl, handlers, options = {}) {
         </div>
 
         <div class="location-radius-row">
-          <div class="location-well ${state.invalidField === 'location' ? 'is-invalid' : ''}">
-            ${ICONS.pin}
-            <input
-              id="${idPrefix}-location-input"
-              data-role="location-input"
-              class="location-input"
-              type="text"
-              autocomplete="postal-code"
-              placeholder="${usingGps ? 'Using current location' : 'Postal code or address (e.g. V5H 4M1)'}"
-              value="${usingGps ? '' : escapeHtml(state.locationInput)}"
-              aria-label="Starting postal code or street address"
-            />
-            ${
-              usingGps
-                ? `
-              <button
-                type="button"
-                class="gps-btn is-active"
-                data-action="clear-gps"
-                aria-label="Clear current GPS location"
-              >
-                Current location · Clear
-              </button>
-            `
-                : `
-              <button
-                type="button"
-                class="gps-btn"
-                data-action="use-gps"
-                ${state.isLocating ? 'disabled' : ''}
-                aria-label="Use my current GPS location"
-              >
-                ${ICONS.crosshair}
-                <span>${state.isLocating ? 'Locating…' : 'GPS'}</span>
-              </button>
-            `
-            }
+          <div class="location-field-wrap">
+            <div class="location-well ${state.invalidField === 'location' ? 'is-invalid' : ''}">
+              ${ICONS.pin}
+              <input
+                id="${idPrefix}-location-input"
+                data-role="location-input"
+                class="location-input"
+                type="text"
+                autocomplete="off"
+                placeholder="${usingGps ? 'Using current location' : 'Postal code or address (e.g. V5H 4M1)'}"
+                value="${usingGps ? '' : escapeHtml(state.locationInput)}"
+                aria-label="Starting postal code or street address"
+                aria-autocomplete="list"
+              />
+              ${
+                usingGps
+                  ? `
+                <button
+                  type="button"
+                  class="gps-btn is-active"
+                  data-action="clear-gps"
+                  aria-label="Clear current GPS location"
+                >
+                  Current location · Clear
+                </button>
+              `
+                  : `
+                <button
+                  type="button"
+                  class="gps-btn"
+                  data-action="use-gps"
+                  ${state.isLocating ? 'disabled' : ''}
+                  aria-label="Use my current GPS location"
+                >
+                  ${ICONS.crosshair}
+                  <span>${state.isLocating ? 'Locating…' : 'GPS'}</span>
+                </button>
+              `
+              }
+            </div>
+            <div data-role="location-suggestions"></div>
           </div>
 
           <div class="radius-track" role="radiogroup" aria-label="Search radius">
@@ -253,6 +327,29 @@ export function createSearchForm(mountEl, handlers, options = {}) {
       handlers.onAmountChange(e.target.value);
     } else if (role === 'location-input') {
       handlers.onLocationInputChange(e.target.value);
+      scheduleSuggestions(e.target.value);
+    }
+  });
+
+  mountEl.addEventListener('keydown', (e) => {
+    if (e.target.dataset.role !== 'location-input' || suggestions.length === 0) return;
+    if (e.key === 'ArrowDown') {
+      e.preventDefault();
+      activeSuggestionIdx = (activeSuggestionIdx + 1) % suggestions.length;
+      renderSuggestionsDropdown();
+    } else if (e.key === 'ArrowUp') {
+      e.preventDefault();
+      activeSuggestionIdx = (activeSuggestionIdx - 1 + suggestions.length) % suggestions.length;
+      renderSuggestionsDropdown();
+    } else if (e.key === 'Enter' && activeSuggestionIdx >= 0) {
+      e.preventDefault();
+      const picked = suggestions[activeSuggestionIdx];
+      clearSuggestions();
+      if (handlers.onSelectLocationSuggestion) {
+        handlers.onSelectLocationSuggestion(picked);
+      }
+    } else if (e.key === 'Escape') {
+      clearSuggestions();
     }
   });
 
@@ -279,9 +376,18 @@ export function createSearchForm(mountEl, handlers, options = {}) {
       const val = raw === 'all' ? 'all' : Number(raw);
       handlers.onSelectRadius(val);
     } else if (action === 'use-gps') {
+      clearSuggestions();
       handlers.onUseGps();
     } else if (action === 'clear-gps') {
+      clearSuggestions();
       handlers.onClearGps();
+    } else if (action === 'pick-suggestion') {
+      const idx = Number(btn.dataset.suggestionIndex);
+      const picked = suggestions[idx];
+      clearSuggestions();
+      if (picked && handlers.onSelectLocationSuggestion) {
+        handlers.onSelectLocationSuggestion(picked);
+      }
     }
   });
 
@@ -289,15 +395,19 @@ export function createSearchForm(mountEl, handlers, options = {}) {
     if (e.target.dataset.role === 'search-form') {
       e.preventDefault();
       openMenu = null;
+      clearSuggestions();
       handlers.onSubmit();
     }
   });
 
-  // Close currency dropdown on outside click or Escape
+  // Close currency dropdown & address suggestions on outside click or Escape
   document.addEventListener('click', (e) => {
     if (openMenu && !e.target.closest('.currency-select-wrap')) {
       openMenu = null;
       handlers.onRequestRender();
+    }
+    if (suggestions.length > 0 && !e.target.closest('.location-field-wrap')) {
+      clearSuggestions();
     }
   });
 
