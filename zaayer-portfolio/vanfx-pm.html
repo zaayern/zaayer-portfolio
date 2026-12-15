@@ -714,6 +714,9 @@
       color: var(--text-secondary);
       line-height: 1.45;
     }
+    .pm-shell .story-map-grid {
+      align-items: start;
+    }
   </style>
 </head>
 <body class="antialiased selection:bg-emerald-100 selection:text-emerald-950">
@@ -1027,6 +1030,32 @@ const USE_CASES = [
       'Zero-coverage state clearly distinguishes "no nearby bureaus quote [Currency]" from "no branches in radius."',
     ],
   },
+  {
+    id: 'uc11',
+    label: 'UC 11',
+    ticket: 'VFX-11',
+    release: 'Release 2',
+    title: 'BC Government Geocoder & Postal Code FSA Fallback',
+    userStory:
+      'As a Metro Vancouver user entering a local street address, intersection, or newer residential postal code (e.g., V3T 0B4), I want reliable free location lookup with clear error handling so that my search resolves accurately or guides me if something goes wrong.',
+    goal: 'Resolve Metro Vancouver street addresses via the BC Government Geocoder, handle postal codes via a 3-character FSA fallback, and surface graceful errors on invalid or unavailable lookups',
+    actor: 'System / Cloudflare Pages Function (/api/geocode)',
+    preConditions: 'User submits a street address, intersection, landmark, or Canadian postal code in the location input.',
+    postConditions: 'Starting coordinates within Metro Vancouver bounds are returned and cached for 24 hours, or an actionable inline error message is displayed.',
+    scenario: [
+      'For non-postal inputs (street addresses, intersections, localities), /api/geocode queries the official BC Government Geocoder (geocoder.api.gov.bc.ca/addresses.json) bounded to Metro Vancouver first.',
+      'If the BC Geocoder returns no match, times out, or errors (e.g., for landmarks or malls), /api/geocode automatically falls back to OpenStreetMap Nominatim.',
+      'For Canadian postal codes, /api/geocode queries Nominatim exact match, then structured postalcode lookup, and finally falls back to the 3-character FSA prefix (e.g., V3T) when the full 6-character code is absent from OSM.',
+      'If the input is blank/too short (400), outside Metro Vancouver or unrecognized (404), or both upstream geocoders are unreachable (502), /api/geocode returns a structured JSON error rendered inline.',
+    ],
+    acceptanceCriteria: [
+      'BC street addresses and intersections resolve accurately via the BC Government Geocoder with zero paid API keys or billing accounts.',
+      'Newer Metro Vancouver postal codes (such as V3T 0B4) resolve reliably via the 3-character FSA fallback within ~1–2 km accuracy and display a clear location label.',
+      'Invalid, blank, or out-of-region locations (e.g., non-Metro Vancouver postal codes) return a clear 400/404 inline validation error without breaking the form.',
+      'Upstream timeouts or outages (502) fail gracefully and prompt the user to retry, use browser GPS, or switch to All Metro Vancouver.',
+      'Successful lookups remain bounded to Metro Vancouver coordinates and are cached at the edge for 24 hours.',
+    ],
+  },
 ];
 
 const FAQS = [
@@ -1175,7 +1204,7 @@ function renderOverview() {
 function renderStoryMap() {
   return `
     <p class="story-map-hint">
-      Click any Release 1 or Release 2 card (<strong>VFX-1</strong> through <strong>VFX-10</strong>) to jump directly to its corresponding Use Case inside <strong>Requirements</strong>.
+      Click any Release 1 or Release 2 card (<strong>VFX-1</strong> through <strong>VFX-11</strong>) to jump directly to its corresponding Use Case inside <strong>Requirements</strong>.
     </p>
 
     <div class="story-map-grid">
@@ -1264,13 +1293,22 @@ function renderStoryMap() {
         </div>
         <div class="story-card-body">Multi-currency support (EUR, GBP, JPY, MXN, CNY, AUD, INR, etc.) in "I have / I want" selectors</div>
       </button>
-      <button type="button" class="story-card-r2-btn" data-action="jump-uc" data-uc="uc8">
-        <div class="story-card-meta">
-          <span class="story-r2-label" style="margin:0;">Release 2 · VFX-8</span>
-          <span class="story-uc-pill">UC 8 ↗</span>
-        </div>
-        <div class="story-card-body">Interactive map view with branch pins &amp; radius circle</div>
-      </button>
+      <div class="story-col">
+        <button type="button" class="story-card-r2-btn" data-action="jump-uc" data-uc="uc8">
+          <div class="story-card-meta">
+            <span class="story-r2-label" style="margin:0;">Release 2 · VFX-8</span>
+            <span class="story-uc-pill">UC 8 ↗</span>
+          </div>
+          <div class="story-card-body">Interactive map view with branch pins &amp; radius circle</div>
+        </button>
+        <button type="button" class="story-card-r2-btn" data-action="jump-uc" data-uc="uc11">
+          <div class="story-card-meta">
+            <span class="story-r2-label" style="margin:0;">Release 2 · VFX-11</span>
+            <span class="story-uc-pill">UC 11 ↗</span>
+          </div>
+          <div class="story-card-body">BC Government Geocoder for street addresses &amp; Canadian postal code FSA fallback (with error handling)</div>
+        </button>
+      </div>
       <button type="button" class="story-card-r2-btn" data-action="jump-uc" data-uc="uc9">
         <div class="story-card-meta">
           <span class="story-r2-label" style="margin:0;">Release 2 · VFX-9</span>
