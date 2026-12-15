@@ -63,6 +63,12 @@ body {
   font-size: 15px;
   line-height: 1.5;
   min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.app-main {
+  flex: 1;
 }
 
 button,
@@ -184,7 +190,7 @@ select {
 }
 
 .rates-view.is-landing {
-  min-height: calc(100vh - 64px);
+  min-height: calc(100vh - 128px);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -1807,4 +1813,36 @@ select {
 .map-popup-actions a.is-primary {
   background: var(--text-primary);
   color: #FFFFFF;
+}
+
+/* ==========================================================================
+   Site Footer
+   ========================================================================== */
+.app-footer {
+  border-top: 1px solid var(--divider);
+  margin-top: auto;
+  padding: 20px 24px;
+}
+
+.app-footer-inner {
+  max-width: 1120px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  font-size: 0.875rem;
+  color: var(--text-muted);
+}
+
+.app-footer-link {
+  color: var(--accent-text);
+  text-decoration: none;
+  font-weight: 500;
+  transition: opacity 0.15s ease;
+}
+
+.app-footer-link:hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
 }

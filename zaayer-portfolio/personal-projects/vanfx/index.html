@@ -32,32 +32,22 @@
         <button
           type="button"
           id="nav-tab-rates"
-          class="top-nav-tab is-active"
+          class="top-nav-tab"
           role="tab"
-          aria-selected="true"
+          aria-selected="false"
           data-view="rates"
         >
-          Rates
+          Release 1
         </button>
         <button
           type="button"
           id="nav-tab-release2"
-          class="top-nav-tab"
+          class="top-nav-tab is-active"
           role="tab"
-          aria-selected="false"
+          aria-selected="true"
           data-view="release2"
         >
           Release 2
-        </button>
-        <button
-          type="button"
-          id="nav-tab-spec"
-          class="top-nav-tab"
-          role="tab"
-          aria-selected="false"
-          data-view="spec"
-        >
-          Product Spec
         </button>
       </nav>
     </div>
@@ -65,7 +55,7 @@
 
   <main id="app-main" class="app-main">
     <!-- Tab 1: Live App Experience -->
-    <section id="view-rates" class="rates-view is-landing" aria-label="Live exchange rate finder">
+    <section id="view-rates" class="rates-view is-landing" aria-label="Live exchange rate finder" hidden>
       <div class="rates-container">
         <div id="landing-hero" class="landing-hero">
           <h1 class="hero-title">Best cash exchange near you</h1>
@@ -78,7 +68,7 @@
     </section>
 
     <!-- Tab 2: Release 2 (Multi-Currency + Interactive Map View) -->
-    <section id="view-release2" class="rates-view is-landing" aria-label="Release 2 multi-currency and map finder" hidden>
+    <section id="view-release2" class="rates-view is-landing" aria-label="Release 2 multi-currency and map finder">
       <div class="rates-container">
         <div class="landing-hero">
           <h1 class="hero-title">Every dollar counts when you swap cash</h1>
@@ -89,12 +79,13 @@
         <div id="r2-results-mount" class="results-mount" hidden></div>
       </div>
     </section>
-
-    <!-- Tab 3: Product Management Documentation Suite -->
-    <section id="view-spec" class="spec-view" aria-label="Product Management Documentation" hidden>
-      <div id="spec-mount" class="spec-container"></div>
-    </section>
   </main>
+
+  <footer class="app-footer">
+    <div class="app-footer-inner">
+      <span>Designed &amp; built by <a href="//zaayer.me/" target="_blank" rel="noopener noreferrer" class="app-footer-link">Zaayer Nasib ↗</a></span>
+    </div>
+  </footer>
 
   <script type="module" src="/js/app.js"></script>
 </body>

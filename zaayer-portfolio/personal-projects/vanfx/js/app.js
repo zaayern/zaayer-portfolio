@@ -2,11 +2,10 @@ import { rankBranches } from './calc.js';
 import { geocodeAddress, requestBrowserGps } from './geocode.js';
 import { createSearchForm } from './components/searchForm.js';
 import { createResultsList } from './components/resultsList.js';
-import { createProductSpec } from './components/productSpec.js';
 import { createRelease2View } from './components/release2View.js';
 
 const state = {
-  activeView: 'rates', // 'rates' | 'release2' | 'spec'
+  activeView: 'release2', // 'rates' | 'release2'
   hasSearched: false,
   isLoading: false,
   isLocating: false,
@@ -40,16 +39,13 @@ const state = {
 
 const viewRatesEl = document.getElementById('view-rates');
 const viewRelease2El = document.getElementById('view-release2');
-const viewSpecEl = document.getElementById('view-spec');
 const navTabRates = document.getElementById('nav-tab-rates');
 const navTabRelease2 = document.getElementById('nav-tab-release2');
-const navTabSpec = document.getElementById('nav-tab-spec');
 const brandHomeBtn = document.getElementById('brand-home-btn');
 const searchFormMount = document.getElementById('search-form-mount');
 const resultsMount = document.getElementById('results-mount');
 const r2FormMount = document.getElementById('r2-form-mount');
 const r2ResultsMount = document.getElementById('r2-results-mount');
-const specMount = document.getElementById('spec-mount');
 
 function parsePositiveAmount(raw) {
   const cleaned = String(raw || '').replace(/,/g, '').trim();
@@ -98,18 +94,14 @@ function recomputeComparison() {
 function syncViewClasses() {
   const showRates = state.activeView === 'rates';
   const showRelease2 = state.activeView === 'release2';
-  const showSpec = state.activeView === 'spec';
 
   viewRatesEl.hidden = !showRates;
   viewRelease2El.hidden = !showRelease2;
-  viewSpecEl.hidden = !showSpec;
 
   navTabRates.classList.toggle('is-active', showRates);
   navTabRates.setAttribute('aria-selected', showRates ? 'true' : 'false');
   navTabRelease2.classList.toggle('is-active', showRelease2);
   navTabRelease2.setAttribute('aria-selected', showRelease2 ? 'true' : 'false');
-  navTabSpec.classList.toggle('is-active', showSpec);
-  navTabSpec.setAttribute('aria-selected', showSpec ? 'true' : 'false');
 
   const inResultsMode = state.hasSearched || state.isLoading;
   viewRatesEl.classList.toggle('is-landing', !inResultsMode);
@@ -325,14 +317,6 @@ const release2View = createRelease2View({
   loadRates: fetchLiveRates,
 });
 
-createProductSpec(specMount, {
-  onSwitchToRates() {
-    state.activeView = 'rates';
-    renderAll();
-    window.scrollTo({ top: 0, behavior: 'smooth' });
-  },
-});
-
 // Top-level navigation
 navTabRates.addEventListener('click', () => {
   state.activeView = 'rates';
@@ -341,11 +325,6 @@ navTabRates.addEventListener('click', () => {
 
 navTabRelease2.addEventListener('click', () => {
   state.activeView = 'release2';
-  renderAll();
-});
-
-navTabSpec.addEventListener('click', () => {
-  state.activeView = 'spec';
   renderAll();
 });
 
