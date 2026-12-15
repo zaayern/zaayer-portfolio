@@ -108,6 +108,7 @@ export function createSearchForm(mountEl, handlers, options = {}) {
   let openMenu = null;
   let swapRotated = false;
   let suggestions = [];
+  let suggestionHint = '';
   let activeSuggestionIdx = -1;
   let suggestTimer = null;
   let suggestAbort = null;
@@ -115,8 +116,16 @@ export function createSearchForm(mountEl, handlers, options = {}) {
   function renderSuggestionsDropdown() {
     const host = mountEl.querySelector('[data-role="location-suggestions"]');
     if (!host) return;
-    if (suggestions.length === 0) {
+    if (suggestions.length === 0 && !suggestionHint) {
       host.innerHTML = '';
+      return;
+    }
+    if (suggestions.length === 0 && suggestionHint) {
+      host.innerHTML = `
+        <div class="location-suggestions-menu" role="status">
+          <div class="location-suggestion-hint">${escapeHtml(suggestionHint)}</div>
+        </div>
+      `;
       return;
     }
     host.innerHTML = `
@@ -149,6 +158,7 @@ export function createSearchForm(mountEl, handlers, options = {}) {
     if (suggestTimer) clearTimeout(suggestTimer);
     if (suggestAbort) suggestAbort.abort();
     suggestions = [];
+    suggestionHint = '';
     activeSuggestionIdx = -1;
     renderSuggestionsDropdown();
   }
@@ -159,16 +169,28 @@ export function createSearchForm(mountEl, handlers, options = {}) {
     const trimmed = String(query || '').trim();
     if (trimmed.length < 3) {
       suggestions = [];
+      suggestionHint = '';
       activeSuggestionIdx = -1;
       renderSuggestionsDropdown();
       return;
     }
 
+    // Bare house number with no street name yet (e.g. "1234")
+    if (/^\d+$/.test(trimmed)) {
+      suggestions = [];
+      suggestionHint = `Keep typing a street name (e.g. "${trimmed} Kingsway" or "${trimmed} 152 St")`;
+      activeSuggestionIdx = -1;
+      renderSuggestionsDropdown();
+      return;
+    }
+
+    suggestionHint = '';
     suggestTimer = setTimeout(async () => {
       suggestAbort = new AbortController();
       try {
         const list = await fetchAddressSuggestions(trimmed, suggestAbort.signal);
         suggestions = list;
+        suggestionHint = '';
         activeSuggestionIdx = -1;
         renderSuggestionsDropdown();
       } catch {
@@ -406,7 +428,7 @@ export function createSearchForm(mountEl, handlers, options = {}) {
       openMenu = null;
       handlers.onRequestRender();
     }
-    if (suggestions.length > 0 && !e.target.closest('.location-field-wrap')) {
+    if ((suggestions.length > 0 || suggestionHint) && !e.target.closest('.location-field-wrap')) {
       clearSuggestions();
     }
   });

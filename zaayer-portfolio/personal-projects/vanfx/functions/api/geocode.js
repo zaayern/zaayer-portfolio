@@ -32,6 +32,15 @@ function extractPostalFsa(normalized) {
   return null;
 }
 
+function isPlausibleLocationQuery(normalized) {
+  if (!normalized || normalized.length < 3) return false;
+  // Reject bare numbers like "1234" with no street name,
+  // while allowing numbered Surrey/Delta streets like "10355 152"
+  const hasLetter = /[a-z]/i.test(normalized);
+  const hasNumberedStreet = /^\d+\s+\d+/.test(normalized);
+  return hasLetter || hasNumberedStreet;
+}
+
 function isInMetroVancouver(lat, lng) {
   return (
     Number.isFinite(lat) &&
@@ -128,6 +137,7 @@ async function fetchBcGovSuggestions(query) {
     bcUrl.searchParams.set('addressString', query);
     bcUrl.searchParams.set('autoComplete', 'true');
     bcUrl.searchParams.set('maxResults', '5');
+    bcUrl.searchParams.set('minScore', '55');
     bcUrl.searchParams.set('outputSRS', '4326');
     bcUrl.searchParams.set(
       'bbox',
@@ -258,7 +268,7 @@ export async function onRequestGet(context) {
   const isSuggest = url.searchParams.get('suggest') === '1';
   const normalized = normalizeQuery(rawQuery);
 
-  if (!normalized || normalized.length < 2) {
+  if (!isPlausibleLocationQuery(normalized)) {
     if (isSuggest) {
       return new Response(JSON.stringify({ suggestions: [] }), {
         status: 200,
@@ -266,7 +276,10 @@ export async function onRequestGet(context) {
       });
     }
     return new Response(
-      JSON.stringify({ error: 'Please enter a Metro Vancouver postal code or address.' }),
+      JSON.stringify({
+        error:
+          'Enter a full street address (e.g., 4700 Kingsway), neighborhood (e.g., Metrotown), or postal code (e.g., V5H 4M1).',
+      }),
       { status: 400, headers: { 'Content-Type': 'application/json; charset=utf-8' } }
     );
   }
@@ -288,7 +301,7 @@ export async function onRequestGet(context) {
   const fsa = extractPostalFsa(normalized);
   let resolved = await lookupNominatim(normalized);
 
-  // Fallback 1: Canadian postal code FSA via Zippopotam (handles newer codes like V4N 6T8)
+  // Fallback 1: Canadian postal code FSA via Zippopotam (handles newer residential postal codes)
   if (!resolved && fsa) {
     resolved = await lookupZippopotamFsa(fsa, normalized);
   }
@@ -311,7 +324,7 @@ export async function onRequestGet(context) {
     return new Response(
       JSON.stringify({
         error:
-          'Could not find that location in Metro Vancouver. Try a valid postal code (e.g., V5H 4M1, V4N 6T8) or street address.',
+          'Could not find that location in Metro Vancouver. Try a valid postal code (e.g., V5H 4M1) or street address.',
       }),
       { status: 404, headers: { 'Content-Type': 'application/json; charset=utf-8' } }
     );

@@ -585,6 +585,12 @@ select {
   color: var(--text-muted);
 }
 
+.location-suggestion-hint {
+  padding: 9px 12px;
+  font-size: 13px;
+  color: var(--text-muted);
+}
+
 .location-well:focus-within {
   border-color: var(--accent-emerald);
   background: #FFFFFF;
