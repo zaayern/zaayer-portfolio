@@ -360,23 +360,149 @@
   text-decoration: underline;
 }
 
-/* Interactive 4-Column Story Map */
+/* Interactive 5-Column Labeled Story Map Matrix */
+.story-map-topbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
 .story-map-hint {
-  margin: 0 0 18px;
+  margin: 0;
   font-size: 13.5px;
   color: var(--text-secondary);
 }
 
-.story-map-grid {
-  display: grid;
-  grid-template-columns: 1fr;
-  gap: 14px;
+.story-map-legend {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--text-secondary);
 }
 
-@media (min-width: 900px) {
-  .story-map-grid {
-    grid-template-columns: repeat(4, 1fr);
-  }
+.legend-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.legend-swatch {
+  width: 12px;
+  height: 12px;
+  border-radius: 3px;
+  display: inline-block;
+  flex-shrink: 0;
+}
+
+.legend-swatch.is-activity {
+  background: #dbeafe;
+  border: 1.5px solid #60a5fa;
+}
+
+.legend-swatch.is-task {
+  background: #dcfce7;
+  border: 1.5px solid #4ade80;
+}
+
+.legend-swatch.is-story {
+  background: #fef9c3;
+  border: 1.5px solid #facc15;
+}
+
+.legend-swatch.is-story-v11 {
+  background: #eef2ff;
+  border: 1.5px solid #818cf8;
+}
+
+.legend-swatch.is-planned {
+  background: #faf5ff;
+  border: 1.5px dashed #c084fc;
+}
+
+.story-map-scroll {
+  overflow-x: auto;
+  padding-bottom: 4px;
+}
+
+.story-map-matrix {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  min-width: 960px;
+}
+
+.sm-row {
+  display: grid;
+  grid-template-columns: 104px repeat(5, minmax(160px, 1fr));
+  gap: 10px;
+  align-items: start;
+}
+
+.sm-row.is-stretch {
+  align-items: stretch;
+}
+
+.sm-row-label {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 8px 10px;
+  border-right: 2px solid var(--divider);
+  font-family: var(--font-display);
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--text-muted);
+  line-height: 1.3;
+}
+
+.sm-row-label span {
+  display: block;
+  font-family: var(--font-body);
+  font-size: 10.5px;
+  font-weight: 400;
+  text-transform: none;
+  letter-spacing: 0;
+  color: var(--text-muted);
+  margin-top: 2px;
+}
+
+.sm-row-label.is-activity {
+  border-right-color: #60a5fa;
+  color: var(--text-primary);
+}
+
+.sm-row-label.is-task {
+  border-right-color: #4ade80;
+  color: var(--text-secondary);
+}
+
+.sm-row-label.is-stories {
+  border-right-color: #facc15;
+  color: var(--text-primary);
+}
+
+.sm-row-label.is-stories-v11 {
+  border-right-color: #818cf8;
+  color: #3730a3;
+}
+
+.sm-row-label.is-planned {
+  border-right-color: #c084fc;
+  color: #6b21a8;
+}
+
+.sm-cell-empty {
+  min-height: 0;
+  border: none;
+  background: transparent;
 }
 
 .story-col {
@@ -386,30 +512,52 @@
 }
 
 .story-activity {
-  background: var(--text-primary);
-  color: #FFFFFF;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  background: #dbeafe;
+  border: 1.5px solid #60a5fa;
+  color: var(--text-primary);
   border-radius: 14px;
   padding: 12px 14px;
   font-family: var(--font-display);
   font-weight: 700;
-  font-size: 14.5px;
+  font-size: 13.5px;
   letter-spacing: -0.01em;
+  line-height: 1.25;
+}
+
+.sm-col-tag {
+  font-family: var(--font-body);
+  font-size: 9.5px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: #1e40af;
+  background: rgba(255, 255, 255, 0.72);
+  border: 1px solid #93c5fd;
+  padding: 2px 6px;
+  border-radius: var(--radius-pill);
+  flex-shrink: 0;
 }
 
 .story-step {
-  background: var(--surface-input);
-  color: var(--text-secondary);
+  background: #dcfce7;
+  border: 1.5px solid #4ade80;
+  color: var(--text-primary);
   border-radius: 12px;
   padding: 10px 12px;
-  font-size: 13px;
+  font-size: 12.5px;
   font-weight: 500;
+  line-height: 1.4;
 }
 
 .story-card-btn {
   width: 100%;
   text-align: left;
-  background: var(--accent-soft);
-  border: 1.5px solid #A7F3D0;
+  background: #fef9c3;
+  border: 1.5px solid #facc15;
   border-radius: 14px;
   padding: 12px 14px;
   cursor: pointer;
@@ -418,8 +566,17 @@
 
 .story-card-btn:hover {
   transform: translateY(-2px);
-  border-color: var(--accent-emerald);
+  border-color: #eab308;
   box-shadow: var(--shadow-pill);
+}
+
+.story-card-btn.is-v11 {
+  background: #eef2ff;
+  border: 1.5px solid #a5b4fc;
+}
+
+.story-card-btn.is-v11:hover {
+  border-color: #818cf8;
 }
 
 .story-card-meta {
@@ -433,20 +590,30 @@
   font-family: var(--font-display);
   font-weight: 700;
   font-size: 12.5px;
-  color: var(--accent-text);
+  color: #854d0e;
+}
+
+.story-card-btn.is-v11 .story-ticket {
+  color: #3730a3;
 }
 
 .story-uc-pill {
   font-size: 11px;
   font-weight: 600;
   background: #FFFFFF;
-  color: var(--accent-text);
+  color: #854d0e;
+  border: 1px solid #fde047;
   padding: 2px 8px;
   border-radius: var(--radius-pill);
 }
 
+.story-card-btn.is-v11 .story-uc-pill {
+  color: #3730a3;
+  border-color: #c7d2fe;
+}
+
 .story-card-body {
-  font-size: 13px;
+  font-size: 12.5px;
   color: var(--text-primary);
   line-height: 1.45;
 }
@@ -455,11 +622,11 @@
   display: flex;
   align-items: center;
   gap: 12px;
-  margin: 22px 0 18px;
-  color: var(--accent-text);
+  margin: 6px 0 2px;
+  color: #1e40af;
   font-family: var(--font-display);
   font-weight: 700;
-  font-size: 13px;
+  font-size: 12px;
   text-transform: uppercase;
   letter-spacing: 0.06em;
 }
@@ -471,56 +638,38 @@
   height: 2px;
   background: repeating-linear-gradient(
     90deg,
-    var(--accent-emerald) 0,
-    var(--accent-emerald) 8px,
+    #2563eb 0,
+    #2563eb 8px,
     transparent 8px,
     transparent 14px
   );
 }
 
-.cut-line-divider.is-r3 {
-  color: var(--text-muted);
+.cut-line-divider.is-v11 {
+  color: #3730a3;
 }
 
-.cut-line-divider.is-r3::before,
-.cut-line-divider.is-r3::after {
+.cut-line-divider.is-v11::before,
+.cut-line-divider.is-v11::after {
   background: repeating-linear-gradient(
     90deg,
-    #CBD5E1 0,
-    #CBD5E1 8px,
+    #6366f1 0,
+    #6366f1 8px,
     transparent 8px,
     transparent 14px
   );
 }
 
-.story-card-r2,
-.story-card-r2-btn,
-.story-card-r3 {
+.story-card-r2 {
   width: 100%;
   text-align: left;
-  background: var(--surface-tile);
-  border: 1.5px dashed #CBD5E1;
+  background: #faf5ff;
+  border: 1.5px dashed #c084fc;
   border-radius: 14px;
   padding: 12px 14px;
-  font-size: 13px;
+  font-size: 12.5px;
   color: var(--text-secondary);
   line-height: 1.45;
-}
-
-.story-card-r2-btn {
-  cursor: pointer;
-  transition: transform 0.14s ease, box-shadow 0.14s ease, border-color 0.14s ease, background-color 0.14s ease;
-}
-
-.story-card-r2-btn:hover {
-  transform: translateY(-2px);
-  border-color: var(--accent-emerald);
-  background: #FFFFFF;
-  box-shadow: var(--shadow-pill);
-}
-
-.story-card-r3 {
-  color: var(--text-muted);
 }
 
 .release-pill {
@@ -541,8 +690,7 @@
   color: var(--text-secondary);
 }
 
-.story-r2-label,
-.story-r3-label {
+.story-r2-label {
   display: inline-block;
   font-size: 11px;
   font-weight: 600;
@@ -551,21 +699,6 @@
   padding: 2px 8px;
   border-radius: var(--radius-pill);
   margin-bottom: 6px;
-}
-
-.story-r3-label {
-  color: var(--text-muted);
-  background: var(--pill-track);
-}
-
-.story-card-empty {
-  display: none;
-}
-
-@media (min-width: 900px) {
-  .story-card-empty {
-    display: block;
-  }
 }
 
 /* Requirements Sub-Tabs */
@@ -706,11 +839,11 @@
       color: var(--text-primary);
     }
     .pm-shell .story-card-r2 {
-      background: var(--surface-tile);
-      border: 1px dashed var(--tile-border);
+      background: #faf5ff;
+      border: 1.5px dashed #c084fc;
       border-radius: 14px;
       padding: 12px 14px;
-      font-size: 13px;
+      font-size: 12.5px;
       color: var(--text-secondary);
       line-height: 1.45;
     }
@@ -752,7 +885,7 @@
           <span class="pm-badge-official">Official</span>
         </div>
         <div class="pm-callout">
-          Target Release: <strong>Release 1 · Dec 2026</strong>
+          Latest Release: <strong>Release 1.1 · Dec 2026</strong>
         </div>
       </div>
 
@@ -926,12 +1059,82 @@
             'Privacy Receipt displays accurate Before vs. After status and file size comparison.',
           ],
         },
+        {
+          id: 'uc7',
+          ucLabel: 'UC 7',
+          ticket: 'PP-7',
+          release: 'Release 1.1',
+          releaseStatus: 'Release 1.1',
+          shortDesc: 'Privacy-First Analytics Instrumentation (Cookie-Free PostHog)',
+          title: 'Privacy-First Analytics Instrumentation',
+          goal: 'Measure product adoption without compromising local-only privacy',
+          actor: 'Product Manager',
+          userStory:
+            'As a Product Manager, I want cookie-free, zero-PII product analytics integrated into PixelPure so that I can measure adoption without compromising our local-only privacy promise.',
+          pre: 'PixelPure is deployed with the PostHog analytics wrapper configured in memory-only persistence mode.',
+          post: 'Anonymous, cookie-free analytics initialize silently without storing cookies, localStorage identifiers, or user PII, and fail gracefully when blocked.',
+          scenario: [
+            'App initializes PostHog using memory persistence (zero cookies or persistent browser storage).',
+            'Session replay and autocapture are disabled by default.',
+            'No filenames, image data, or raw EXIF/GPS metadata are attached to outgoing events.',
+          ],
+          acceptance: [
+            'Cookie-free PostHog setup (memory persistence), session replay & autocapture disabled, zero PII (no filenames, images, or raw EXIF/GPS data sent).',
+          ],
+        },
+        {
+          id: 'uc8',
+          ucLabel: 'UC 8',
+          ticket: 'PP-8',
+          release: 'Release 1.1',
+          releaseStatus: 'Release 1.1',
+          shortDesc: 'Core Activation Funnel & Event Taxonomy (object_action)',
+          title: 'Core Activation Funnel & Event Taxonomy',
+          goal: 'Measure end-to-end activation, time-to-convert, and drop-off by file format',
+          actor: 'Product Manager',
+          userStory:
+            'As a Product Manager, I want intentional object_action events tracked across the core user journey so that I can measure end-to-end activation, time-to-convert, and drop-off by file format.',
+          pre: 'Privacy-first PostHog analytics (PP-7) are active in production.',
+          post: 'Key activation events fire with minimal non-PII properties and populate a saved PostHog conversion funnel.',
+          scenario: [
+            'User lands on PixelPure (Pageview) and uploads or loads a sample photo (photo_uploaded with file_type).',
+            'Metadata X-Ray renders (metadata_viewed with has_gps_data).',
+            'User downloads the clean image (photo_downloaded with tags_removed_count) or navigates PM docs (pm_spec_tab_clicked).',
+            'Product Manager reviews conversion rate and median time-to-convert in a saved PostHog funnel.',
+          ],
+          acceptance: [
+            'Track Pageview → photo_uploaded (file_type) → metadata_viewed (has_gps_data) → photo_downloaded (tags_removed_count), plus pm_spec_tab_clicked; visualize conversion rate and median time-to-convert in a saved PostHog funnel.',
+          ],
+        },
+        {
+          id: 'uc9',
+          ucLabel: 'UC 9',
+          ticket: 'PP-9',
+          release: 'Release 1.1',
+          releaseStatus: 'Release 1.1',
+          shortDesc: 'Decoupled Releases via Remote Feature Flags (show-privacy-banner)',
+          title: 'Decoupled Releases via Remote Feature Flags',
+          goal: 'Enable phased rollouts and instant UI kill-switch toggles without redeploying code',
+          actor: 'Product Manager',
+          userStory:
+            'As a Product Manager, I want to gate UI elements behind remote feature flags so that I can run phased rollouts and instantly toggle features off without a code redeployment.',
+          pre: 'PostHog feature flag "show-privacy-banner" is configured in the PostHog dashboard and subscribed to by the app.',
+          post: 'Top privacy announcement banner renders cleanly when enabled and hides with zero layout shift when disabled or blocked.',
+          scenario: [
+            'App subscribes to the remote PostHog flag "show-privacy-banner" via onFeatureFlags().',
+            'Banner remains hidden until the flag evaluates to true, preventing layout shift when off.',
+            'Product Manager toggles the flag off in PostHog to verify instant kill-switch behavior in production without redeploying.',
+          ],
+          acceptance: [
+            'Gate the top privacy announcement banner behind the PostHog flag "show-privacy-banner", render cleanly with zero layout shift when off, and verify instant kill-switch toggling in production without redeploying.',
+          ],
+        },
       ];
 
       const FAQS = [
         {
           q: '1. How can I verify that my photo never leaves my device?',
-          a: "Open your browser's Developer Tools (Network tab)—or even disconnect from Wi-Fi after the page loads—and run a photo through PixelPure. You will see 0 KB of outgoing network traffic during inspection, blurring, and export.",
+          a: "Open your browser's Developer Tools (Network tab)—or even disconnect from Wi-Fi after the page loads—and run a photo through PixelPure. You will see 0 KB of photo or EXIF data uploaded during inspection, blurring, and export; the only network requests (if not blocked by your browser) are lightweight, cookie-free anonymous product events and feature-flag checks.",
         },
         {
           q: '2. Why not just take a screenshot of my photo instead?',
@@ -985,7 +1188,7 @@
               <li>Batch multi-photo processing and ZIP downloads (deferred to Release 2).</li>
               <li>Native <code>.heic</code> / <code>.heif</code> decoding (deferred to Release 2).</li>
               <li>Aspect-ratio cropping, resizing presets, and automated AI face/license-plate detection (deferred to Release 2).</li>
-              <li>User accounts, cloud storage, or third-party analytics tracking pixels.</li>
+              <li>User accounts or cloud storage.</li>
             </ol>
           </div>
 
@@ -1039,7 +1242,7 @@
             <h3>Outstanding Questions / Decisions</h3>
             <ol>
               <li><em>Default Export Format:</em> Export JPEGs as <code>image/jpeg</code> (0.92 quality) and PNGs as <code>image/png</code> to avoid unnecessary file size bloat. <strong>(Decided)</strong></li>
-              <li><em>Zero-Network Purity:</em> Bundle any EXIF parsing script locally rather than loading from a third-party CDN so DevTools stays completely quiet during use. <strong>(Decided)</strong></li>
+              <li><em>Zero Photo/EXIF Network Traffic:</em> Bundle any EXIF parsing script locally rather than loading from a third-party CDN so zero photo bytes or EXIF metadata ever leave the device. <strong>(Decided)</strong></li>
             </ol>
           </div>
 
@@ -1055,92 +1258,153 @@
 
       function renderStoryMap() {
         return `
-          <p class="story-map-hint">
-            Click any Release 1 card (<strong>PP-1</strong> through <strong>PP-6</strong>) to jump directly to its corresponding Use Case inside <strong>Requirements</strong>.
-          </p>
-
-          <div class="story-map-grid">
-            <div class="story-col">
-              <div class="story-activity">1. Load Photo</div>
-              <div class="story-step">Select a local photo or try a sample</div>
-              <button type="button" class="story-card-btn" data-action="jump-uc" data-uc="uc1">
-                <div class="story-card-meta">
-                  <span class="story-ticket">PP-1</span>
-                  <span class="story-uc-pill">UC 1 ↗</span>
-                </div>
-                <div class="story-card-body">Upload local JPEG, PNG, or WebP</div>
-              </button>
-              <button type="button" class="story-card-btn" data-action="jump-uc" data-uc="uc2">
-                <div class="story-card-meta">
-                  <span class="story-ticket">PP-2</span>
-                  <span class="story-uc-pill">UC 2 ↗</span>
-                </div>
-                <div class="story-card-body">Load 1-click sample photo with realistic EXIF</div>
-              </button>
-            </div>
-
-            <div class="story-col">
-              <div class="story-activity">2. Inspect Hidden Data</div>
-              <div class="story-step">Understand what apps can harvest</div>
-              <button type="button" class="story-card-btn" data-action="jump-uc" data-uc="uc3">
-                <div class="story-card-meta">
-                  <span class="story-ticket">PP-3</span>
-                  <span class="story-uc-pill">UC 3 ↗</span>
-                </div>
-                <div class="story-card-body">View Metadata X-Ray &amp; toggle Remove/Keep per EXIF category</div>
-              </button>
-            </div>
-
-            <div class="story-col">
-              <div class="story-activity">3. Redact &amp; Prep</div>
-              <div class="story-step">Hide visual details &amp; scrub filename</div>
-              <button type="button" class="story-card-btn" data-action="jump-uc" data-uc="uc4">
-                <div class="story-card-meta">
-                  <span class="story-ticket">PP-4</span>
-                  <span class="story-uc-pill">UC 4 ↗</span>
-                </div>
-                <div class="story-card-body">Draw blur/pixelate boxes with Undo &amp; Clear</div>
-              </button>
-              <button type="button" class="story-card-btn" data-action="jump-uc" data-uc="uc5">
-                <div class="story-card-meta">
-                  <span class="story-ticket">PP-5</span>
-                  <span class="story-uc-pill">UC 5 ↗</span>
-                </div>
-                <div class="story-card-body">Auto-anonymize filename or toggle Keep Original</div>
-              </button>
-            </div>
-
-            <div class="story-col">
-              <div class="story-activity">4. Scrub &amp; Export</div>
-              <div class="story-step">Strip metadata locally &amp; verify</div>
-              <button type="button" class="story-card-btn" data-action="jump-uc" data-uc="uc6">
-                <div class="story-card-meta">
-                  <span class="story-ticket">PP-6</span>
-                  <span class="story-uc-pill">UC 6 ↗</span>
-                </div>
-                <div class="story-card-body">Local Canvas scrub, clean download &amp; Privacy Receipt</div>
-              </button>
+          <div class="story-map-topbar">
+            <p class="story-map-hint">
+              Click any shipped card (<strong>PP-1</strong> through <strong>PP-9</strong>) to jump directly to its corresponding Use Case inside <strong>Requirements</strong>.
+            </p>
+            <div class="story-map-legend" aria-label="Story map legend">
+              <span class="legend-item"><span class="legend-swatch is-activity"></span>Activity</span>
+              <span class="legend-item"><span class="legend-swatch is-task"></span>Task</span>
+              <span class="legend-item"><span class="legend-swatch is-story"></span>Release 1</span>
+              <span class="legend-item"><span class="legend-swatch is-story-v11"></span>Release 1.1</span>
+              <span class="legend-item"><span class="legend-swatch is-planned"></span>Planned</span>
             </div>
           </div>
 
-          <div class="cut-line-divider" role="separator">Release 1 MVP Cut Line</div>
+          <div class="story-map-scroll">
+            <div class="story-map-matrix">
+              <div class="sm-row is-stretch">
+                <div class="sm-row-label is-activity">Activity<span>User goal</span></div>
+                <div class="story-activity">1. Load Photo</div>
+                <div class="story-activity">2. Inspect Hidden Data</div>
+                <div class="story-activity">3. Redact &amp; Prep</div>
+                <div class="story-activity">4. Scrub &amp; Export</div>
+                <div class="story-activity">5. Analytics &amp; Controls<span class="sm-col-tag">Internal</span></div>
+              </div>
 
-          <div class="story-map-grid">
-            <div class="story-card-r2">
-              <span class="story-r2-label">Release 2+</span>
-              <div>Batch upload &amp; HEIC native decoding</div>
-            </div>
-            <div class="story-card-r2">
-              <span class="story-r2-label">Release 2+</span>
-              <div>Interactive map pin showing GPS exposure</div>
-            </div>
-            <div class="story-card-r2">
-              <span class="story-r2-label">Release 2+</span>
-              <div>Aspect-ratio crop/resize &amp; auto face/plate blur</div>
-            </div>
-            <div class="story-card-r2">
-              <span class="story-r2-label">Release 2+</span>
-              <div>Batch ZIP export &amp; downloadable audit log</div>
+              <div class="sm-row is-stretch">
+                <div class="sm-row-label is-task">Task<span>Key step</span></div>
+                <div class="story-step">Select a local photo or try a sample</div>
+                <div class="story-step">Understand what apps can harvest</div>
+                <div class="story-step">Hide visual details &amp; scrub filename</div>
+                <div class="story-step">Strip metadata locally &amp; verify</div>
+                <div class="story-step">Measure adoption &amp; manage releases</div>
+              </div>
+
+              <div class="sm-row">
+                <div class="sm-row-label is-stories">Stories<span>Release 1</span></div>
+                <div class="story-col">
+                  <button type="button" class="story-card-btn" data-action="jump-uc" data-uc="uc1">
+                    <div class="story-card-meta">
+                      <span class="story-ticket">PP-1</span>
+                      <span class="story-uc-pill">UC 1 ↗</span>
+                    </div>
+                    <div class="story-card-body">Upload local JPEG, PNG, or WebP</div>
+                  </button>
+                  <button type="button" class="story-card-btn" data-action="jump-uc" data-uc="uc2">
+                    <div class="story-card-meta">
+                      <span class="story-ticket">PP-2</span>
+                      <span class="story-uc-pill">UC 2 ↗</span>
+                    </div>
+                    <div class="story-card-body">Load 1-click sample photo with realistic EXIF</div>
+                  </button>
+                </div>
+
+                <div class="story-col">
+                  <button type="button" class="story-card-btn" data-action="jump-uc" data-uc="uc3">
+                    <div class="story-card-meta">
+                      <span class="story-ticket">PP-3</span>
+                      <span class="story-uc-pill">UC 3 ↗</span>
+                    </div>
+                    <div class="story-card-body">View Metadata X-Ray &amp; toggle Remove/Keep per EXIF category</div>
+                  </button>
+                </div>
+
+                <div class="story-col">
+                  <button type="button" class="story-card-btn" data-action="jump-uc" data-uc="uc4">
+                    <div class="story-card-meta">
+                      <span class="story-ticket">PP-4</span>
+                      <span class="story-uc-pill">UC 4 ↗</span>
+                    </div>
+                    <div class="story-card-body">Draw blur/pixelate boxes with Undo &amp; Clear</div>
+                  </button>
+                  <button type="button" class="story-card-btn" data-action="jump-uc" data-uc="uc5">
+                    <div class="story-card-meta">
+                      <span class="story-ticket">PP-5</span>
+                      <span class="story-uc-pill">UC 5 ↗</span>
+                    </div>
+                    <div class="story-card-body">Auto-anonymize filename or toggle Keep Original</div>
+                  </button>
+                </div>
+
+                <div class="story-col">
+                  <button type="button" class="story-card-btn" data-action="jump-uc" data-uc="uc6">
+                    <div class="story-card-meta">
+                      <span class="story-ticket">PP-6</span>
+                      <span class="story-uc-pill">UC 6 ↗</span>
+                    </div>
+                    <div class="story-card-body">Local Canvas scrub, clean download &amp; Privacy Receipt</div>
+                  </button>
+                </div>
+
+                <div class="sm-cell-empty" aria-hidden="true"></div>
+              </div>
+
+              <div class="cut-line-divider" role="separator">Release 1 MVP Cut Line</div>
+
+              <div class="sm-row">
+                <div class="sm-row-label is-stories-v11">Stories<span>Release 1.1</span></div>
+                <div class="sm-cell-empty" aria-hidden="true"></div>
+                <div class="sm-cell-empty" aria-hidden="true"></div>
+                <div class="sm-cell-empty" aria-hidden="true"></div>
+                <div class="sm-cell-empty" aria-hidden="true"></div>
+                <div class="story-col">
+                  <button type="button" class="story-card-btn is-v11" data-action="jump-uc" data-uc="uc7">
+                    <div class="story-card-meta">
+                      <span class="story-ticket">PP-7</span>
+                      <span class="story-uc-pill">UC 7 ↗</span>
+                    </div>
+                    <div class="story-card-body">Privacy-First Analytics Instrumentation (cookie-free PostHog, zero PII)</div>
+                  </button>
+                  <button type="button" class="story-card-btn is-v11" data-action="jump-uc" data-uc="uc8">
+                    <div class="story-card-meta">
+                      <span class="story-ticket">PP-8</span>
+                      <span class="story-uc-pill">UC 8 ↗</span>
+                    </div>
+                    <div class="story-card-body">Core Activation Funnel &amp; Event Taxonomy (<code>object_action</code>)</div>
+                  </button>
+                  <button type="button" class="story-card-btn is-v11" data-action="jump-uc" data-uc="uc9">
+                    <div class="story-card-meta">
+                      <span class="story-ticket">PP-9</span>
+                      <span class="story-uc-pill">UC 9 ↗</span>
+                    </div>
+                    <div class="story-card-body">Decoupled Releases via Remote Feature Flags (<code>show-privacy-banner</code>)</div>
+                  </button>
+                </div>
+              </div>
+
+              <div class="cut-line-divider is-v11" role="separator">Release 1.1 Cut Line</div>
+
+              <div class="sm-row is-stretch">
+                <div class="sm-row-label is-planned">Planned<span>Release 2+</span></div>
+                <div class="story-card-r2">
+                  <span class="story-r2-label">Release 2+</span>
+                  <div>Batch upload &amp; HEIC native decoding</div>
+                </div>
+                <div class="story-card-r2">
+                  <span class="story-r2-label">Release 2+</span>
+                  <div>Interactive map pin showing GPS exposure</div>
+                </div>
+                <div class="story-card-r2">
+                  <span class="story-r2-label">Release 2+</span>
+                  <div>Aspect-ratio crop/resize &amp; auto face/plate blur</div>
+                </div>
+                <div class="story-card-r2">
+                  <span class="story-r2-label">Release 2+</span>
+                  <div>Batch ZIP export &amp; downloadable audit log</div>
+                </div>
+                <div class="sm-cell-empty" aria-hidden="true"></div>
+              </div>
             </div>
           </div>
         `;
@@ -1175,7 +1439,7 @@
                         </button>
                       </td>
                       <td><strong>${u.ticket}</strong></td>
-                      <td><span class="release-pill is-r1">Release 1</span></td>
+                      <td><span class="release-pill is-r1">${u.release || 'Release 1'}</span></td>
                       <td>${u.shortDesc}</td>
                     </tr>
                   `
@@ -1200,7 +1464,7 @@
                     <tr>
                       <td>
                         <strong>${uc.ticket}</strong> (${uc.ucLabel})<br />
-                        <span class="release-pill is-r1" style="margin-top:6px;">Release 1</span>
+                        <span class="release-pill is-r1" style="margin-top:6px;">${uc.releaseStatus || uc.release || 'Release 1'}</span>
                       </td>
                       <td>${uc.userStory}</td>
                     </tr>

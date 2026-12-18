@@ -360,23 +360,149 @@
   text-decoration: underline;
 }
 
-/* Interactive 4-Column Story Map */
+/* Interactive 4-Column Labeled Story Map Matrix */
+.story-map-topbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
 .story-map-hint {
-  margin: 0 0 18px;
+  margin: 0;
   font-size: 13.5px;
   color: var(--text-secondary);
 }
 
-.story-map-grid {
-  display: grid;
-  grid-template-columns: 1fr;
-  gap: 14px;
+.story-map-legend {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--text-secondary);
 }
 
-@media (min-width: 900px) {
-  .story-map-grid {
-    grid-template-columns: repeat(4, 1fr);
-  }
+.legend-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.legend-swatch {
+  width: 12px;
+  height: 12px;
+  border-radius: 3px;
+  display: inline-block;
+  flex-shrink: 0;
+}
+
+.legend-swatch.is-activity {
+  background: #dbeafe;
+  border: 1.5px solid #60a5fa;
+}
+
+.legend-swatch.is-task {
+  background: #dcfce7;
+  border: 1.5px solid #4ade80;
+}
+
+.legend-swatch.is-story {
+  background: #fef9c3;
+  border: 1.5px solid #facc15;
+}
+
+.legend-swatch.is-story-r2 {
+  background: #eef2ff;
+  border: 1.5px solid #818cf8;
+}
+
+.legend-swatch.is-planned {
+  background: #faf5ff;
+  border: 1.5px dashed #c084fc;
+}
+
+.story-map-scroll {
+  overflow-x: auto;
+  padding-bottom: 4px;
+}
+
+.story-map-matrix {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  min-width: 820px;
+}
+
+.sm-row {
+  display: grid;
+  grid-template-columns: 104px repeat(4, minmax(168px, 1fr));
+  gap: 10px;
+  align-items: start;
+}
+
+.sm-row.is-stretch {
+  align-items: stretch;
+}
+
+.sm-row-label {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 8px 10px;
+  border-right: 2px solid var(--divider);
+  font-family: var(--font-display);
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--text-muted);
+  line-height: 1.3;
+}
+
+.sm-row-label span {
+  display: block;
+  font-family: var(--font-body);
+  font-size: 10.5px;
+  font-weight: 400;
+  text-transform: none;
+  letter-spacing: 0;
+  color: var(--text-muted);
+  margin-top: 2px;
+}
+
+.sm-row-label.is-activity {
+  border-right-color: #60a5fa;
+  color: var(--text-primary);
+}
+
+.sm-row-label.is-task {
+  border-right-color: #4ade80;
+  color: var(--text-secondary);
+}
+
+.sm-row-label.is-stories {
+  border-right-color: #facc15;
+  color: var(--text-primary);
+}
+
+.sm-row-label.is-stories-r2 {
+  border-right-color: #818cf8;
+  color: #3730a3;
+}
+
+.sm-row-label.is-planned {
+  border-right-color: #c084fc;
+  color: #6b21a8;
+}
+
+.sm-cell-empty {
+  min-height: 0;
+  border: none;
+  background: transparent;
 }
 
 .story-col {
@@ -386,30 +512,38 @@
 }
 
 .story-activity {
-  background: var(--text-primary);
-  color: #FFFFFF;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  background: #dbeafe;
+  border: 1.5px solid #60a5fa;
+  color: var(--text-primary);
   border-radius: 14px;
   padding: 12px 14px;
   font-family: var(--font-display);
   font-weight: 700;
-  font-size: 14.5px;
+  font-size: 13.5px;
   letter-spacing: -0.01em;
+  line-height: 1.25;
 }
 
 .story-step {
-  background: var(--surface-input);
-  color: var(--text-secondary);
+  background: #dcfce7;
+  border: 1.5px solid #4ade80;
+  color: var(--text-primary);
   border-radius: 12px;
   padding: 10px 12px;
-  font-size: 13px;
+  font-size: 12.5px;
   font-weight: 500;
+  line-height: 1.4;
 }
 
 .story-card-btn {
   width: 100%;
   text-align: left;
-  background: var(--accent-soft);
-  border: 1.5px solid #A7F3D0;
+  background: #fef9c3;
+  border: 1.5px solid #facc15;
   border-radius: 14px;
   padding: 12px 14px;
   cursor: pointer;
@@ -418,7 +552,7 @@
 
 .story-card-btn:hover {
   transform: translateY(-2px);
-  border-color: var(--accent-emerald);
+  border-color: #eab308;
   box-shadow: var(--shadow-pill);
 }
 
@@ -426,6 +560,7 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
+  gap: 6px;
   margin-bottom: 6px;
 }
 
@@ -433,20 +568,22 @@
   font-family: var(--font-display);
   font-weight: 700;
   font-size: 12.5px;
-  color: var(--accent-text);
+  color: #854d0e;
 }
 
 .story-uc-pill {
   font-size: 11px;
   font-weight: 600;
   background: #FFFFFF;
-  color: var(--accent-text);
+  color: #854d0e;
+  border: 1px solid #fde047;
   padding: 2px 8px;
   border-radius: var(--radius-pill);
+  flex-shrink: 0;
 }
 
 .story-card-body {
-  font-size: 13px;
+  font-size: 12.5px;
   color: var(--text-primary);
   line-height: 1.45;
 }
@@ -455,11 +592,11 @@
   display: flex;
   align-items: center;
   gap: 12px;
-  margin: 22px 0 18px;
-  color: var(--accent-text);
+  margin: 6px 0 2px;
+  color: #1e40af;
   font-family: var(--font-display);
   font-weight: 700;
-  font-size: 13px;
+  font-size: 12px;
   text-transform: uppercase;
   letter-spacing: 0.06em;
 }
@@ -471,39 +608,38 @@
   height: 2px;
   background: repeating-linear-gradient(
     90deg,
-    var(--accent-emerald) 0,
-    var(--accent-emerald) 8px,
+    #2563eb 0,
+    #2563eb 8px,
     transparent 8px,
     transparent 14px
   );
 }
 
 .cut-line-divider.is-r3 {
-  color: var(--text-muted);
+  color: #6b21a8;
 }
 
 .cut-line-divider.is-r3::before,
 .cut-line-divider.is-r3::after {
   background: repeating-linear-gradient(
     90deg,
-    #CBD5E1 0,
-    #CBD5E1 8px,
+    #a855f7 0,
+    #a855f7 8px,
     transparent 8px,
     transparent 14px
   );
 }
 
 .story-card-r2,
-.story-card-r2-btn,
-.story-card-r3 {
+.story-card-r2-btn {
   width: 100%;
   text-align: left;
-  background: var(--surface-tile);
-  border: 1.5px dashed #CBD5E1;
+  background: #eef2ff;
+  border: 1.5px solid #a5b4fc;
   border-radius: 14px;
   padding: 12px 14px;
-  font-size: 13px;
-  color: var(--text-secondary);
+  font-size: 12.5px;
+  color: var(--text-primary);
   line-height: 1.45;
 }
 
@@ -514,13 +650,31 @@
 
 .story-card-r2-btn:hover {
   transform: translateY(-2px);
-  border-color: var(--accent-emerald);
-  background: #FFFFFF;
+  border-color: #818cf8;
   box-shadow: var(--shadow-pill);
 }
 
+.story-card-r2 .story-ticket,
+.story-card-r2-btn .story-ticket {
+  color: #3730a3;
+}
+
+.story-card-r2 .story-uc-pill,
+.story-card-r2-btn .story-uc-pill {
+  color: #3730a3;
+  border-color: #c7d2fe;
+}
+
 .story-card-r3 {
-  color: var(--text-muted);
+  width: 100%;
+  text-align: left;
+  background: #faf5ff;
+  border: 1.5px dashed #c084fc;
+  border-radius: 14px;
+  padding: 12px 14px;
+  font-size: 12.5px;
+  color: var(--text-secondary);
+  line-height: 1.45;
 }
 
 .release-pill {
@@ -556,16 +710,6 @@
 .story-r3-label {
   color: var(--text-muted);
   background: var(--pill-track);
-}
-
-.story-card-empty {
-  display: none;
-}
-
-@media (min-width: 900px) {
-  .story-card-empty {
-    display: block;
-  }
 }
 
 /* Requirements Sub-Tabs */
@@ -706,16 +850,13 @@
       color: var(--text-primary);
     }
     .pm-shell .story-card-r2 {
-      background: var(--surface-tile);
-      border: 1px dashed var(--tile-border);
+      background: #eef2ff;
+      border: 1.5px solid #a5b4fc;
       border-radius: 14px;
       padding: 12px 14px;
       font-size: 13px;
       color: var(--text-secondary);
       line-height: 1.45;
-    }
-    .pm-shell .story-map-grid {
-      align-items: start;
     }
   </style>
 </head>
@@ -1204,140 +1345,170 @@ function renderOverview() {
 
 function renderStoryMap() {
   return `
-    <p class="story-map-hint">
-      Click any Release 1 or Release 2 card (<strong>VFX-1</strong> through <strong>VFX-11</strong>) to jump directly to its corresponding Use Case inside <strong>Requirements</strong>.
-    </p>
-
-    <div class="story-map-grid">
-      <div class="story-col">
-        <div class="story-activity">1. Set Exchange</div>
-        <div class="story-step">Choose direction &amp; cash amount</div>
-        <button type="button" class="story-card-btn" data-action="jump-uc" data-uc="uc1">
-          <div class="story-card-meta">
-            <span class="story-ticket">VFX-1</span>
-            <span class="story-uc-pill">UC 1 ↗</span>
-          </div>
-          <div class="story-card-body">
-            Enter cash amount &amp; toggle <em>"I have CAD → I want USD"</em> or <em>"I have USD → I want CAD"</em>
-          </div>
-        </button>
-      </div>
-
-      <div class="story-col">
-        <div class="story-activity">2. Set Location &amp; Radius</div>
-        <div class="story-step">Pick where you are &amp; how far you'll travel</div>
-        <button type="button" class="story-card-btn" data-action="jump-uc" data-uc="uc2">
-          <div class="story-card-meta">
-            <span class="story-ticket">VFX-2</span>
-            <span class="story-uc-pill">UC 2 ↗</span>
-          </div>
-          <div class="story-card-body">
-            Use browser GPS location or search by Metro Vancouver postal code / address
-          </div>
-        </button>
-        <button type="button" class="story-card-btn" data-action="jump-uc" data-uc="uc3">
-          <div class="story-card-meta">
-            <span class="story-ticket">VFX-3</span>
-            <span class="story-uc-pill">UC 3 ↗</span>
-          </div>
-          <div class="story-card-body">
-            Select search radius (2, 5, 10, 25 km, or All Metro Vancouver)
-          </div>
-        </button>
-      </div>
-
-      <div class="story-col">
-        <div class="story-activity">3. Fetch Live Rates</div>
-        <div class="story-step">Pull live published bureau rates</div>
-        <button type="button" class="story-card-btn" data-action="jump-uc" data-uc="uc4">
-          <div class="story-card-meta">
-            <span class="story-ticket">VFX-4</span>
-            <span class="story-uc-pill">UC 4 ↗</span>
-          </div>
-          <div class="story-card-body">
-            Fetch live published USD/CAD buy &amp; sell rates from 5 verified Metro Vancouver chains via /api/rates
-          </div>
-        </button>
-      </div>
-
-      <div class="story-col">
-        <div class="story-activity">4. Compare &amp; Visit</div>
-        <div class="story-step">Pick the best counter &amp; head over</div>
-        <button type="button" class="story-card-btn" data-action="jump-uc" data-uc="uc5">
-          <div class="story-card-meta">
-            <span class="story-ticket">VFX-5</span>
-            <span class="story-uc-pill">UC 5 ↗</span>
-          </div>
-          <div class="story-card-body">
-            View ranked list of branches within radius with exact cash payout, distance &amp; savings
-          </div>
-        </button>
-        <button type="button" class="story-card-btn" data-action="jump-uc" data-uc="uc6">
-          <div class="story-card-meta">
-            <span class="story-ticket">VFX-6</span>
-            <span class="story-uc-pill">UC 6 ↗</span>
-          </div>
-          <div class="story-card-body">
-            Inspect branch hours, phone, live source timestamp, official link &amp; Google Maps directions
-          </div>
-        </button>
+    <div class="story-map-topbar">
+      <p class="story-map-hint">
+        Click any Release 1 or Release 2 card (<strong>VFX-1</strong> through <strong>VFX-11</strong>) to jump directly to its corresponding Use Case inside <strong>Requirements</strong>.
+      </p>
+      <div class="story-map-legend" aria-label="Story map legend">
+        <span class="legend-item"><span class="legend-swatch is-activity"></span>Activity</span>
+        <span class="legend-item"><span class="legend-swatch is-task"></span>Task</span>
+        <span class="legend-item"><span class="legend-swatch is-story"></span>Release 1</span>
+        <span class="legend-item"><span class="legend-swatch is-story-r2"></span>Release 2</span>
+        <span class="legend-item"><span class="legend-swatch is-planned"></span>Planned</span>
       </div>
     </div>
 
-    <div class="cut-line-divider" role="separator">Release 1 MVP Cut Line</div>
-
-    <div class="story-map-grid">
-      <button type="button" class="story-card-r2-btn" data-action="jump-uc" data-uc="uc7">
-        <div class="story-card-meta">
-          <span class="story-r2-label" style="margin:0;">Release 2 · VFX-7</span>
-          <span class="story-uc-pill">UC 7 ↗</span>
+    <div class="story-map-scroll">
+      <div class="story-map-matrix">
+        <div class="sm-row is-stretch">
+          <div class="sm-row-label is-activity">Activity<span>User goal</span></div>
+          <div class="story-activity">1. Set Exchange</div>
+          <div class="story-activity">2. Set Location &amp; Radius</div>
+          <div class="story-activity">3. Fetch Live Rates</div>
+          <div class="story-activity">4. Compare &amp; Visit</div>
         </div>
-        <div class="story-card-body">Multi-currency support (EUR, GBP, JPY, MXN, CNY, AUD, INR, etc.) in "I have / I want" selectors</div>
-      </button>
-      <div class="story-col">
-        <button type="button" class="story-card-r2-btn" data-action="jump-uc" data-uc="uc8">
-          <div class="story-card-meta">
-            <span class="story-r2-label" style="margin:0;">Release 2 · VFX-8</span>
-            <span class="story-uc-pill">UC 8 ↗</span>
+
+        <div class="sm-row is-stretch">
+          <div class="sm-row-label is-task">Task<span>Key step</span></div>
+          <div class="story-step">Choose direction &amp; cash amount</div>
+          <div class="story-step">Pick where you are &amp; how far you'll travel</div>
+          <div class="story-step">Pull live published bureau rates</div>
+          <div class="story-step">Pick the best counter &amp; head over</div>
+        </div>
+
+        <div class="sm-row">
+          <div class="sm-row-label is-stories">Stories<span>Release 1</span></div>
+          <div class="story-col">
+            <button type="button" class="story-card-btn" data-action="jump-uc" data-uc="uc1">
+              <div class="story-card-meta">
+                <span class="story-ticket">VFX-1</span>
+                <span class="story-uc-pill">UC 1 ↗</span>
+              </div>
+              <div class="story-card-body">
+                Enter cash amount &amp; toggle <em>"I have CAD → I want USD"</em> or <em>"I have USD → I want CAD"</em>
+              </div>
+            </button>
           </div>
-          <div class="story-card-body">Interactive map view with branch pins &amp; radius circle</div>
-        </button>
-        <button type="button" class="story-card-r2-btn" data-action="jump-uc" data-uc="uc11">
-          <div class="story-card-meta">
-            <span class="story-r2-label" style="margin:0;">Release 2 · VFX-11</span>
-            <span class="story-uc-pill">UC 11 ↗</span>
+
+          <div class="story-col">
+            <button type="button" class="story-card-btn" data-action="jump-uc" data-uc="uc2">
+              <div class="story-card-meta">
+                <span class="story-ticket">VFX-2</span>
+                <span class="story-uc-pill">UC 2 ↗</span>
+              </div>
+              <div class="story-card-body">
+                Use browser GPS location or search by Metro Vancouver postal code / address
+              </div>
+            </button>
+            <button type="button" class="story-card-btn" data-action="jump-uc" data-uc="uc3">
+              <div class="story-card-meta">
+                <span class="story-ticket">VFX-3</span>
+                <span class="story-uc-pill">UC 3 ↗</span>
+              </div>
+              <div class="story-card-body">
+                Select search radius (2, 5, 10, 25 km, or All Metro Vancouver)
+              </div>
+            </button>
           </div>
-          <div class="story-card-body">Live Metro Vancouver address &amp; postal code autocomplete with clear input guardrails</div>
-        </button>
-      </div>
-      <button type="button" class="story-card-r2-btn" data-action="jump-uc" data-uc="uc9">
-        <div class="story-card-meta">
-          <span class="story-r2-label" style="margin:0;">Release 2 · VFX-9</span>
-          <span class="story-uc-pill">UC 9 ↗</span>
-        </div>
-        <div class="story-card-body">Multi-currency rate parsing &amp; per-bureau currency availability flags</div>
-      </button>
-      <button type="button" class="story-card-r2-btn" data-action="jump-uc" data-uc="uc10">
-        <div class="story-card-meta">
-          <span class="story-r2-label" style="margin:0;">Release 2 · VFX-10</span>
-          <span class="story-uc-pill">UC 10 ↗</span>
-        </div>
-        <div class="story-card-body">Graceful handling &amp; availability notices when a nearby bureau doesn't quote the selected currency</div>
-      </button>
-    </div>
 
-    <div class="cut-line-divider is-r3" role="separator">Release 2 Cut Line</div>
+          <div class="story-col">
+            <button type="button" class="story-card-btn" data-action="jump-uc" data-uc="uc4">
+              <div class="story-card-meta">
+                <span class="story-ticket">VFX-4</span>
+                <span class="story-uc-pill">UC 4 ↗</span>
+              </div>
+              <div class="story-card-body">
+                Fetch live published USD/CAD buy &amp; sell rates from 5 verified Metro Vancouver chains via /api/rates
+              </div>
+            </button>
+          </div>
 
-    <div class="story-map-grid">
-      <div class="story-card-empty" aria-hidden="true"></div>
-      <div class="story-card-empty" aria-hidden="true"></div>
-      <div class="story-card-r3">
-        <span class="story-r3-label">Release 3</span>
-        <div>Expand coverage to North Shore, Tri-Cities &amp; additional independent bureaus</div>
-      </div>
-      <div class="story-card-r3">
-        <span class="story-r3-label">Release 3</span>
-        <div>Live "Open now" filter, Cash vs. Debit filter &amp; user sort toggles (Best Rate vs. Closest)</div>
+          <div class="story-col">
+            <button type="button" class="story-card-btn" data-action="jump-uc" data-uc="uc5">
+              <div class="story-card-meta">
+                <span class="story-ticket">VFX-5</span>
+                <span class="story-uc-pill">UC 5 ↗</span>
+              </div>
+              <div class="story-card-body">
+                View ranked list of branches within radius with exact cash payout, distance &amp; savings
+              </div>
+            </button>
+            <button type="button" class="story-card-btn" data-action="jump-uc" data-uc="uc6">
+              <div class="story-card-meta">
+                <span class="story-ticket">VFX-6</span>
+                <span class="story-uc-pill">UC 6 ↗</span>
+              </div>
+              <div class="story-card-body">
+                Inspect branch hours, phone, live source timestamp, official link &amp; Google Maps directions
+              </div>
+            </button>
+          </div>
+        </div>
+
+        <div class="cut-line-divider" role="separator">Release 1 MVP Cut Line</div>
+
+        <div class="sm-row">
+          <div class="sm-row-label is-stories-r2">Stories<span>Release 2</span></div>
+          <div class="story-col">
+            <button type="button" class="story-card-r2-btn" data-action="jump-uc" data-uc="uc7">
+              <div class="story-card-meta">
+                <span class="story-r2-label" style="margin:0;">Release 2 · VFX-7</span>
+                <span class="story-uc-pill">UC 7 ↗</span>
+              </div>
+              <div class="story-card-body">Multi-currency support (EUR, GBP, JPY, MXN, CNY, AUD, INR, etc.) in "I have / I want" selectors</div>
+            </button>
+          </div>
+          <div class="story-col">
+            <button type="button" class="story-card-r2-btn" data-action="jump-uc" data-uc="uc8">
+              <div class="story-card-meta">
+                <span class="story-r2-label" style="margin:0;">Release 2 · VFX-8</span>
+                <span class="story-uc-pill">UC 8 ↗</span>
+              </div>
+              <div class="story-card-body">Interactive map view with branch pins &amp; radius circle</div>
+            </button>
+            <button type="button" class="story-card-r2-btn" data-action="jump-uc" data-uc="uc11">
+              <div class="story-card-meta">
+                <span class="story-r2-label" style="margin:0;">Release 2 · VFX-11</span>
+                <span class="story-uc-pill">UC 11 ↗</span>
+              </div>
+              <div class="story-card-body">Live Metro Vancouver address &amp; postal code autocomplete with clear input guardrails</div>
+            </button>
+          </div>
+          <div class="story-col">
+            <button type="button" class="story-card-r2-btn" data-action="jump-uc" data-uc="uc9">
+              <div class="story-card-meta">
+                <span class="story-r2-label" style="margin:0;">Release 2 · VFX-9</span>
+                <span class="story-uc-pill">UC 9 ↗</span>
+              </div>
+              <div class="story-card-body">Multi-currency rate parsing &amp; per-bureau currency availability flags</div>
+            </button>
+          </div>
+          <div class="story-col">
+            <button type="button" class="story-card-r2-btn" data-action="jump-uc" data-uc="uc10">
+              <div class="story-card-meta">
+                <span class="story-r2-label" style="margin:0;">Release 2 · VFX-10</span>
+                <span class="story-uc-pill">UC 10 ↗</span>
+              </div>
+              <div class="story-card-body">Graceful handling &amp; availability notices when a nearby bureau doesn't quote the selected currency</div>
+            </button>
+          </div>
+        </div>
+
+        <div class="cut-line-divider is-r3" role="separator">Release 2 Cut Line</div>
+
+        <div class="sm-row is-stretch">
+          <div class="sm-row-label is-planned">Planned<span>Release 3</span></div>
+          <div class="sm-cell-empty" aria-hidden="true"></div>
+          <div class="sm-cell-empty" aria-hidden="true"></div>
+          <div class="story-card-r3">
+            <span class="story-r3-label">Release 3</span>
+            <div>Expand coverage to North Shore, Tri-Cities &amp; additional independent bureaus</div>
+          </div>
+          <div class="story-card-r3">
+            <span class="story-r3-label">Release 3</span>
+            <div>Live "Open now" filter, Cash vs. Debit filter &amp; user sort toggles (Best Rate vs. Closest)</div>
+          </div>
+        </div>
       </div>
     </div>
   `;

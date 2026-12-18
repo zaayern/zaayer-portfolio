@@ -173,146 +173,236 @@
 
     .cropper-pm .pm-note strong { color: var(--text); }
 
-    /* Story Map */
+    /* Labeled Story Map Matrix */
     .cropper-pm .story-board-wrap {
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: var(--radius);
-      padding: 18px;
-      overflow-x: auto;
+      padding: 20px;
+    }
+
+    .cropper-pm .story-map-topbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    .cropper-pm .story-map-hint {
+      margin: 0;
+      font-size: 0.84rem;
+      color: var(--muted);
     }
 
     .cropper-pm .story-legend {
       display: flex;
       flex-wrap: wrap;
-      gap: 14px;
-      font-size: 0.8rem;
-      margin-bottom: 14px;
+      align-items: center;
+      gap: 12px;
+      font-size: 0.76rem;
+      font-weight: 500;
       color: var(--muted);
     }
 
-    .cropper-pm .legend-item { display: flex; align-items: center; gap: 6px; }
-    .cropper-pm .swatch { width: 14px; height: 14px; border-radius: 3px; border: 1px solid rgba(0,0,0,0.15); }
-
-    .cropper-pm .story-grid {
-      display: grid;
-      grid-template-columns: repeat(6, minmax(150px, 1fr));
-      gap: 10px;
-      min-width: 920px;
+    .cropper-pm .legend-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
     }
 
-    .cropper-pm .tier-label {
-      grid-column: 1 / -1;
-      font-size: 0.75rem;
+    .cropper-pm .swatch {
+      width: 12px;
+      height: 12px;
+      border-radius: 3px;
+      display: inline-block;
+      flex-shrink: 0;
+      border: 1px solid rgba(0, 0, 0, 0.14);
+    }
+
+    .cropper-pm .story-map-scroll {
+      overflow-x: auto;
+      padding-bottom: 4px;
+    }
+
+    .cropper-pm .story-map-matrix {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      min-width: 1020px;
+    }
+
+    .cropper-pm .sm-row {
+      display: grid;
+      grid-template-columns: 104px repeat(6, minmax(145px, 1fr));
+      gap: 10px;
+      align-items: start;
+    }
+
+    .cropper-pm .sm-row.is-stretch {
+      align-items: stretch;
+    }
+
+    .cropper-pm .sm-row-label {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: 8px 10px;
+      border-right: 2px solid var(--border);
+      font-family: var(--font-heading);
+      font-size: 11px;
       font-weight: 700;
       text-transform: uppercase;
-      letter-spacing: 0.05em;
+      letter-spacing: 0.06em;
       color: var(--muted);
-      margin-top: 8px;
+      line-height: 1.3;
+    }
+
+    .cropper-pm .sm-row-label span {
+      display: block;
+      font-family: var(--font-body);
+      font-size: 10.5px;
+      font-weight: 400;
+      text-transform: none;
+      letter-spacing: 0;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    .cropper-pm .sm-row-label.is-activity {
+      border-right-color: var(--act-border);
+      color: var(--text);
+    }
+
+    .cropper-pm .sm-row-label.is-task {
+      border-right-color: var(--step-border);
+      color: var(--text);
+    }
+
+    .cropper-pm .sm-row-label.is-stories {
+      border-right-color: var(--detail-border);
+      color: var(--text);
+    }
+
+    .cropper-pm .sm-row-label.is-stories-r2 {
+      border-right-color: var(--r2-border);
+      color: var(--r2-text);
+    }
+
+    .cropper-pm .sm-row-label.is-planned {
+      border-right-color: var(--r3-border);
+      color: var(--r3-text);
+    }
+
+    .cropper-pm .sm-cell-empty {
+      min-height: 0;
+      border: none;
+      background: transparent;
+    }
+
+    .cropper-pm .col-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
     }
 
     .cropper-pm .s-card {
-      border-radius: 7px;
-      padding: 9px 10px;
+      border-radius: 10px;
+      padding: 10px 12px;
       font-size: 0.8rem;
       font-weight: 600;
       border: 1px solid rgba(0,0,0,0.08);
-      box-shadow: 0 1px 2px rgba(0,0,0,0.04);
+      box-shadow: 0 1px 2px rgba(0,0,0,0.03);
+      line-height: 1.35;
     }
 
     .cropper-pm .s-activity {
       background: var(--act-bg);
       border-color: var(--act-border);
+      font-family: var(--font-heading);
       font-weight: 700;
+      font-size: 0.84rem;
+      display: flex;
+      align-items: center;
     }
 
     .cropper-pm .s-step {
       background: var(--step-bg);
       border-color: var(--step-border);
+      font-size: 0.78rem;
+      display: flex;
+      align-items: center;
     }
 
     .cropper-pm .s-detail {
       background: var(--detail-bg);
       border-color: var(--detail-border);
       font-weight: 500;
-      margin-bottom: 8px;
     }
 
-    .cropper-pm .col-stack {
+    .cropper-pm .cut-line-divider {
       display: flex;
-      flex-direction: column;
-    }
-
-    .cropper-pm .release-divider {
-      grid-column: 1 / -1;
-      border-top: 2.5px solid var(--text);
-      margin: 12px 0 4px;
-      padding-top: 7px;
-      display: flex;
-      justify-content: space-between;
       align-items: center;
-      font-size: 0.81rem;
+      gap: 12px;
+      margin: 6px 0 2px;
+      color: var(--text);
+      font-family: var(--font-heading);
       font-weight: 700;
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
     }
 
-    .cropper-pm .release-divider.r2-div {
-      border-top-color: var(--r2-border);
+    .cropper-pm .cut-line-divider::before,
+    .cropper-pm .cut-line-divider::after {
+      content: '';
+      flex: 1;
+      height: 2px;
+      background: repeating-linear-gradient(
+        90deg,
+        var(--accent) 0,
+        var(--accent) 8px,
+        transparent 8px,
+        transparent 14px
+      );
+    }
+
+    .cropper-pm .cut-line-divider.is-r3 {
       color: var(--r2-text);
     }
 
-    .cropper-pm .lane-wrap {
-      grid-column: 1 / -1;
-      border-radius: 8px;
-      padding: 12px;
-    }
-
-    .cropper-pm .lane-r2 {
-      background: #f5f7ff;
-      border: 1px dashed var(--r2-border);
-    }
-
-    .cropper-pm .lane-r3 {
-      background: #faf5ff;
-      border: 1px dashed var(--r3-border);
-    }
-
-    .cropper-pm .lane-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 8px;
-      font-size: 0.78rem;
-      font-weight: 700;
-    }
-
-    .cropper-pm .lane-grid {
-      display: grid;
-      grid-template-columns: repeat(6, minmax(150px, 1fr));
-      gap: 10px;
-      margin-top: 10px;
+    .cropper-pm .cut-line-divider.is-r3::before,
+    .cropper-pm .cut-line-divider.is-r3::after {
+      background: repeating-linear-gradient(
+        90deg,
+        var(--r2-border) 0,
+        var(--r2-border) 8px,
+        transparent 8px,
+        transparent 14px
+      );
     }
 
     .cropper-pm .s-r2 {
-      background: #ffffff;
-      border: 1px solid #a5b4fc;
+      background: var(--r2-bg);
+      border: 1.5px solid #a5b4fc;
       color: var(--text);
-      border-radius: 7px;
-      padding: 8px 9px;
+      border-radius: 10px;
+      padding: 9px 10px;
       font-size: 0.77rem;
       font-weight: 500;
-      margin-bottom: 7px;
+      line-height: 1.4;
     }
 
     .cropper-pm .s-r3 {
-      background: #ffffff;
-      border: 1px solid #d8b4fe;
+      background: var(--r3-bg);
+      border: 1.5px dashed var(--r3-border);
       color: var(--muted);
-      border-radius: 7px;
-      padding: 8px 9px;
+      border-radius: 10px;
+      padding: 9px 10px;
       font-size: 0.77rem;
       font-weight: 500;
-      margin-bottom: 7px;
+      line-height: 1.4;
     }
 
     .cropper-pm .card-tag {
@@ -321,23 +411,14 @@
       font-weight: 700;
       text-transform: uppercase;
       letter-spacing: 0.03em;
-      padding: 1px 5px;
+      padding: 1px 6px;
       border-radius: 4px;
       margin-bottom: 4px;
     }
 
-    .cropper-pm .tag-candidate { background: var(--r2-bg); color: var(--r2-text); }
-    .cropper-pm .tag-ux { background: #e0f2fe; color: #0369a1; }
-    .cropper-pm .tag-explore { background: var(--r3-bg); color: var(--r3-text); }
-
-    .cropper-pm .empty-slot {
-      border: 1px dashed #e2e8f0;
-      border-radius: 7px;
-      padding: 8px;
-      font-size: 0.74rem;
-      color: #94a3b8;
-      text-align: center;
-    }
+    .cropper-pm .tag-candidate { background: #ffffff; color: var(--r2-text); border: 1px solid #c7d2fe; }
+    .cropper-pm .tag-ux { background: #ffffff; color: #0369a1; border: 1px solid #bae6fd; }
+    .cropper-pm .tag-explore { background: #ffffff; color: var(--r3-text); border: 1px solid #e9d5ff; }
 
     .cropper-pm .bug-card {
       background: var(--surface);
@@ -483,90 +564,82 @@
       </div>
 
       <div class="story-board-wrap">
-        <div class="story-legend">
-          <span class="legend-item"><span class="swatch" style="background:var(--act-bg)"></span> 1. Activities</span>
-          <span class="legend-item"><span class="swatch" style="background:var(--step-bg)"></span> 2. Steps</span>
-          <span class="legend-item"><span class="swatch" style="background:var(--detail-bg)"></span> 3. Release 1 (Shipped MVP)</span>
-          <span class="legend-item"><span class="swatch" style="background:var(--r2-bg); border-color:var(--r2-border)"></span> Release 2 / 2.1 (Shipped)</span>
-          <span class="legend-item"><span class="swatch" style="background:var(--r3-bg); border-color:var(--r3-border)"></span> Release 3 (Exploratory)</span>
+        <div class="story-map-topbar">
+          <p class="story-map-hint">
+            User journey mapped from left to right across <strong>Release 1</strong>, <strong>Release 2 / 2.1</strong>, and exploratory <strong>Release 3</strong> concepts.
+          </p>
+          <div class="story-legend" aria-label="Story map legend">
+            <span class="legend-item"><span class="swatch" style="background:var(--act-bg); border-color:var(--act-border)"></span>Activity</span>
+            <span class="legend-item"><span class="swatch" style="background:var(--step-bg); border-color:var(--step-border)"></span>Task</span>
+            <span class="legend-item"><span class="swatch" style="background:var(--detail-bg); border-color:var(--detail-border)"></span>Release 1</span>
+            <span class="legend-item"><span class="swatch" style="background:var(--r2-bg); border-color:var(--r2-border)"></span>Release 2 / 2.1</span>
+            <span class="legend-item"><span class="swatch" style="background:var(--r3-bg); border-color:var(--r3-border); border-style:dashed"></span>Release 3</span>
+          </div>
         </div>
 
-        <div class="story-grid">
-          <!-- Tier 1: Activities -->
-          <div class="tier-label">1. Activities (High-Level User Goals)</div>
-          <div class="s-card s-activity" style="grid-column: span 2;">Bring in an image</div>
-          <div class="s-card s-activity" style="grid-column: span 2;">Reframe to target aspect ratio</div>
-          <div class="s-card s-activity" style="grid-column: span 2;">Export final image</div>
-
-          <!-- Tier 2: Steps -->
-          <div class="tier-label">2. Steps (Sequential Subtasks)</div>
-          <div class="s-card s-step">1.1 Provide source image</div>
-          <div class="s-card s-step">1.2 Inspect native specs</div>
-          <div class="s-card s-step">2.1 Choose target ratio</div>
-          <div class="s-card s-step">2.2 Adjust crop area</div>
-          <div class="s-card s-step">3.1 Preview output</div>
-          <div class="s-card s-step">3.2 Download file</div>
-
-          <!-- Tier 3: Release 1 Details -->
-          <div class="tier-label">3. Details — Release 1 (Shipped MVP)</div>
-
-          <div class="col-stack">
-            <div class="s-card s-detail">Upload local JPG / PNG / WebP</div>
-            <div class="s-card s-detail">Load sample preset (3 options)</div>
-          </div>
-
-          <div class="col-stack">
-            <div class="s-card s-detail">Display native width &amp; height</div>
-            <div class="s-card s-detail">Display native aspect ratio</div>
-          </div>
-
-          <div class="col-stack">
-            <div class="s-card s-detail">Select ratio preset (1:1, 4:5, 16:9, 9:16)</div>
-            <div class="s-card s-detail">Enter custom W:H ratio</div>
-          </div>
-
-          <div class="col-stack">
-            <div class="s-card s-detail">Drag crop box on canvas</div>
-            <div class="s-card s-detail">Center crop box button</div>
-          </div>
-
-          <div class="col-stack">
-            <div class="s-card s-detail">Live cropped preview canvas</div>
-            <div class="s-card s-detail">Show output pixel dimensions</div>
-          </div>
-
-          <div class="col-stack">
-            <div class="s-card s-detail">Choose PNG or JPG format</div>
-            <div class="s-card s-detail">Download cropped image</div>
-          </div>
-
-          <!-- Release 1 Cutoff -->
-          <div class="release-divider">
-            <span>▲ RELEASE 1 (MVP) CUTOFF LINE — Shipped &amp; Frozen</span>
-            <span style="color:var(--muted); font-weight:600;">Release 2 &amp; 2.1 below are also shipped</span>
-          </div>
-
-          <!-- Release 2 & 2.1 Swimlane (Shipped) -->
-          <div class="lane-wrap lane-r2">
-            <div class="lane-header" style="color:var(--r2-text);">
-              <span>Release 2 &amp; 2.1 — Smart Framing, Blur-Pad &amp; Quality Controls</span>
-              <span class="status-tag status-shipped">Shipped (v2.1)</span>
+        <div class="story-map-scroll">
+          <div class="story-map-matrix">
+            <div class="sm-row is-stretch">
+              <div class="sm-row-label is-activity">Activity<span>User goal</span></div>
+              <div class="s-card s-activity" style="grid-column: span 2;">Bring in an image</div>
+              <div class="s-card s-activity" style="grid-column: span 2;">Reframe to target aspect ratio</div>
+              <div class="s-card s-activity" style="grid-column: span 2;">Export final image</div>
             </div>
-            <div class="lane-grid">
+
+            <div class="sm-row is-stretch">
+              <div class="sm-row-label is-task">Task<span>Key step</span></div>
+              <div class="s-card s-step">1.1 Provide source image</div>
+              <div class="s-card s-step">1.2 Inspect native specs</div>
+              <div class="s-card s-step">2.1 Choose target ratio</div>
+              <div class="s-card s-step">2.2 Adjust crop area</div>
+              <div class="s-card s-step">3.1 Preview output</div>
+              <div class="s-card s-step">3.2 Download file</div>
+            </div>
+
+            <div class="sm-row">
+              <div class="sm-row-label is-stories">Stories<span>Release 1</span></div>
+              <div class="col-stack">
+                <div class="s-card s-detail">Upload local JPG / PNG / WebP</div>
+                <div class="s-card s-detail">Load sample preset (3 options)</div>
+              </div>
+              <div class="col-stack">
+                <div class="s-card s-detail">Display native width &amp; height</div>
+                <div class="s-card s-detail">Display native aspect ratio</div>
+              </div>
+              <div class="col-stack">
+                <div class="s-card s-detail">Select ratio preset (1:1, 4:5, 16:9, 9:16)</div>
+                <div class="s-card s-detail">Enter custom W:H ratio</div>
+              </div>
+              <div class="col-stack">
+                <div class="s-card s-detail">Drag crop box on canvas</div>
+                <div class="s-card s-detail">Center crop box button</div>
+              </div>
+              <div class="col-stack">
+                <div class="s-card s-detail">Live cropped preview canvas</div>
+                <div class="s-card s-detail">Show output pixel dimensions</div>
+              </div>
+              <div class="col-stack">
+                <div class="s-card s-detail">Choose PNG or JPG format</div>
+                <div class="s-card s-detail">Download cropped image</div>
+              </div>
+            </div>
+
+            <div class="cut-line-divider" role="separator">Release 1 MVP Cut Line</div>
+
+            <div class="sm-row">
+              <div class="sm-row-label is-stories-r2">Stories<span>Release 2 &amp; 2.1</span></div>
               <div class="col-stack">
                 <div class="s-r2">
                   <span class="card-tag tag-ux">Shipped R2</span><br />
                   Auto-detect primary focal point (Face API + Saliency)
                 </div>
               </div>
-
               <div class="col-stack">
                 <div class="s-r2">
                   <span class="card-tag tag-ux">Shipped R2</span><br />
                   Display focal-point coordinates &amp; detection method
                 </div>
               </div>
-
               <div class="col-stack">
                 <div class="s-r2">
                   <span class="card-tag tag-ux">Shipped R2</span><br />
@@ -577,7 +650,6 @@
                   Auto-center crop box on detected focal point
                 </div>
               </div>
-
               <div class="col-stack">
                 <div class="s-r2">
                   <span class="card-tag tag-ux">Shipped R2</span><br />
@@ -588,14 +660,12 @@
                   Resize &amp; crop inside Blur-Pad Fit (BUG-001 fix)
                 </div>
               </div>
-
               <div class="col-stack">
                 <div class="s-r2">
                   <span class="card-tag tag-ux">Shipped R2</span><br />
                   Live Blur-Pad preview &amp; estimated file size
                 </div>
               </div>
-
               <div class="col-stack">
                 <div class="s-r2">
                   <span class="card-tag tag-ux">Shipped R2</span><br />
@@ -603,35 +673,23 @@
                 </div>
               </div>
             </div>
-          </div>
 
-          <!-- Release 2.1 Cutoff -->
-          <div class="release-divider r2-div">
-            <span>▲ RELEASE 2.1 CUTOFF LINE — Shipped</span>
-            <span style="color:var(--muted); font-weight:600;">Items below are future / exploratory concepts</span>
-          </div>
+            <div class="cut-line-divider is-r3" role="separator">Release 2.1 Cut Line</div>
 
-          <!-- Release 3 Swimlane -->
-          <div class="lane-wrap lane-r3">
-            <div class="lane-header" style="color:var(--r3-text);">
-              <span>Release 3 — Multi-Subject Guard &amp; AI Outpainting (Exploratory)</span>
-              <span>Future Concept</span>
-            </div>
-            <div class="lane-grid">
+            <div class="sm-row">
+              <div class="sm-row-label is-planned">Planned<span>Release 3</span></div>
               <div class="col-stack">
                 <div class="s-r3">
                   <span class="card-tag tag-explore">Exploratory</span><br />
                   Aspect-gap mask preview (highlights empty canvas area)
                 </div>
               </div>
-
               <div class="col-stack">
                 <div class="s-r3">
                   <span class="card-tag tag-explore">Deferred from R2</span><br />
                   Multi-subject collision guard (warns if 2+ faces exceed width)
                 </div>
               </div>
-
               <div class="col-stack">
                 <div class="s-r3">
                   <span class="card-tag tag-explore">Deferred from R2</span><br />
@@ -642,7 +700,6 @@
                   AI Background Extend mode
                 </div>
               </div>
-
               <div class="col-stack">
                 <div class="s-r3">
                   <span class="card-tag tag-explore">Exploratory</span><br />
@@ -657,11 +714,7 @@
                   1-click fallback to Blur-Pad
                 </div>
               </div>
-
-              <div class="col-stack">
-                <div class="empty-slot">No new step items</div>
-              </div>
-
+              <div class="sm-cell-empty" aria-hidden="true"></div>
               <div class="col-stack">
                 <div class="s-r3">
                   <span class="card-tag tag-explore">Exploratory</span><br />
