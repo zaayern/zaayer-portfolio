@@ -1,6 +1,14 @@
 import { parseExifFromBuffer, analyzeFilename } from './exif/parser.js';
 import { decodeUprightCanvas, RedactionEditor } from './canvas/editor.js';
 import { getExportFormat, sanitizeBaseFilename, formatBytes, scrubAndExport } from './export/scrub.js';
+import {
+  initAnalytics,
+  trackPhotoUploaded,
+  trackMetadataViewed,
+  trackPhotoDownloaded,
+} from './analytics/posthog.js';
+
+initAnalytics();
 
 const SUPPORTED_TYPES = new Set(['image/jpeg', 'image/png', 'image/webp']);
 const SUPPORTED_EXT_RE = /\.(jpe?g|png|webp)$/i;
@@ -209,6 +217,7 @@ function renderMetadataXRay(file, exif) {
       const key = btn.dataset.metaKey;
       const keep = btn.dataset.metaAction === 'keep';
       keepMetadata[key] = keep;
+      trackMetadataViewed(Boolean(currentExif?.gps));
       renderMetadataXRay(currentFile, currentExif);
     });
   });
@@ -277,6 +286,10 @@ async function handleFile(file) {
     renderMetadataXRay(file, exif);
 
     const { ext } = getExportFormat(file);
+    const extMatch = (file.name || '').toLowerCase().match(/\.(jpe?g|png|webp)$/);
+    const fileType = extMatch ? extMatch[1] : ext.replace(/^\./, '');
+    trackPhotoUploaded(fileType);
+
     imageFormatEl.textContent = ext.replace('.', '').toUpperCase();
     exportStatusEl.textContent = 'Status: Ready to Scrub';
     exportStatusEl.className = 'mono-pill status-pill-pending';
@@ -394,6 +407,13 @@ safeFilenameInput.addEventListener('blur', () => {
   }
 });
 
+// Raw EXIF Drawer Inspection Tracking
+rawExifDrawer.addEventListener('toggle', () => {
+  if (rawExifDrawer.open && currentExif) {
+    trackMetadataViewed(Boolean(currentExif.gps));
+  }
+});
+
 // Scrub & Export (PP-6)
 exportBtn.addEventListener('click', async () => {
   if (!currentFile || !currentSourceCanvas) return;
@@ -407,7 +427,7 @@ exportBtn.addEventListener('click', async () => {
     const sanitizedBase = sanitizeBaseFilename(safeFilenameInput.value);
     safeFilenameInput.value = sanitizedBase;
 
-    const { cleanFilename, blobSize } = await scrubAndExport({
+    const { cleanFilename, blobSize, tagsRemovedCount } = await scrubAndExport({
       sourceCanvas: currentSourceCanvas,
       boxes,
       originalFile: currentFile,
@@ -416,6 +436,8 @@ exportBtn.addEventListener('click', async () => {
       exif: currentExif,
       keepMetadata,
     });
+
+    trackPhotoDownloaded(tagsRemovedCount);
 
     const statusFor = (present, kept) => {
       if (!present) return 'None Present';

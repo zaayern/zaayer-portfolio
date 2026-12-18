@@ -1,3 +1,4 @@
+import { parseExifFromBuffer } from '../exif/parser.js';
 import { buildSelectiveExifApp1, injectApp1IntoJpegBlob } from '../exif/writer.js';
 import { renderRedactedScene } from '../canvas/editor.js';
 
@@ -102,12 +103,19 @@ export async function scrubAndExport({
     );
   });
 
+  const originalTagCount = exif?.rawTags?.length || 0;
+  let keptTagCount = 0;
+
   if (mime === 'image/jpeg' && exif) {
     const app1 = buildSelectiveExifApp1(exif, keepMetadata);
     if (app1) {
       blob = await injectApp1IntoJpegBlob(blob, app1);
+      const exportedExif = parseExifFromBuffer(await blob.arrayBuffer());
+      keptTagCount = exportedExif.rawTags.length;
     }
   }
+
+  const tagsRemovedCount = Math.max(0, originalTagCount - keptTagCount);
 
   const url = URL.createObjectURL(blob);
   const link = document.createElement('a');
@@ -122,5 +130,6 @@ export async function scrubAndExport({
     cleanFilename,
     blobSize: blob.size,
     mime,
+    tagsRemovedCount,
   };
 }

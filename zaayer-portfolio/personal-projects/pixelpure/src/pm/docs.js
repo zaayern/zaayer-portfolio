@@ -4,6 +4,8 @@
  * Requirements (Summary + UC 1..UC 6), and FAQs using exact specification copy.
  */
 
+import { trackPmSpecTabClicked } from '../analytics/posthog.js';
+
 const USE_CASES = [
   {
     id: 'uc1',
@@ -429,7 +431,12 @@ function renderRequirements(activeUcId, onSelectUc) {
   `;
 
   wrap.querySelectorAll('[data-uc]').forEach((el) => {
-    el.addEventListener('click', () => onSelectUc(el.dataset.uc));
+    el.addEventListener('click', () => {
+      const sourceSection = el.classList.contains('uc-tab')
+        ? 'requirements_tabs'
+        : 'requirements_summary';
+      onSelectUc(el.dataset.uc, sourceSection);
+    });
   });
 
   return wrap;
@@ -471,14 +478,21 @@ export class ProductManagementView {
 
     this.subtabButtons.forEach((btn) => {
       btn.addEventListener('click', () => {
-        this.setSubtab(btn.dataset.pmTab);
+        this.setSubtab(btn.dataset.pmTab, 'pm_subtabs');
       });
     });
 
     this.render();
   }
 
-  setSubtab(tab) {
+  trackOpen(sourceSection = 'header_nav') {
+    trackPmSpecTabClicked(sourceSection);
+  }
+
+  setSubtab(tab, sourceSection = null) {
+    if (sourceSection) {
+      trackPmSpecTabClicked(sourceSection);
+    }
     this.activeSubtab = tab;
     this.subtabButtons.forEach((btn) => {
       const isMatch = btn.dataset.pmTab === tab;
@@ -488,9 +502,9 @@ export class ProductManagementView {
     this.render();
   }
 
-  navigateToUseCase(ucId) {
+  navigateToUseCase(ucId, sourceSection = 'story_map') {
     this.activeUcId = ucId;
-    this.setSubtab('requirements');
+    this.setSubtab('requirements', sourceSection);
   }
 
   render() {
@@ -498,10 +512,11 @@ export class ProductManagementView {
     let node;
     switch (this.activeSubtab) {
       case 'story-map':
-        node = renderStoryMap((ucId) => this.navigateToUseCase(ucId));
+        node = renderStoryMap((ucId) => this.navigateToUseCase(ucId, 'story_map'));
         break;
       case 'requirements':
-        node = renderRequirements(this.activeUcId, (ucId) => {
+        node = renderRequirements(this.activeUcId, (ucId, sourceSection) => {
+          trackPmSpecTabClicked(sourceSection || 'requirements_tabs');
           this.activeUcId = ucId;
           this.render();
         });
