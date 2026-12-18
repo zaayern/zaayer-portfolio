@@ -146,6 +146,76 @@ const USE_CASES = [
       'Privacy Receipt displays accurate Before vs. After status and file size comparison.',
     ],
   },
+  {
+    id: 'uc7',
+    ucLabel: 'UC 7',
+    ticket: 'PP-7',
+    release: 'Release 1.1',
+    releaseStatus: 'Release 1.1',
+    shortDesc: 'Privacy-First Analytics Instrumentation (Cookie-Free PostHog)',
+    title: 'Privacy-First Analytics Instrumentation',
+    goal: 'Measure product adoption without compromising local-only privacy',
+    actor: 'Product Manager',
+    userStory:
+      'As a Product Manager, I want cookie-free, zero-PII product analytics integrated into PixelPure so that I can measure adoption without compromising our local-only privacy promise.',
+    pre: 'PixelPure is deployed with the PostHog analytics wrapper configured in memory-only persistence mode.',
+    post: 'Anonymous, cookie-free analytics initialize silently without storing cookies, localStorage identifiers, or user PII, and fail gracefully when blocked.',
+    scenario: [
+      'App initializes PostHog using memory persistence (zero cookies or persistent browser storage).',
+      'Session replay and autocapture are disabled by default.',
+      'No filenames, image data, or raw EXIF/GPS metadata are attached to outgoing events.',
+    ],
+    acceptance: [
+      'Cookie-free PostHog setup (memory persistence), session replay & autocapture disabled, zero PII (no filenames, images, or raw EXIF/GPS data sent).',
+    ],
+  },
+  {
+    id: 'uc8',
+    ucLabel: 'UC 8',
+    ticket: 'PP-8',
+    release: 'Release 1.1',
+    releaseStatus: 'Release 1.1',
+    shortDesc: 'Core Activation Funnel & Event Taxonomy (object_action)',
+    title: 'Core Activation Funnel & Event Taxonomy',
+    goal: 'Measure end-to-end activation, time-to-convert, and drop-off by file format',
+    actor: 'Product Manager',
+    userStory:
+      'As a Product Manager, I want intentional object_action events tracked across the core user journey so that I can measure end-to-end activation, time-to-convert, and drop-off by file format.',
+    pre: 'Privacy-first PostHog analytics (PP-7) are active in production.',
+    post: 'Key activation events fire with minimal non-PII properties and populate a saved PostHog conversion funnel.',
+    scenario: [
+      'User lands on PixelPure (Pageview) and uploads or loads a sample photo (photo_uploaded with file_type).',
+      'Metadata X-Ray renders (metadata_viewed with has_gps_data).',
+      'User downloads the clean image (photo_downloaded with tags_removed_count) or navigates PM docs (pm_spec_tab_clicked).',
+      'Product Manager reviews conversion rate and median time-to-convert in a saved PostHog funnel.',
+    ],
+    acceptance: [
+      'Track Pageview → photo_uploaded (file_type) → metadata_viewed (has_gps_data) → photo_downloaded (tags_removed_count), plus pm_spec_tab_clicked; visualize conversion rate and median time-to-convert in a saved PostHog funnel.',
+    ],
+  },
+  {
+    id: 'uc9',
+    ucLabel: 'UC 9',
+    ticket: 'PP-9',
+    release: 'Release 1.1',
+    releaseStatus: 'Release 1.1',
+    shortDesc: 'Decoupled Releases via Remote Feature Flags (show-privacy-banner)',
+    title: 'Decoupled Releases via Remote Feature Flags',
+    goal: 'Enable phased rollouts and instant UI kill-switch toggles without redeploying code',
+    actor: 'Product Manager',
+    userStory:
+      'As a Product Manager, I want to gate UI elements behind remote feature flags so that I can run phased rollouts and instantly toggle features off without a code redeployment.',
+    pre: 'PostHog feature flag "show-privacy-banner" is configured in the PostHog dashboard and subscribed to by the app.',
+    post: 'Top privacy announcement banner renders cleanly when enabled and hides with zero layout shift when disabled or blocked.',
+    scenario: [
+      'App subscribes to the remote PostHog flag "show-privacy-banner" via onFeatureFlags().',
+      'Banner remains hidden until the flag evaluates to true, preventing layout shift when off.',
+      'Product Manager toggles the flag off in PostHog to verify instant kill-switch behavior in production without redeploying.',
+    ],
+    acceptance: [
+      'Gate the top privacy announcement banner behind the PostHog flag "show-privacy-banner", render cleanly with zero layout shift when off, and verify instant kill-switch toggling in production without redeploying.',
+    ],
+  },
 ];
 
 function escapeHtml(str) {
@@ -194,7 +264,7 @@ function renderOverview(onSwitchToApp) {
         <li>Batch multi-photo processing and ZIP downloads (deferred to Release 2).</li>
         <li>Native <code>.heic</code> / <code>.heif</code> decoding (deferred to Release 2).</li>
         <li>Aspect-ratio cropping, resizing presets, and automated AI face/license-plate detection (deferred to Release 2).</li>
-        <li>User accounts, cloud storage, or third-party analytics tracking pixels.</li>
+        <li>User accounts or cloud storage.</li>
       </ol>
     </section>
 
@@ -242,7 +312,7 @@ function renderOverview(onSwitchToApp) {
       <h2>Outstanding Questions / Decisions</h2>
       <ol>
         <li><em>Default Export Format:</em> Export JPEGs as <code>image/jpeg</code> (0.92 quality) and PNGs as <code>image/png</code> to avoid unnecessary file size bloat. <strong>(Decided)</strong></li>
-        <li><em>Zero-Network Purity:</em> Bundle any EXIF parsing script locally rather than loading from a third-party CDN so DevTools stays completely quiet during use. <strong>(Decided)</strong></li>
+        <li><em>Zero Photo/EXIF Network Traffic:</em> Bundle any EXIF parsing script locally rather than loading from a third-party CDN so zero photo bytes or EXIF metadata ever leave the device. <strong>(Decided)</strong></li>
       </ol>
     </section>
 
@@ -262,63 +332,114 @@ function renderStoryMap(onSelectUc) {
   const wrap = document.createElement('div');
   wrap.className = 'pm-doc-card';
   wrap.innerHTML = `
-    <p style="font-size:13px;color:var(--text-muted);margin-bottom:14px;">
-      Click any Release 1 card (<code>PP-1</code> through <code>PP-6</code>) to jump directly to its matching Use Case specification in <strong>Requirements</strong>.
-    </p>
+    <div class="story-map-topbar">
+      <p class="story-map-hint">
+        Click any shipped card (<code>PP-1</code> through <code>PP-9</code>) to jump directly to its matching Use Case in <strong>Requirements</strong>.
+      </p>
+      <div class="story-map-legend" aria-label="Story map legend">
+        <span class="legend-item"><span class="legend-swatch is-activity"></span>Activity</span>
+        <span class="legend-item"><span class="legend-swatch is-task"></span>Task</span>
+        <span class="legend-item"><span class="legend-swatch is-story"></span>Release 1</span>
+        <span class="legend-item"><span class="legend-swatch is-story-v11"></span>Release 1.1</span>
+        <span class="legend-item"><span class="legend-swatch is-planned"></span>Planned</span>
+      </div>
+    </div>
+
     <div class="story-map-wrap">
-      <div class="story-map-grid">
-        <div class="sm-col-header">1. Load Photo</div>
-        <div class="sm-col-header">2. Inspect Hidden Data</div>
-        <div class="sm-col-header">3. Redact &amp; Prep</div>
-        <div class="sm-col-header">4. Scrub &amp; Export</div>
-
-        <div class="sm-step">Select a local photo or try a sample</div>
-        <div class="sm-step">Understand what apps can harvest</div>
-        <div class="sm-step">Hide visual details &amp; scrub filename</div>
-        <div class="sm-step">Strip metadata locally &amp; verify</div>
-
-        <div class="sm-cards">
-          <button class="sm-card" type="button" data-uc="uc1">
-            <span class="sm-card-id">PP-1 (UC 1)</span>
-            <div>Upload local JPEG, PNG, or WebP</div>
-          </button>
-          <button class="sm-card" type="button" data-uc="uc2">
-            <span class="sm-card-id">PP-2 (UC 2)</span>
-            <div>Load 1-click sample photo with realistic EXIF</div>
-          </button>
+      <div class="story-map-matrix">
+        <div class="sm-row is-stretch">
+          <div class="sm-row-label is-activity">Activity<span>User goal</span></div>
+          <div class="sm-col-header">1. Load Photo</div>
+          <div class="sm-col-header">2. Inspect Hidden Data</div>
+          <div class="sm-col-header">3. Redact &amp; Prep</div>
+          <div class="sm-col-header">4. Scrub &amp; Export</div>
+          <div class="sm-col-header">5. Analytics &amp; Controls<span class="sm-col-tag">Internal</span></div>
         </div>
 
-        <div class="sm-cards">
-          <button class="sm-card" type="button" data-uc="uc3">
-            <span class="sm-card-id">PP-3 (UC 3)</span>
-            <div>View Metadata X-Ray &amp; toggle Remove/Keep per EXIF category</div>
-          </button>
+        <div class="sm-row is-stretch">
+          <div class="sm-row-label is-task">Task<span>Key step</span></div>
+          <div class="sm-step">Select a local photo or try a sample</div>
+          <div class="sm-step">Understand what apps can harvest</div>
+          <div class="sm-step">Hide visual details &amp; scrub filename</div>
+          <div class="sm-step">Strip metadata locally &amp; verify</div>
+          <div class="sm-step">Measure adoption &amp; manage releases</div>
         </div>
 
-        <div class="sm-cards">
-          <button class="sm-card" type="button" data-uc="uc4">
-            <span class="sm-card-id">PP-4 (UC 4)</span>
-            <div>Draw blur/pixelate boxes with Undo &amp; Clear</div>
-          </button>
-          <button class="sm-card" type="button" data-uc="uc5">
-            <span class="sm-card-id">PP-5 (UC 5)</span>
-            <div>Auto-anonymize filename or toggle Keep Original</div>
-          </button>
+        <div class="sm-row">
+          <div class="sm-row-label is-stories">Stories<span>Release 1</span></div>
+          <div class="sm-cards">
+            <button class="sm-card" type="button" data-uc="uc1">
+              <span class="sm-card-id">PP-1 (UC 1)</span>
+              <div>Upload local JPEG, PNG, or WebP</div>
+            </button>
+            <button class="sm-card" type="button" data-uc="uc2">
+              <span class="sm-card-id">PP-2 (UC 2)</span>
+              <div>Load 1-click sample photo with realistic EXIF</div>
+            </button>
+          </div>
+
+          <div class="sm-cards">
+            <button class="sm-card" type="button" data-uc="uc3">
+              <span class="sm-card-id">PP-3 (UC 3)</span>
+              <div>View Metadata X-Ray &amp; toggle Remove/Keep per EXIF category</div>
+            </button>
+          </div>
+
+          <div class="sm-cards">
+            <button class="sm-card" type="button" data-uc="uc4">
+              <span class="sm-card-id">PP-4 (UC 4)</span>
+              <div>Draw blur/pixelate boxes with Undo &amp; Clear</div>
+            </button>
+            <button class="sm-card" type="button" data-uc="uc5">
+              <span class="sm-card-id">PP-5 (UC 5)</span>
+              <div>Auto-anonymize filename or toggle Keep Original</div>
+            </button>
+          </div>
+
+          <div class="sm-cards">
+            <button class="sm-card" type="button" data-uc="uc6">
+              <span class="sm-card-id">PP-6 (UC 6)</span>
+              <div>Local Canvas scrub, clean download &amp; Privacy Receipt</div>
+            </button>
+          </div>
+
+          <div class="sm-cell-empty" aria-hidden="true"></div>
         </div>
 
-        <div class="sm-cards">
-          <button class="sm-card" type="button" data-uc="uc6">
-            <span class="sm-card-id">PP-6 (UC 6)</span>
-            <div>Local Canvas scrub, clean download &amp; Privacy Receipt</div>
-          </button>
+        <div class="sm-cut-line" role="separator">Release 1 MVP Cut Line</div>
+
+        <div class="sm-row">
+          <div class="sm-row-label is-stories-v11">Stories<span>Release 1.1</span></div>
+          <div class="sm-cell-empty" aria-hidden="true"></div>
+          <div class="sm-cell-empty" aria-hidden="true"></div>
+          <div class="sm-cell-empty" aria-hidden="true"></div>
+          <div class="sm-cell-empty" aria-hidden="true"></div>
+          <div class="sm-cards">
+            <button class="sm-card is-v11" type="button" data-uc="uc7">
+              <span class="sm-card-id">PP-7 (UC 7)</span>
+              <div>Privacy-First Analytics Instrumentation (cookie-free PostHog, zero PII)</div>
+            </button>
+            <button class="sm-card is-v11" type="button" data-uc="uc8">
+              <span class="sm-card-id">PP-8 (UC 8)</span>
+              <div>Core Activation Funnel &amp; Event Taxonomy (<code>object_action</code>)</div>
+            </button>
+            <button class="sm-card is-v11" type="button" data-uc="uc9">
+              <span class="sm-card-id">PP-9 (UC 9)</span>
+              <div>Decoupled Releases via Remote Feature Flags (<code>show-privacy-banner</code>)</div>
+            </button>
+          </div>
         </div>
 
-        <div class="sm-cut-line">Release 1 MVP Cut Line</div>
+        <div class="sm-cut-line is-v11" role="separator">Release 1.1 Cut Line</div>
 
-        <div class="sm-card-r2"><strong>Release 2+:</strong> Batch upload &amp; HEIC native decoding</div>
-        <div class="sm-card-r2"><strong>Release 2+:</strong> Interactive map pin showing GPS exposure</div>
-        <div class="sm-card-r2"><strong>Release 2+:</strong> Aspect-ratio crop/resize &amp; auto face/plate blur</div>
-        <div class="sm-card-r2"><strong>Release 2+:</strong> Batch ZIP export &amp; downloadable audit log</div>
+        <div class="sm-row is-stretch">
+          <div class="sm-row-label is-planned">Planned<span>Release 2+</span></div>
+          <div class="sm-card-r2"><strong>Release 2+:</strong> Batch upload &amp; HEIC native decoding</div>
+          <div class="sm-card-r2"><strong>Release 2+:</strong> Interactive map pin showing GPS exposure</div>
+          <div class="sm-card-r2"><strong>Release 2+:</strong> Aspect-ratio crop/resize &amp; auto face/plate blur</div>
+          <div class="sm-card-r2"><strong>Release 2+:</strong> Batch ZIP export &amp; downloadable audit log</div>
+          <div class="sm-cell-empty" aria-hidden="true"></div>
+        </div>
       </div>
     </div>
   `;
@@ -349,18 +470,20 @@ function renderRequirements(activeUcId, onSelectUc) {
       <tr>
         <td><button class="pm-inline-link" type="button" data-uc="${uc.id}">${uc.ucLabel}</button></td>
         <td><code>${uc.ticket}</code></td>
+        <td><span class="release-pill is-shipped">${escapeHtml(uc.release || 'Release 1')}</span></td>
         <td>${escapeHtml(uc.shortDesc)}</td>
       </tr>`
     ).join('');
 
     bodyHtml = `
-      <h2 class="uc-block-title" style="margin-top:0;">Release 1 Use Case Summary</h2>
+      <h2 class="uc-block-title" style="margin-top:0;">Use Case Summary</h2>
       <div class="pm-table-wrap">
         <table class="pm-table">
           <thead>
             <tr>
               <th>Use Case #</th>
               <th>Ticket ID</th>
+              <th>Release</th>
               <th>Use Case Description</th>
             </tr>
           </thead>
@@ -377,7 +500,7 @@ function renderRequirements(activeUcId, onSelectUc) {
           <tbody>
             <tr>
               <th>Ticket ID</th>
-              <td><code>${uc.ticket}</code></td>
+              <td><code>${uc.ticket}</code> &nbsp; <span class="release-pill is-shipped">${escapeHtml(uc.releaseStatus || uc.release || 'Release 1')}</span></td>
             </tr>
             <tr>
               <th>User Story</th>
@@ -449,7 +572,7 @@ function renderFaqs() {
     <div class="faq-list">
       <details class="faq-item" open>
         <summary>1. How can I verify that my photo never leaves my device?</summary>
-        <p>Open your browser's Developer Tools (Network tab)—or even disconnect from Wi-Fi after the page loads—and run a photo through PixelPure. You will see 0 KB of outgoing network traffic during inspection, blurring, and export.</p>
+        <p>Open your browser's Developer Tools (Network tab)—or even disconnect from Wi-Fi after the page loads—and run a photo through PixelPure. You will see 0 KB of photo or EXIF data uploaded during inspection, blurring, and export; the only network requests (if not blocked by your browser) are lightweight, cookie-free anonymous product events and feature-flag checks.</p>
       </details>
       <details class="faq-item">
         <summary>2. Why not just take a screenshot of my photo instead?</summary>
