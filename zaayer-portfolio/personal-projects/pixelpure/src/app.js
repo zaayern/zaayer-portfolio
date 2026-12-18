@@ -3,12 +3,54 @@ import { decodeUprightCanvas, RedactionEditor } from './canvas/editor.js';
 import { getExportFormat, sanitizeBaseFilename, formatBytes, scrubAndExport } from './export/scrub.js';
 import {
   initAnalytics,
+  onFeatureFlag,
   trackPhotoUploaded,
   trackMetadataViewed,
   trackPhotoDownloaded,
 } from './analytics/posthog.js';
 
 initAnalytics();
+
+const PRIVACY_BANNER_ID = 'privacy-announcement-banner';
+const PRIVACY_BANNER_TEXT = '100% Local Processing • Your photos never leave your device.';
+
+function setPrivacyBannerVisible(visible) {
+  const existing = document.getElementById(PRIVACY_BANNER_ID);
+  if (!visible) {
+    if (existing) existing.remove();
+    return;
+  }
+  if (existing) return;
+
+  const banner = document.createElement('div');
+  banner.id = PRIVACY_BANNER_ID;
+  banner.className = 'privacy-banner';
+  banner.setAttribute('role', 'status');
+
+  const inner = document.createElement('div');
+  inner.className = 'privacy-banner-inner';
+
+  const dot = document.createElement('span');
+  dot.className = 'privacy-banner-dot';
+  dot.setAttribute('aria-hidden', 'true');
+
+  const text = document.createElement('span');
+  text.textContent = PRIVACY_BANNER_TEXT;
+
+  inner.append(dot, text);
+  banner.appendChild(inner);
+
+  const header = document.querySelector('.site-header');
+  if (header && header.parentNode) {
+    header.parentNode.insertBefore(banner, header);
+  } else {
+    document.body.prepend(banner);
+  }
+}
+
+onFeatureFlag('show-privacy-banner', (isEnabled) => {
+  setPrivacyBannerVisible(isEnabled);
+});
 
 const SUPPORTED_TYPES = new Set(['image/jpeg', 'image/png', 'image/webp']);
 const SUPPORTED_EXT_RE = /\.(jpe?g|png|webp)$/i;

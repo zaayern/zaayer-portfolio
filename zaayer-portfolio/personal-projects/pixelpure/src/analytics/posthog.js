@@ -17,6 +17,37 @@ const ALLOWED_FILE_TYPES = new Set(['jpg', 'jpeg', 'png', 'webp']);
 let initialized = false;
 let loadingStarted = false;
 const pendingEvents = [];
+const pendingFlagCallbacks = [];
+
+function bindFeatureFlagListener(flagKey, callback) {
+  if (!initialized || !window.posthog || typeof window.posthog.onFeatureFlags !== 'function') {
+    return;
+  }
+  try {
+    window.posthog.onFeatureFlags(() => {
+      try {
+        const isEnabled =
+          typeof window.posthog.isFeatureEnabled === 'function' &&
+          Boolean(window.posthog.isFeatureEnabled(flagKey));
+        callback(isEnabled);
+      } catch {
+        // Fail silently so feature flags never interrupt the local privacy workflow
+      }
+    });
+  } catch {
+    // Fail silently
+  }
+}
+
+function flushPendingFlagCallbacks() {
+  if (!initialized || !window.posthog || typeof window.posthog.onFeatureFlags !== 'function') {
+    return;
+  }
+  while (pendingFlagCallbacks.length > 0) {
+    const { flagKey, callback } = pendingFlagCallbacks.shift();
+    bindFeatureFlagListener(flagKey, callback);
+  }
+}
 
 function flushPendingEvents() {
   if (!initialized || !window.posthog || typeof window.posthog.capture !== 'function') {
@@ -45,6 +76,7 @@ function configurePostHog() {
     });
     initialized = true;
     flushPendingEvents();
+    flushPendingFlagCallbacks();
   } catch {
     // Fail silently if PostHog initialization is blocked
   }
@@ -74,8 +106,9 @@ export function initAnalytics() {
     configurePostHog();
   };
   script.onerror = () => {
-    // Analytics blocked or offline — discard queued events quietly
+    // Analytics blocked or offline — discard queued events and flag listeners quietly
     pendingEvents.length = 0;
+    pendingFlagCallbacks.length = 0;
   };
 
   document.head.appendChild(script);
@@ -98,6 +131,30 @@ function safeCapture(eventName, properties) {
   if (pendingEvents.length < 50) {
     pendingEvents.push({ eventName, properties });
   }
+}
+
+/**
+ * Subscribe to a PostHog boolean feature flag via posthog.onFeatureFlags().
+ * Callback is invoked only after feature flags finish loading.
+ * Fails silently if PostHog is blocked or offline.
+ * @param {string} flagKey
+ * @param {(isEnabled: boolean) => void} callback
+ */
+export function onFeatureFlag(flagKey, callback) {
+  if (typeof callback !== 'function') {
+    return;
+  }
+
+  if (initialized && window.posthog && typeof window.posthog.onFeatureFlags === 'function') {
+    bindFeatureFlagListener(flagKey, callback);
+    return;
+  }
+
+  if (!loadingStarted) {
+    initAnalytics();
+  }
+
+  pendingFlagCallbacks.push({ flagKey, callback });
 }
 
 /**
