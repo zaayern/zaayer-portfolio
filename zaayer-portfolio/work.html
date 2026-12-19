@@ -96,9 +96,9 @@
         </div>
       </div>
 
-      <div id="caseStudiesTrack" class="flex gap-6 overflow-x-auto pb-4 snap-x snap-proximity">
+      <div id="caseStudiesTrack" class="flex gap-6 overflow-x-auto pb-4 overscroll-x-contain">
         <!-- Case Study 1 Card: Bulk Customer Invoice Maintenance -->
-        <div class="bg-white p-6 rounded-3xl border border-stone-200 card-hover flex flex-col justify-between shrink-0 w-[85%] sm:w-[420px] lg:w-[440px] snap-start">
+        <div class="bg-white p-6 rounded-3xl border border-stone-200 card-hover flex flex-col justify-between shrink-0 w-[85%] sm:w-[420px] lg:w-[440px]">
           <div>
             <div class="flex items-center justify-between gap-2 mb-3">
               <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Workday_logo.svg" alt="Workday" class="h-5 w-auto object-contain company-logo" />
@@ -131,7 +131,7 @@
         </div>
 
         <!-- Case Study 2 Card: Customer Change History -->
-        <div class="bg-white p-6 rounded-3xl border border-stone-200 card-hover flex flex-col justify-between shrink-0 w-[85%] sm:w-[420px] lg:w-[440px] snap-start">
+        <div class="bg-white p-6 rounded-3xl border border-stone-200 card-hover flex flex-col justify-between shrink-0 w-[85%] sm:w-[420px] lg:w-[440px]">
           <div>
             <div class="flex items-center justify-between gap-2 mb-3">
               <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Workday_logo.svg" alt="Workday" class="h-5 w-auto object-contain company-logo" />
@@ -164,7 +164,7 @@
         </div>
 
         <!-- Case Study 3 Card: Unified Enterprise Merchant Onboarding -->
-        <div class="bg-white p-6 rounded-3xl border border-stone-200 card-hover flex flex-col justify-between shrink-0 w-[85%] sm:w-[420px] lg:w-[440px] snap-start">
+        <div class="bg-white p-6 rounded-3xl border border-stone-200 card-hover flex flex-col justify-between shrink-0 w-[85%] sm:w-[420px] lg:w-[440px]">
           <div>
             <div class="flex items-center justify-between gap-2 mb-3">
               <img src="https://commons.wikimedia.org/wiki/Special:FilePath/PayPal.svg" alt="PayPal" class="h-5 w-auto object-contain company-logo" />
@@ -197,7 +197,7 @@
         </div>
 
         <!-- Case Study 4 Card: EU MasterCard FX Rates -->
-        <div class="bg-white p-6 rounded-3xl border border-stone-200 card-hover flex flex-col justify-between shrink-0 w-[85%] sm:w-[420px] lg:w-[440px] snap-start">
+        <div class="bg-white p-6 rounded-3xl border border-stone-200 card-hover flex flex-col justify-between shrink-0 w-[85%] sm:w-[420px] lg:w-[440px]">
           <div>
             <div class="flex items-center justify-between gap-2 mb-3">
               <img src="https://commons.wikimedia.org/wiki/Special:FilePath/PayPal.svg" alt="PayPal" class="h-5 w-auto object-contain company-logo" />
@@ -230,7 +230,7 @@
         </div>
 
         <!-- Case Study 5 Card: Contactless NFC Retail Payments -->
-        <div class="bg-white p-6 rounded-3xl border border-stone-200 card-hover flex flex-col justify-between shrink-0 w-[85%] sm:w-[420px] lg:w-[440px] snap-start">
+        <div class="bg-white p-6 rounded-3xl border border-stone-200 card-hover flex flex-col justify-between shrink-0 w-[85%] sm:w-[420px] lg:w-[440px]">
           <div>
             <div class="flex items-center justify-between gap-2 mb-3">
               <div class="flex items-center gap-3">
@@ -317,45 +317,97 @@
           </ul>
 
           <div class="resume-full hidden mt-7 space-y-5">
-            <div class="bg-stone-50/80 p-5 sm:p-6 rounded-2xl border border-stone-200/80 space-y-2.5">
-              <h4 class="font-bold text-stone-900 text-base">1. Retail &amp; SMB Banking Journeys</h4>
-              <p class="text-base text-stone-600 leading-relaxed"><strong class="text-stone-900">Description:</strong> Owned end-to-end discovery, solutioning, and delivery execution across core retail and SME banking journeys—including SMB user, group, workflow, and transaction management, wire transfers, time zone configurations, and fraud management.</p>
-              <p class="text-base text-emerald-800 leading-relaxed"><strong>Impact:</strong> Established self-service banking capabilities and locked in clear technical scope for engineering delivery.</p>
-              <p class="pt-3 border-t border-stone-100 text-sm text-stone-500"><strong>Stakeholders:</strong> Core Banking Engineering · Platform Engineering · Solution Architects · UI/UX · QA · Client Financial Institutions</p>
+            <div class="bg-stone-50/80 p-5 sm:p-6 rounded-2xl border border-stone-200/80">
+              <div class="pb-3 mb-2 border-b border-stone-200/80">
+                <h4 class="font-editorial text-[17px] sm:text-lg text-stone-900 leading-snug">Retail &amp; SMB Banking Journeys</h4>
+              </div>
+              <div class="grid grid-cols-1 sm:grid-cols-[124px_1fr] gap-1 sm:gap-4 py-1.5 text-[15px] leading-relaxed">
+                <span class="text-[11.5px] font-bold uppercase tracking-wider text-stone-500 sm:pt-1">Scope</span>
+                <div class="text-stone-700">Owned end-to-end discovery, solutioning, and delivery execution across core retail and SME banking journeys—including SMB user, group, workflow, and transaction management, wire transfers, time zone configurations, and fraud management.</div>
+              </div>
+              <div class="grid grid-cols-1 sm:grid-cols-[124px_1fr] gap-1 sm:gap-4 py-1.5 text-[15px] leading-relaxed">
+                <span class="text-[11.5px] font-bold uppercase tracking-wider text-emerald-700 sm:pt-1">Impact</span>
+                <div class="text-emerald-900 font-medium">Established self-service banking capabilities and locked in clear technical scope for engineering delivery.</div>
+              </div>
+              <div class="grid grid-cols-1 sm:grid-cols-[124px_1fr] gap-1 sm:gap-4 py-1.5 text-[15px] leading-relaxed">
+                <span class="text-[11.5px] font-bold uppercase tracking-wider text-stone-400 sm:pt-1">Stakeholders</span>
+                <div class="text-stone-500 text-sm">Core Banking Engineering · Platform Engineering · Solution Architects · UI/UX · QA · Client Financial Institutions</div>
+              </div>
             </div>
 
-            <div class="bg-stone-50/80 p-5 sm:p-6 rounded-2xl border border-stone-200/80 space-y-2.5">
-              <h4 class="font-bold text-stone-900 text-base">2. Member Onboarding</h4>
-              <p class="text-base text-stone-600 leading-relaxed"><strong class="text-stone-900">Description:</strong> Conducted product discovery research across multiple financial institutions, designed iterative end-to-end digital onboarding flows and interactive prototypes, and aligned UI/UX, Engineering, and Product on requirements.</p>
-              <p class="text-base text-emerald-800 leading-relaxed"><strong>Impact:</strong> Standardized retail and member onboarding flows across financial institutions and accelerated design-to-engineering handoffs.</p>
-              <p class="pt-3 border-t border-stone-100 text-sm text-stone-500"><strong>Stakeholders:</strong> Core Banking Engineering · Engineering · UI/UX · Client Financial Institutions</p>
+            <div class="bg-stone-50/80 p-5 sm:p-6 rounded-2xl border border-stone-200/80">
+              <div class="pb-3 mb-2 border-b border-stone-200/80">
+                <h4 class="font-editorial text-[17px] sm:text-lg text-stone-900 leading-snug">Member Onboarding</h4>
+              </div>
+              <div class="grid grid-cols-1 sm:grid-cols-[124px_1fr] gap-1 sm:gap-4 py-1.5 text-[15px] leading-relaxed">
+                <span class="text-[11.5px] font-bold uppercase tracking-wider text-stone-500 sm:pt-1">Scope</span>
+                <div class="text-stone-700">Conducted product discovery research across multiple financial institutions, designed iterative end-to-end digital onboarding flows and interactive prototypes, and aligned UI/UX, Engineering, and Product on requirements.</div>
+              </div>
+              <div class="grid grid-cols-1 sm:grid-cols-[124px_1fr] gap-1 sm:gap-4 py-1.5 text-[15px] leading-relaxed">
+                <span class="text-[11.5px] font-bold uppercase tracking-wider text-emerald-700 sm:pt-1">Impact</span>
+                <div class="text-emerald-900 font-medium">Standardized retail and member onboarding flows across financial institutions and accelerated design-to-engineering handoffs.</div>
+              </div>
+              <div class="grid grid-cols-1 sm:grid-cols-[124px_1fr] gap-1 sm:gap-4 py-1.5 text-[15px] leading-relaxed">
+                <span class="text-[11.5px] font-bold uppercase tracking-wider text-stone-400 sm:pt-1">Stakeholders</span>
+                <div class="text-stone-500 text-sm">Core Banking Engineering · Engineering · UI/UX · Client Financial Institutions</div>
+              </div>
             </div>
 
-            <div class="bg-stone-50/80 p-5 sm:p-6 rounded-2xl border border-stone-200/80 space-y-2.5">
-              <h4 class="font-bold text-stone-900 text-base">3. Customer Support Portal (Purple Fabric AI)</h4>
-              <p class="text-base text-stone-600 leading-relaxed"><strong class="text-stone-900">Description:</strong> Led the development of the AI customer support agent, managing Knowledge Garden setup, AI configuration, requirements documentation, and end-to-end AI stress testing.</p>
-              <p class="text-base text-emerald-800 leading-relaxed"><strong>Impact:</strong> Built a structured, stress-tested AI customer support agent backed by governed product knowledge.</p>
-              <p class="pt-3 border-t border-stone-100 text-sm text-stone-500"><strong>Stakeholders:</strong> Purple Fabric AI SMEs · Engineering</p>
+            <div class="bg-stone-50/80 p-5 sm:p-6 rounded-2xl border border-stone-200/80">
+              <div class="pb-3 mb-2 border-b border-stone-200/80">
+                <h4 class="font-editorial text-[17px] sm:text-lg text-stone-900 leading-snug">Customer Support Portal (Purple Fabric AI)</h4>
+              </div>
+              <div class="grid grid-cols-1 sm:grid-cols-[124px_1fr] gap-1 sm:gap-4 py-1.5 text-[15px] leading-relaxed">
+                <span class="text-[11.5px] font-bold uppercase tracking-wider text-stone-500 sm:pt-1">Scope</span>
+                <div class="text-stone-700">Led the development of the AI customer support agent, managing Knowledge Garden setup, AI configuration, requirements documentation, and end-to-end AI stress testing.</div>
+              </div>
+              <div class="grid grid-cols-1 sm:grid-cols-[124px_1fr] gap-1 sm:gap-4 py-1.5 text-[15px] leading-relaxed">
+                <span class="text-[11.5px] font-bold uppercase tracking-wider text-emerald-700 sm:pt-1">Impact</span>
+                <div class="text-emerald-900 font-medium">Built a structured, stress-tested AI customer support agent backed by governed product knowledge.</div>
+              </div>
+              <div class="grid grid-cols-1 sm:grid-cols-[124px_1fr] gap-1 sm:gap-4 py-1.5 text-[15px] leading-relaxed">
+                <span class="text-[11.5px] font-bold uppercase tracking-wider text-stone-400 sm:pt-1">Stakeholders</span>
+                <div class="text-stone-500 text-sm">Purple Fabric AI SMEs · Engineering</div>
+              </div>
             </div>
 
-            <div class="bg-stone-50/80 p-5 sm:p-6 rounded-2xl border border-stone-200/80 space-y-2.5">
-              <h4 class="font-bold text-stone-900 text-base">4. Commercial Market Readiness &amp; Sales Enablement</h4>
-              <div class="text-base text-stone-600 leading-relaxed">
-                <p><strong class="text-stone-900">Description:</strong></p>
-                <ul class="mt-1 space-y-1 list-disc pl-5">
+            <div class="bg-stone-50/80 p-5 sm:p-6 rounded-2xl border border-stone-200/80">
+              <div class="pb-3 mb-2 border-b border-stone-200/80">
+                <h4 class="font-editorial text-[17px] sm:text-lg text-stone-900 leading-snug">Commercial Market Readiness &amp; Sales Enablement</h4>
+              </div>
+              <div class="grid grid-cols-1 sm:grid-cols-[124px_1fr] gap-1 sm:gap-4 py-1.5 text-[15px] leading-relaxed">
+                <span class="text-[11.5px] font-bold uppercase tracking-wider text-stone-500 sm:pt-1">Scope</span>
+                <div class="text-stone-700"><ul class="space-y-1.5 list-disc pl-5 marker:text-stone-400">
                   <li>Built a consolidated feature and roadmap inventory for DEP and partnered with the core product team to identify and triage 75+ platform bugs.</li>
                   <li>Created comprehensive product demo guides and collaborated with Enterprise Sales on client presentation decks and customized solution demos.</li>
-                </ul>
+                </ul></div>
               </div>
-              <p class="text-base text-emerald-800 leading-relaxed"><strong>Impact:</strong> Brought the commercial platform to sales readiness and strengthened enterprise sales cycles with customized demos and presales collateral.</p>
-              <p class="pt-3 border-t border-stone-100 text-sm text-stone-500"><strong>Stakeholders:</strong> Enterprise Sales · Presales · Product Leadership</p>
+              <div class="grid grid-cols-1 sm:grid-cols-[124px_1fr] gap-1 sm:gap-4 py-1.5 text-[15px] leading-relaxed">
+                <span class="text-[11.5px] font-bold uppercase tracking-wider text-emerald-700 sm:pt-1">Impact</span>
+                <div class="text-emerald-900 font-medium">Brought the commercial platform to sales readiness and strengthened enterprise sales cycles with customized demos and presales collateral.</div>
+              </div>
+              <div class="grid grid-cols-1 sm:grid-cols-[124px_1fr] gap-1 sm:gap-4 py-1.5 text-[15px] leading-relaxed">
+                <span class="text-[11.5px] font-bold uppercase tracking-wider text-stone-400 sm:pt-1">Stakeholders</span>
+                <div class="text-stone-500 text-sm">Enterprise Sales · Presales · Product Leadership</div>
+              </div>
             </div>
 
-            <div class="bg-stone-50/80 p-5 sm:p-6 rounded-2xl border border-stone-200/80 space-y-2.5">
-              <h4 class="font-bold text-stone-900 text-base">5. Team Efficiency &amp; Ways of Working</h4>
-              <p class="text-base text-stone-600 leading-relaxed"><strong class="text-stone-900">Description:</strong> Led team-wide adoption of Goodday for centralized initiative tracking, instituted structured weekly team touchpoints, and established standardized product documentation and walkthrough guidelines.</p>
-              <p class="text-base text-emerald-800 leading-relaxed"><strong>Impact:</strong> Improved cross-team execution visibility and standardized requirements, solutioning, and handoff artifacts.</p>
-              <p class="pt-3 border-t border-stone-100 text-sm text-stone-500"><strong>Stakeholders:</strong> Product</p>
+            <div class="bg-stone-50/80 p-5 sm:p-6 rounded-2xl border border-stone-200/80">
+              <div class="pb-3 mb-2 border-b border-stone-200/80">
+                <h4 class="font-editorial text-[17px] sm:text-lg text-stone-900 leading-snug">Team Efficiency &amp; Ways of Working</h4>
+              </div>
+              <div class="grid grid-cols-1 sm:grid-cols-[124px_1fr] gap-1 sm:gap-4 py-1.5 text-[15px] leading-relaxed">
+                <span class="text-[11.5px] font-bold uppercase tracking-wider text-stone-500 sm:pt-1">Scope</span>
+                <div class="text-stone-700">Led team-wide adoption of Goodday for centralized initiative tracking, instituted structured weekly team touchpoints, and established standardized product documentation and walkthrough guidelines.</div>
+              </div>
+              <div class="grid grid-cols-1 sm:grid-cols-[124px_1fr] gap-1 sm:gap-4 py-1.5 text-[15px] leading-relaxed">
+                <span class="text-[11.5px] font-bold uppercase tracking-wider text-emerald-700 sm:pt-1">Impact</span>
+                <div class="text-emerald-900 font-medium">Improved cross-team execution visibility and standardized requirements, solutioning, and handoff artifacts.</div>
+              </div>
+              <div class="grid grid-cols-1 sm:grid-cols-[124px_1fr] gap-1 sm:gap-4 py-1.5 text-[15px] leading-relaxed">
+                <span class="text-[11.5px] font-bold uppercase tracking-wider text-stone-400 sm:pt-1">Stakeholders</span>
+                <div class="text-stone-500 text-sm">Product</div>
+              </div>
             </div>
           </div>
         </div>
@@ -387,51 +439,85 @@
           </ul>
 
           <div class="resume-full hidden mt-7 space-y-5">
-            <div class="bg-stone-50/80 p-5 sm:p-6 rounded-2xl border border-stone-200/80 space-y-2.5">
-              <h4 class="font-bold text-stone-900 text-base">1. Expand Customer Invoicing Countries</h4>
-              <p class="text-base text-stone-600 leading-relaxed"><strong class="text-stone-900">Description:</strong> Designed and launched a country-specific invoicing framework for Brazil within Workday Finance.</p>
-              <div class="text-base text-emerald-800 leading-relaxed">
-                <p><strong>Impact:</strong></p>
-                <ul class="mt-1 space-y-1 list-disc pl-5">
+            <div class="bg-stone-50/80 p-5 sm:p-6 rounded-2xl border border-stone-200/80">
+              <div class="pb-3 mb-2 border-b border-stone-200/80">
+                <h4 class="font-editorial text-[17px] sm:text-lg text-stone-900 leading-snug">Expand Customer Invoicing Countries</h4>
+              </div>
+              <div class="grid grid-cols-1 sm:grid-cols-[124px_1fr] gap-1 sm:gap-4 py-1.5 text-[15px] leading-relaxed">
+                <span class="text-[11.5px] font-bold uppercase tracking-wider text-stone-500 sm:pt-1">Scope</span>
+                <div class="text-stone-700">Designed and launched a country-specific invoicing framework for Brazil within Workday Finance.</div>
+              </div>
+              <div class="grid grid-cols-1 sm:grid-cols-[124px_1fr] gap-1 sm:gap-4 py-1.5 text-[15px] leading-relaxed">
+                <span class="text-[11.5px] font-bold uppercase tracking-wider text-emerald-700 sm:pt-1">Impact</span>
+                <div class="text-emerald-900 font-medium"><ul class="space-y-1.5 list-disc pl-5 marker:text-emerald-600">
                   <li>Enabled regulatory-compliant enterprise invoicing and expanded market reach in Brazil.</li>
                   <li>Architected an extensible framework to accelerate future expansion into additional countries.</li>
                   <li>Unlocked customer self-reporting for federal and state-level business labels using the same framework.</li>
-                </ul>
+                </ul></div>
               </div>
-              <p class="pt-3 border-t border-stone-100 text-sm text-stone-500"><strong>Stakeholders:</strong> Global Product · Tax Product · Tax Engineering · Supplier Invoices Product · Supplier Invoices Engineering · AR Engineering · Architects · Compliance</p>
+              <div class="grid grid-cols-1 sm:grid-cols-[124px_1fr] gap-1 sm:gap-4 py-1.5 text-[15px] leading-relaxed">
+                <span class="text-[11.5px] font-bold uppercase tracking-wider text-stone-400 sm:pt-1">Stakeholders</span>
+                <div class="text-stone-500 text-sm">Global Product · Tax Product · Tax Engineering · Supplier Invoices Product · Supplier Invoices Engineering · AR Engineering · Architects · Compliance</div>
+              </div>
             </div>
 
-            <div class="bg-stone-50/80 p-5 sm:p-6 rounded-2xl border border-stone-200/80 space-y-2.5">
-              <div class="flex items-center justify-between gap-2">
-                <h4 class="font-bold text-stone-900 text-base">2. Customer Change History</h4>
+            <div class="bg-stone-50/80 p-5 sm:p-6 rounded-2xl border border-stone-200/80">
+              <div class="flex flex-wrap items-center justify-between gap-2 pb-3 mb-2 border-b border-stone-200/80">
+                <h4 class="font-editorial text-[17px] sm:text-lg text-stone-900 leading-snug">Customer Change History</h4>
                 <a href="workday-audit-trail.html" class="text-sm font-semibold text-emerald-700 hover:underline shrink-0">View Case Study →</a>
               </div>
-              <div class="text-base text-stone-600 leading-relaxed">
-                <p><strong class="text-stone-900">Description:</strong></p>
-                <ul class="mt-1 space-y-1 list-disc pl-5">
+              <div class="grid grid-cols-1 sm:grid-cols-[124px_1fr] gap-1 sm:gap-4 py-1.5 text-[15px] leading-relaxed">
+                <span class="text-[11.5px] font-bold uppercase tracking-wider text-stone-500 sm:pt-1">Scope</span>
+                <div class="text-stone-700"><ul class="space-y-1.5 list-disc pl-5 marker:text-stone-400">
                   <li>Enhanced historical change tracking and audit trail visibility across customer profile and invoicing records.</li>
                   <li>Conducted extensive customer discovery through end-user interviews to define and prioritize requirements.</li>
-                </ul>
+                </ul></div>
               </div>
-              <p class="text-base text-emerald-800 leading-relaxed"><strong>Impact:</strong> Strengthened financial governance and audit traceability across customer invoicing workflows.</p>
-              <p class="pt-3 border-t border-stone-100 text-sm text-stone-500"><strong>Stakeholders:</strong> Compliance · AR Engineering · Architects · Supplier Invoices Product · Supplier Invoices Engineering · Customers</p>
+              <div class="grid grid-cols-1 sm:grid-cols-[124px_1fr] gap-1 sm:gap-4 py-1.5 text-[15px] leading-relaxed">
+                <span class="text-[11.5px] font-bold uppercase tracking-wider text-emerald-700 sm:pt-1">Impact</span>
+                <div class="text-emerald-900 font-medium">Strengthened financial governance and audit traceability across customer invoicing workflows.</div>
+              </div>
+              <div class="grid grid-cols-1 sm:grid-cols-[124px_1fr] gap-1 sm:gap-4 py-1.5 text-[15px] leading-relaxed">
+                <span class="text-[11.5px] font-bold uppercase tracking-wider text-stone-400 sm:pt-1">Stakeholders</span>
+                <div class="text-stone-500 text-sm">Compliance · AR Engineering · Architects · Supplier Invoices Product · Supplier Invoices Engineering · Customers</div>
+              </div>
             </div>
 
-            <div class="bg-stone-50/80 p-5 sm:p-6 rounded-2xl border border-stone-200/80 space-y-2.5">
-              <h4 class="font-bold text-stone-900 text-base">3. EU GDPR Customer Data Privacy</h4>
-              <p class="text-base text-stone-600 leading-relaxed"><strong class="text-stone-900">Description:</strong> Led end-to-end GDPR privacy controls and compliant customer data-handling workflows across Accounts Receivable customer profiles.</p>
-              <p class="text-base text-emerald-800 leading-relaxed"><strong>Impact:</strong> Ensured Workday Finance met global GDPR customer data privacy regulatory standards.</p>
-              <p class="pt-3 border-t border-stone-100 text-sm text-stone-500"><strong>Stakeholders:</strong> Legal · Compliance · Core Financials Engineering · AR Engineering</p>
+            <div class="bg-stone-50/80 p-5 sm:p-6 rounded-2xl border border-stone-200/80">
+              <div class="pb-3 mb-2 border-b border-stone-200/80">
+                <h4 class="font-editorial text-[17px] sm:text-lg text-stone-900 leading-snug">EU GDPR Customer Data Privacy</h4>
+              </div>
+              <div class="grid grid-cols-1 sm:grid-cols-[124px_1fr] gap-1 sm:gap-4 py-1.5 text-[15px] leading-relaxed">
+                <span class="text-[11.5px] font-bold uppercase tracking-wider text-stone-500 sm:pt-1">Scope</span>
+                <div class="text-stone-700">Led end-to-end GDPR privacy controls and compliant customer data-handling workflows across Accounts Receivable customer profiles.</div>
+              </div>
+              <div class="grid grid-cols-1 sm:grid-cols-[124px_1fr] gap-1 sm:gap-4 py-1.5 text-[15px] leading-relaxed">
+                <span class="text-[11.5px] font-bold uppercase tracking-wider text-emerald-700 sm:pt-1">Impact</span>
+                <div class="text-emerald-900 font-medium">Ensured Workday Finance met global GDPR customer data privacy regulatory standards.</div>
+              </div>
+              <div class="grid grid-cols-1 sm:grid-cols-[124px_1fr] gap-1 sm:gap-4 py-1.5 text-[15px] leading-relaxed">
+                <span class="text-[11.5px] font-bold uppercase tracking-wider text-stone-400 sm:pt-1">Stakeholders</span>
+                <div class="text-stone-500 text-sm">Legal · Compliance · Core Financials Engineering · AR Engineering</div>
+              </div>
             </div>
 
-            <div class="bg-stone-50/80 p-5 sm:p-6 rounded-2xl border border-stone-200/80 space-y-2.5">
-              <div class="flex items-center justify-between gap-2">
-                <h4 class="font-bold text-stone-900 text-base">4. Bulk Customer Invoice Maintenance Web Services</h4>
+            <div class="bg-stone-50/80 p-5 sm:p-6 rounded-2xl border border-stone-200/80">
+              <div class="flex flex-wrap items-center justify-between gap-2 pb-3 mb-2 border-b border-stone-200/80">
+                <h4 class="font-editorial text-[17px] sm:text-lg text-stone-900 leading-snug">Bulk Customer Invoice Maintenance Web Services</h4>
                 <a href="workday-invoicing.html" class="text-sm font-semibold text-emerald-700 hover:underline shrink-0">View Case Study →</a>
               </div>
-              <p class="text-base text-stone-600 leading-relaxed"><strong class="text-stone-900">Description:</strong> Designed and launched new enterprise web services for bulk customer invoice maintenance—capabilities previously available only within the Workday web application.</p>
-              <p class="text-base text-emerald-800 leading-relaxed"><strong>Impact:</strong> Reduced manual processing time for Accounts Receivable specialists by 75%.</p>
-              <p class="pt-3 border-t border-stone-100 text-sm text-stone-500"><strong>Stakeholders:</strong> AR Engineering · Tax Product · Tax Engineering · Architects · Customers</p>
+              <div class="grid grid-cols-1 sm:grid-cols-[124px_1fr] gap-1 sm:gap-4 py-1.5 text-[15px] leading-relaxed">
+                <span class="text-[11.5px] font-bold uppercase tracking-wider text-stone-500 sm:pt-1">Scope</span>
+                <div class="text-stone-700">Designed and launched new enterprise web services for bulk customer invoice maintenance—capabilities previously available only within the Workday web application.</div>
+              </div>
+              <div class="grid grid-cols-1 sm:grid-cols-[124px_1fr] gap-1 sm:gap-4 py-1.5 text-[15px] leading-relaxed">
+                <span class="text-[11.5px] font-bold uppercase tracking-wider text-emerald-700 sm:pt-1">Impact</span>
+                <div class="text-emerald-900 font-medium">Reduced manual processing time for Accounts Receivable specialists by 75%.</div>
+              </div>
+              <div class="grid grid-cols-1 sm:grid-cols-[124px_1fr] gap-1 sm:gap-4 py-1.5 text-[15px] leading-relaxed">
+                <span class="text-[11.5px] font-bold uppercase tracking-wider text-stone-400 sm:pt-1">Stakeholders</span>
+                <div class="text-stone-500 text-sm">AR Engineering · Tax Product · Tax Engineering · Architects · Customers</div>
+              </div>
             </div>
           </div>
         </div>
@@ -463,14 +549,23 @@
           </ul>
 
           <div class="resume-full hidden mt-7 space-y-5">
-            <div class="bg-stone-50/80 p-5 sm:p-6 rounded-2xl border border-stone-200/80 space-y-2.5">
-              <div class="flex items-center justify-between gap-2">
-                <h4 class="font-bold text-stone-900 text-base">1. PayPal + Hyperwallet Unified Enterprise Onboarding</h4>
+            <div class="bg-stone-50/80 p-5 sm:p-6 rounded-2xl border border-stone-200/80">
+              <div class="flex flex-wrap items-center justify-between gap-2 pb-3 mb-2 border-b border-stone-200/80">
+                <h4 class="font-editorial text-[17px] sm:text-lg text-stone-900 leading-snug">PayPal + Hyperwallet Unified Enterprise Onboarding</h4>
                 <a href="paypal-onboarding.html" class="text-sm font-semibold text-emerald-700 hover:underline shrink-0">View Case Study →</a>
               </div>
-              <p class="text-base text-stone-600 leading-relaxed"><strong class="text-stone-900">Description:</strong> Owned product strategy and roadmap unifying business onboarding across PayPal and Hyperwallet, digitizing KYC, risk/compliance vetting, contract signing, and user setup into a single journey.</p>
-              <p class="text-base text-emerald-800 leading-relaxed"><strong>Impact:</strong> Reduced time to activation for Payouts enterprise merchants by 25%.</p>
-              <p class="pt-3 border-t border-stone-100 text-sm text-stone-500"><strong>Stakeholders:</strong> Risk Product &amp; Engineering · Compliance Product &amp; Engineering · Legal Product &amp; Engineering · UX · Research · Sales · Architects</p>
+              <div class="grid grid-cols-1 sm:grid-cols-[124px_1fr] gap-1 sm:gap-4 py-1.5 text-[15px] leading-relaxed">
+                <span class="text-[11.5px] font-bold uppercase tracking-wider text-stone-500 sm:pt-1">Scope</span>
+                <div class="text-stone-700">Owned product strategy and roadmap unifying business onboarding across PayPal and Hyperwallet, digitizing KYC, risk/compliance vetting, contract signing, and user setup into a single journey.</div>
+              </div>
+              <div class="grid grid-cols-1 sm:grid-cols-[124px_1fr] gap-1 sm:gap-4 py-1.5 text-[15px] leading-relaxed">
+                <span class="text-[11.5px] font-bold uppercase tracking-wider text-emerald-700 sm:pt-1">Impact</span>
+                <div class="text-emerald-900 font-medium">Reduced time to activation for Payouts enterprise merchants by 25%.</div>
+              </div>
+              <div class="grid grid-cols-1 sm:grid-cols-[124px_1fr] gap-1 sm:gap-4 py-1.5 text-[15px] leading-relaxed">
+                <span class="text-[11.5px] font-bold uppercase tracking-wider text-stone-400 sm:pt-1">Stakeholders</span>
+                <div class="text-stone-500 text-sm">Risk Product &amp; Engineering · Compliance Product &amp; Engineering · Legal Product &amp; Engineering · UX · Research · Sales · Architects</div>
+              </div>
             </div>
           </div>
         </div>
@@ -503,57 +598,102 @@
           </ul>
 
           <div class="resume-full hidden mt-7 space-y-5">
-            <div class="bg-stone-50/80 p-5 sm:p-6 rounded-2xl border border-stone-200/80 space-y-2.5">
-              <div class="flex items-center justify-between gap-2">
-                <h4 class="font-bold text-stone-900 text-base">1. EU Prepaid Card MFA Security</h4>
+            <div class="bg-stone-50/80 p-5 sm:p-6 rounded-2xl border border-stone-200/80">
+              <div class="flex flex-wrap items-center justify-between gap-2 pb-3 mb-2 border-b border-stone-200/80">
+                <h4 class="font-editorial text-[17px] sm:text-lg text-stone-900 leading-snug">EU Prepaid Card MFA Security</h4>
                 <a href="eu-sca-fx.html" class="text-sm font-semibold text-emerald-700 hover:underline shrink-0">View Case Study →</a>
               </div>
-              <p class="text-base text-stone-600 leading-relaxed"><strong class="text-stone-900">Description:</strong> Owned end-to-end delivery of the initial MasterCard 3DS implementation and multi-phase 3DS upgrades across the EU prepaid card portfolio.</p>
-              <div class="text-base text-emerald-800 leading-relaxed">
-                <p><strong>Impact:</strong></p>
-                <ul class="mt-1 space-y-1 list-disc pl-5">
+              <div class="grid grid-cols-1 sm:grid-cols-[124px_1fr] gap-1 sm:gap-4 py-1.5 text-[15px] leading-relaxed">
+                <span class="text-[11.5px] font-bold uppercase tracking-wider text-stone-500 sm:pt-1">Scope</span>
+                <div class="text-stone-700">Owned end-to-end delivery of the initial MasterCard 3DS implementation and multi-phase 3DS upgrades across the EU prepaid card portfolio.</div>
+              </div>
+              <div class="grid grid-cols-1 sm:grid-cols-[124px_1fr] gap-1 sm:gap-4 py-1.5 text-[15px] leading-relaxed">
+                <span class="text-[11.5px] font-bold uppercase tracking-wider text-emerald-700 sm:pt-1">Impact</span>
+                <div class="text-emerald-900 font-medium"><ul class="space-y-1.5 list-disc pl-5 marker:text-emerald-600">
                   <li>Delivered mandatory EU authentication security and regulatory compliance while managing post-production operations with third-party partners.</li>
                   <li>Strengthened fraud prevention and user authentication across cardholders.</li>
-                </ul>
+                </ul></div>
               </div>
-              <p class="pt-3 border-t border-stone-100 text-sm text-stone-500"><strong>Stakeholders:</strong> Mastercard · 3rd-Party Vendor · Risk · Compliance · Engineering · Card Operations · Customer Support</p>
+              <div class="grid grid-cols-1 sm:grid-cols-[124px_1fr] gap-1 sm:gap-4 py-1.5 text-[15px] leading-relaxed">
+                <span class="text-[11.5px] font-bold uppercase tracking-wider text-stone-400 sm:pt-1">Stakeholders</span>
+                <div class="text-stone-500 text-sm">Mastercard · 3rd-Party Vendor · Risk · Compliance · Engineering · Card Operations · Customer Support</div>
+              </div>
             </div>
 
-            <div class="bg-stone-50/80 p-5 sm:p-6 rounded-2xl border border-stone-200/80 space-y-2.5">
-              <h4 class="font-bold text-stone-900 text-base">2. Middle East Real-Time Fund Transfer Payment Rails</h4>
-              <p class="text-base text-stone-600 leading-relaxed"><strong class="text-stone-900">Description:</strong> Led direct API and webhook integrations with Standard Chartered Bank to enable real-time funds transfers across the UAE and Middle East.</p>
-              <p class="text-base text-emerald-800 leading-relaxed"><strong>Impact:</strong> Expanded regional payment rail coverage and unlocked automated real-time disbursements.</p>
-              <p class="pt-3 border-t border-stone-100 text-sm text-stone-500"><strong>Stakeholders:</strong> Engineering · Standard Chartered Bank · Treasury · Operations · Customer Support</p>
+            <div class="bg-stone-50/80 p-5 sm:p-6 rounded-2xl border border-stone-200/80">
+              <div class="pb-3 mb-2 border-b border-stone-200/80">
+                <h4 class="font-editorial text-[17px] sm:text-lg text-stone-900 leading-snug">Middle East Real-Time Fund Transfer Payment Rails</h4>
+              </div>
+              <div class="grid grid-cols-1 sm:grid-cols-[124px_1fr] gap-1 sm:gap-4 py-1.5 text-[15px] leading-relaxed">
+                <span class="text-[11.5px] font-bold uppercase tracking-wider text-stone-500 sm:pt-1">Scope</span>
+                <div class="text-stone-700">Led direct API and webhook integrations with Standard Chartered Bank to enable real-time funds transfers across the UAE and Middle East.</div>
+              </div>
+              <div class="grid grid-cols-1 sm:grid-cols-[124px_1fr] gap-1 sm:gap-4 py-1.5 text-[15px] leading-relaxed">
+                <span class="text-[11.5px] font-bold uppercase tracking-wider text-emerald-700 sm:pt-1">Impact</span>
+                <div class="text-emerald-900 font-medium">Expanded regional payment rail coverage and unlocked automated real-time disbursements.</div>
+              </div>
+              <div class="grid grid-cols-1 sm:grid-cols-[124px_1fr] gap-1 sm:gap-4 py-1.5 text-[15px] leading-relaxed">
+                <span class="text-[11.5px] font-bold uppercase tracking-wider text-stone-400 sm:pt-1">Stakeholders</span>
+                <div class="text-stone-500 text-sm">Engineering · Standard Chartered Bank · Treasury · Operations · Customer Support</div>
+              </div>
             </div>
 
-            <div class="bg-stone-50/80 p-5 sm:p-6 rounded-2xl border border-stone-200/80 space-y-2.5">
-              <h4 class="font-bold text-stone-900 text-base">3. US Escheatment Compliance Enablement</h4>
-              <div class="text-base text-stone-600 leading-relaxed">
-                <p><strong class="text-stone-900">Description:</strong></p>
-                <ul class="mt-1 space-y-1 list-disc pl-5">
+            <div class="bg-stone-50/80 p-5 sm:p-6 rounded-2xl border border-stone-200/80">
+              <div class="pb-3 mb-2 border-b border-stone-200/80">
+                <h4 class="font-editorial text-[17px] sm:text-lg text-stone-900 leading-snug">US Escheatment Compliance Enablement</h4>
+              </div>
+              <div class="grid grid-cols-1 sm:grid-cols-[124px_1fr] gap-1 sm:gap-4 py-1.5 text-[15px] leading-relaxed">
+                <span class="text-[11.5px] font-bold uppercase tracking-wider text-stone-500 sm:pt-1">Scope</span>
+                <div class="text-stone-700"><ul class="space-y-1.5 list-disc pl-5 marker:text-stone-400">
                   <li>Built automated US escheatment capabilities from the ground up for abandoned funds in customer wallets, codifying complex rules across business, customer, and wallet types.</li>
                   <li>Established end-to-end workflows across Operations, Treasury, and Customer Support to ensure seamless execution.</li>
-                </ul>
+                </ul></div>
               </div>
-              <p class="text-base text-emerald-800 leading-relaxed"><strong>Impact:</strong> Enabled statutory US escheatment compliance across customer wallet balances.</p>
-              <p class="pt-3 border-t border-stone-100 text-sm text-stone-500"><strong>Stakeholders:</strong> Compliance · Legal · Treasury · Operations · Customer Support</p>
+              <div class="grid grid-cols-1 sm:grid-cols-[124px_1fr] gap-1 sm:gap-4 py-1.5 text-[15px] leading-relaxed">
+                <span class="text-[11.5px] font-bold uppercase tracking-wider text-emerald-700 sm:pt-1">Impact</span>
+                <div class="text-emerald-900 font-medium">Enabled statutory US escheatment compliance across customer wallet balances.</div>
+              </div>
+              <div class="grid grid-cols-1 sm:grid-cols-[124px_1fr] gap-1 sm:gap-4 py-1.5 text-[15px] leading-relaxed">
+                <span class="text-[11.5px] font-bold uppercase tracking-wider text-stone-400 sm:pt-1">Stakeholders</span>
+                <div class="text-stone-500 text-sm">Compliance · Legal · Treasury · Operations · Customer Support</div>
+              </div>
             </div>
 
-            <div class="bg-stone-50/80 p-5 sm:p-6 rounded-2xl border border-stone-200/80 space-y-2.5">
-              <div class="flex items-center justify-between gap-2">
-                <h4 class="font-bold text-stone-900 text-base">4. Real-Time MasterCard FX Rate API Integration</h4>
+            <div class="bg-stone-50/80 p-5 sm:p-6 rounded-2xl border border-stone-200/80">
+              <div class="flex flex-wrap items-center justify-between gap-2 pb-3 mb-2 border-b border-stone-200/80">
+                <h4 class="font-editorial text-[17px] sm:text-lg text-stone-900 leading-snug">Real-Time MasterCard FX Rate API Integration</h4>
                 <a href="eu-sca-fx.html" class="text-sm font-semibold text-emerald-700 hover:underline shrink-0">View Case Study →</a>
               </div>
-              <p class="text-base text-stone-600 leading-relaxed"><strong class="text-stone-900">Description:</strong> Integrated MasterCard's FX API to disclose live exchange rates directly on the website ahead of EU regulatory deadlines.</p>
-              <p class="text-base text-emerald-800 leading-relaxed"><strong>Impact:</strong> Met EU FX disclosure requirements on schedule and prevented merchant program blocks.</p>
-              <p class="pt-3 border-t border-stone-100 text-sm text-stone-500"><strong>Stakeholders:</strong> Mastercard · Compliance · Legal · Engineering</p>
+              <div class="grid grid-cols-1 sm:grid-cols-[124px_1fr] gap-1 sm:gap-4 py-1.5 text-[15px] leading-relaxed">
+                <span class="text-[11.5px] font-bold uppercase tracking-wider text-stone-500 sm:pt-1">Scope</span>
+                <div class="text-stone-700">Integrated MasterCard's FX API to disclose live exchange rates directly on the website ahead of EU regulatory deadlines.</div>
+              </div>
+              <div class="grid grid-cols-1 sm:grid-cols-[124px_1fr] gap-1 sm:gap-4 py-1.5 text-[15px] leading-relaxed">
+                <span class="text-[11.5px] font-bold uppercase tracking-wider text-emerald-700 sm:pt-1">Impact</span>
+                <div class="text-emerald-900 font-medium">Met EU FX disclosure requirements on schedule and prevented merchant program blocks.</div>
+              </div>
+              <div class="grid grid-cols-1 sm:grid-cols-[124px_1fr] gap-1 sm:gap-4 py-1.5 text-[15px] leading-relaxed">
+                <span class="text-[11.5px] font-bold uppercase tracking-wider text-stone-400 sm:pt-1">Stakeholders</span>
+                <div class="text-stone-500 text-sm">Mastercard · Compliance · Legal · Engineering</div>
+              </div>
             </div>
 
-            <div class="bg-stone-50/80 p-5 sm:p-6 rounded-2xl border border-stone-200/80 space-y-2.5">
-              <h4 class="font-bold text-stone-900 text-base">5. Payouts Lifecycle &amp; Payment Expiry Reset Enhancements</h4>
-              <p class="text-base text-stone-600 leading-relaxed"><strong class="text-stone-900">Description:</strong> Designed and delivered automated payment expiry recalculation upon recall or return and improved payee status notifications.</p>
-              <p class="text-base text-emerald-800 leading-relaxed"><strong>Impact:</strong> Minimized client disruption from short payment expiry windows and improved payee communication clarity.</p>
-              <p class="pt-3 border-t border-stone-100 text-sm text-stone-500"><strong>Stakeholders:</strong> Customer Support · Engineering · Operations</p>
+            <div class="bg-stone-50/80 p-5 sm:p-6 rounded-2xl border border-stone-200/80">
+              <div class="pb-3 mb-2 border-b border-stone-200/80">
+                <h4 class="font-editorial text-[17px] sm:text-lg text-stone-900 leading-snug">Payouts Lifecycle &amp; Payment Expiry Reset Enhancements</h4>
+              </div>
+              <div class="grid grid-cols-1 sm:grid-cols-[124px_1fr] gap-1 sm:gap-4 py-1.5 text-[15px] leading-relaxed">
+                <span class="text-[11.5px] font-bold uppercase tracking-wider text-stone-500 sm:pt-1">Scope</span>
+                <div class="text-stone-700">Designed and delivered automated payment expiry recalculation upon recall or return and improved payee status notifications.</div>
+              </div>
+              <div class="grid grid-cols-1 sm:grid-cols-[124px_1fr] gap-1 sm:gap-4 py-1.5 text-[15px] leading-relaxed">
+                <span class="text-[11.5px] font-bold uppercase tracking-wider text-emerald-700 sm:pt-1">Impact</span>
+                <div class="text-emerald-900 font-medium">Minimized client disruption from short payment expiry windows and improved payee communication clarity.</div>
+              </div>
+              <div class="grid grid-cols-1 sm:grid-cols-[124px_1fr] gap-1 sm:gap-4 py-1.5 text-[15px] leading-relaxed">
+                <span class="text-[11.5px] font-bold uppercase tracking-wider text-stone-400 sm:pt-1">Stakeholders</span>
+                <div class="text-stone-500 text-sm">Customer Support · Engineering · Operations</div>
+              </div>
             </div>
           </div>
         </div>
@@ -586,48 +726,84 @@
           </ul>
 
           <div class="resume-full hidden mt-7 space-y-5">
-            <div class="bg-stone-50/80 p-5 sm:p-6 rounded-2xl border border-stone-200/80 space-y-2.5">
-              <div class="flex items-center justify-between gap-2">
-                <h4 class="font-bold text-stone-900 text-base">1. Contactless NFC Mobile Payments Service</h4>
+            <div class="bg-stone-50/80 p-5 sm:p-6 rounded-2xl border border-stone-200/80">
+              <div class="flex flex-wrap items-center justify-between gap-2 pb-3 mb-2 border-b border-stone-200/80">
+                <h4 class="font-editorial text-[17px] sm:text-lg text-stone-900 leading-snug">Contactless NFC Mobile Payments Service</h4>
                 <a href="telenor-nfc.html" class="text-sm font-semibold text-emerald-700 hover:underline shrink-0">View Case Study →</a>
               </div>
-              <div class="text-base text-stone-600 leading-relaxed">
-                <p><strong class="text-stone-900">Description:</strong></p>
-                <ul class="mt-1 space-y-1 list-disc pl-5">
+              <div class="grid grid-cols-1 sm:grid-cols-[124px_1fr] gap-1 sm:gap-4 py-1.5 text-[15px] leading-relaxed">
+                <span class="text-[11.5px] font-bold uppercase tracking-wider text-stone-500 sm:pt-1">Scope</span>
+                <div class="text-stone-700"><ul class="space-y-1.5 list-disc pl-5 marker:text-stone-400">
                   <li>Designed and launched Pakistan’s first contactless NFC mobile payment service for 130M+ mobile subscribers.</li>
                   <li>Managed strategic banking relationships to establish industry-first acquirer network-sharing partnerships.</li>
                   <li>Directed retail brand activation campaigns across malls and city-wide hotspots, backed by two-sided customer and merchant incentive programs.</li>
-                </ul>
+                </ul></div>
               </div>
-              <div class="text-base text-emerald-800 leading-relaxed">
-                <p><strong>Impact:</strong></p>
-                <ul class="mt-1 space-y-1 list-disc pl-5">
+              <div class="grid grid-cols-1 sm:grid-cols-[124px_1fr] gap-1 sm:gap-4 py-1.5 text-[15px] leading-relaxed">
+                <span class="text-[11.5px] font-bold uppercase tracking-wider text-emerald-700 sm:pt-1">Impact</span>
+                <div class="text-emerald-900 font-medium"><ul class="space-y-1.5 list-disc pl-5 marker:text-emerald-600">
                   <li>Scaled acceptance to 1,000+ retail locations and processed $0.3M+ within the first 3 months.</li>
                   <li>Exceeded first-year mobile payment adoption forecasts by 100%, earning a Quarterly Champion Award (Q1 2015) and Honor Award (Q3 2015).</li>
-                </ul>
+                </ul></div>
               </div>
-              <p class="pt-3 border-t border-stone-100 text-sm text-stone-500"><strong>Stakeholders:</strong> Engineering · Product Development · Pricing · Mobile Wallet Operations &amp; Contact Center · 3rd-Party Acquirers · Banks · Merchants · Marketing · Brand Activation Partners</p>
+              <div class="grid grid-cols-1 sm:grid-cols-[124px_1fr] gap-1 sm:gap-4 py-1.5 text-[15px] leading-relaxed">
+                <span class="text-[11.5px] font-bold uppercase tracking-wider text-stone-400 sm:pt-1">Stakeholders</span>
+                <div class="text-stone-500 text-sm">Engineering · Product Development · Pricing · Mobile Wallet Operations &amp; Contact Center · 3rd-Party Acquirers · Banks · Merchants · Marketing · Brand Activation Partners</div>
+              </div>
             </div>
 
-            <div class="bg-stone-50/80 p-5 sm:p-6 rounded-2xl border border-stone-200/80 space-y-2.5">
-              <h4 class="font-bold text-stone-900 text-base">2. Multi-Rail Merchant Acceptance (Till Number)</h4>
-              <p class="text-base text-stone-600 leading-relaxed"><strong class="text-stone-900">Description:</strong> Designed and launched Till Number retail payment acceptance, owning end-to-end merchant enablement and operational workflows.</p>
-              <p class="text-base text-emerald-800 leading-relaxed"><strong>Impact:</strong> Enabled mobile wallet retail payments across 130,000+ existing Telenor and Easypaisa agents already providing bill payments and fund transfers.</p>
-              <p class="pt-3 border-t border-stone-100 text-sm text-stone-500"><strong>Stakeholders:</strong> Engineering · Easypaisa Sales · Telenor Sales · Marketing · Brand Activation Partners</p>
+            <div class="bg-stone-50/80 p-5 sm:p-6 rounded-2xl border border-stone-200/80">
+              <div class="pb-3 mb-2 border-b border-stone-200/80">
+                <h4 class="font-editorial text-[17px] sm:text-lg text-stone-900 leading-snug">Multi-Rail Merchant Acceptance (Till Number)</h4>
+              </div>
+              <div class="grid grid-cols-1 sm:grid-cols-[124px_1fr] gap-1 sm:gap-4 py-1.5 text-[15px] leading-relaxed">
+                <span class="text-[11.5px] font-bold uppercase tracking-wider text-stone-500 sm:pt-1">Scope</span>
+                <div class="text-stone-700">Designed and launched Till Number retail payment acceptance, owning end-to-end merchant enablement and operational workflows.</div>
+              </div>
+              <div class="grid grid-cols-1 sm:grid-cols-[124px_1fr] gap-1 sm:gap-4 py-1.5 text-[15px] leading-relaxed">
+                <span class="text-[11.5px] font-bold uppercase tracking-wider text-emerald-700 sm:pt-1">Impact</span>
+                <div class="text-emerald-900 font-medium">Enabled mobile wallet retail payments across 130,000+ existing Telenor and Easypaisa agents already providing bill payments and fund transfers.</div>
+              </div>
+              <div class="grid grid-cols-1 sm:grid-cols-[124px_1fr] gap-1 sm:gap-4 py-1.5 text-[15px] leading-relaxed">
+                <span class="text-[11.5px] font-bold uppercase tracking-wider text-stone-400 sm:pt-1">Stakeholders</span>
+                <div class="text-stone-500 text-sm">Engineering · Easypaisa Sales · Telenor Sales · Marketing · Brand Activation Partners</div>
+              </div>
             </div>
 
-            <div class="bg-stone-50/80 p-5 sm:p-6 rounded-2xl border border-stone-200/80 space-y-2.5">
-              <h4 class="font-bold text-stone-900 text-base">3. Mobile Wallet Debit Card Program</h4>
-              <p class="text-base text-stone-600 leading-relaxed"><strong class="text-stone-900">Description:</strong> Managed strategic partnerships with Visa, MasterCard, and UPI to launch linked debit cards for mobile wallet customers.</p>
-              <p class="text-base text-emerald-800 leading-relaxed"><strong>Impact:</strong> Expanded mobile wallet acceptance across nationwide ATM and card networks.</p>
-              <p class="pt-3 border-t border-stone-100 text-sm text-stone-500"><strong>Stakeholders:</strong> Visa · MasterCard · UPI · Card Issuing Operations</p>
+            <div class="bg-stone-50/80 p-5 sm:p-6 rounded-2xl border border-stone-200/80">
+              <div class="pb-3 mb-2 border-b border-stone-200/80">
+                <h4 class="font-editorial text-[17px] sm:text-lg text-stone-900 leading-snug">Mobile Wallet Debit Card Program</h4>
+              </div>
+              <div class="grid grid-cols-1 sm:grid-cols-[124px_1fr] gap-1 sm:gap-4 py-1.5 text-[15px] leading-relaxed">
+                <span class="text-[11.5px] font-bold uppercase tracking-wider text-stone-500 sm:pt-1">Scope</span>
+                <div class="text-stone-700">Managed strategic partnerships with Visa, MasterCard, and UPI to launch linked debit cards for mobile wallet customers.</div>
+              </div>
+              <div class="grid grid-cols-1 sm:grid-cols-[124px_1fr] gap-1 sm:gap-4 py-1.5 text-[15px] leading-relaxed">
+                <span class="text-[11.5px] font-bold uppercase tracking-wider text-emerald-700 sm:pt-1">Impact</span>
+                <div class="text-emerald-900 font-medium">Expanded mobile wallet acceptance across nationwide ATM and card networks.</div>
+              </div>
+              <div class="grid grid-cols-1 sm:grid-cols-[124px_1fr] gap-1 sm:gap-4 py-1.5 text-[15px] leading-relaxed">
+                <span class="text-[11.5px] font-bold uppercase tracking-wider text-stone-400 sm:pt-1">Stakeholders</span>
+                <div class="text-stone-500 text-sm">Visa · MasterCard · UPI · Card Issuing Operations</div>
+              </div>
             </div>
 
-            <div class="bg-stone-50/80 p-5 sm:p-6 rounded-2xl border border-stone-200/80 space-y-2.5">
-              <h4 class="font-bold text-stone-900 text-base">4. Online Payments</h4>
-              <p class="text-base text-stone-600 leading-relaxed"><strong class="text-stone-900">Description:</strong> Led interim product management for Online Payments, overseeing merchant onboarding, checkout flows, and operational workflows.</p>
-              <p class="text-base text-emerald-800 leading-relaxed"><strong>Impact:</strong> Maintained end-to-end product operations for online payment acceptance.</p>
-              <p class="pt-3 border-t border-stone-100 text-sm text-stone-500"><strong>Stakeholders:</strong> Engineering · Payment Gateway · Online Merchants · Customer Support · Operations</p>
+            <div class="bg-stone-50/80 p-5 sm:p-6 rounded-2xl border border-stone-200/80">
+              <div class="pb-3 mb-2 border-b border-stone-200/80">
+                <h4 class="font-editorial text-[17px] sm:text-lg text-stone-900 leading-snug">Online Payments</h4>
+              </div>
+              <div class="grid grid-cols-1 sm:grid-cols-[124px_1fr] gap-1 sm:gap-4 py-1.5 text-[15px] leading-relaxed">
+                <span class="text-[11.5px] font-bold uppercase tracking-wider text-stone-500 sm:pt-1">Scope</span>
+                <div class="text-stone-700">Led interim product management for Online Payments, overseeing merchant onboarding, checkout flows, and operational workflows.</div>
+              </div>
+              <div class="grid grid-cols-1 sm:grid-cols-[124px_1fr] gap-1 sm:gap-4 py-1.5 text-[15px] leading-relaxed">
+                <span class="text-[11.5px] font-bold uppercase tracking-wider text-emerald-700 sm:pt-1">Impact</span>
+                <div class="text-emerald-900 font-medium">Maintained end-to-end product operations for online payment acceptance.</div>
+              </div>
+              <div class="grid grid-cols-1 sm:grid-cols-[124px_1fr] gap-1 sm:gap-4 py-1.5 text-[15px] leading-relaxed">
+                <span class="text-[11.5px] font-bold uppercase tracking-wider text-stone-400 sm:pt-1">Stakeholders</span>
+                <div class="text-stone-500 text-sm">Engineering · Payment Gateway · Online Merchants · Customer Support · Operations</div>
+              </div>
             </div>
           </div>
         </div>
